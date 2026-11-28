@@ -396,7 +396,7 @@
       return `${zpet}<div class="kat">${kat}</div>
         <h3>${esc(z.obec)} · ${z.pocet} ${profily(z.pocet)} na Ravelry</h3>
         <p>Tolik profilů na Ravelry uvádí tuto obec jako svou lokalitu. Jména ani odkazy na profily neukazujeme.</p>
-        <p class="overeno">Na Ravelry má Česko uvedeno asi 2 700 profilů, ale obec jen zhruba 1 500 z nich. Na mapě jsou obce, kde jsou aspoň 3 profily.</p>
+        <p class="overeno">Na Ravelry má Česko uvedeno asi 2 700 profilů, ale obec jen zhruba 1 500 z nich. Na mapě jsou všechny obce, které jdou jednoznačně dohledat (asi 1 490 profilů). Bez obce zůstaly jen názvy, které se v Česku opakují, třeba Nová Ves.</p>
         ${z.overeno ? `<p class="overeno">Stav k ${fDatum(z.overeno)}</p>` : ''}`;
     }
     if (z.typ === 'akce') {
