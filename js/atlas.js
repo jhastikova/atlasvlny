@@ -317,7 +317,11 @@
     const c = casyAkce(a);
     const misto = [a.misto, a.obec].filter(Boolean).join(', ');
     const popis = [a.popis, a.cas ? 'Čas: ' + a.cas : '', a.odkaz ? 'Pozvánka: ' + a.odkaz : ''].filter(Boolean).join('\n');
-    const radky = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Atlas vlny//CS', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+    const radky = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Atlas vlny//CS', 'CALSCALE:GREGORIAN',
+      'BEGIN:VTIMEZONE', 'TZID:Europe/Prague',
+      'BEGIN:STANDARD', 'DTSTART:19701025T030000', 'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU', 'TZOFFSETFROM:+0200', 'TZOFFSETTO:+0100', 'TZNAME:CET', 'END:STANDARD',
+      'BEGIN:DAYLIGHT', 'DTSTART:19700329T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0200', 'TZNAME:CEST', 'END:DAYLIGHT',
+      'END:VTIMEZONE', 'BEGIN:VEVENT',
       `UID:${a.id}@atlasvlny.cz`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '')}`,
       c.celodenni ? `DTSTART;VALUE=DATE:${c.od}` : `DTSTART;TZID=Europe/Prague:${c.od}`,
       c.celodenni ? `DTEND;VALUE=DATE:${c.do}` : `DTEND;TZID=Europe/Prague:${c.do}`,
