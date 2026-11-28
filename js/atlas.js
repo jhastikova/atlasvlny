@@ -10,12 +10,12 @@
     akce:    { nazev: 'Akce', jeden: 'Akce' }
   };
   const IKONY = {
-    chov: '<svg viewBox="0 0 24 24"><path d="M6.5 13.5a3 3 0 0 1 .5-5.9 3.4 3.4 0 0 1 6-1.2 3.2 3.2 0 0 1 4.8 2.4 2.8 2.8 0 0 1-.6 5.4 3.2 3.2 0 0 1-5.4 1 3.3 3.3 0 0 1-5.3-1.7z"/><path d="M8.5 16.5v3.5M15 16.5v3.5"/><ellipse cx="19.3" cy="12" rx="1.9" ry="2.4" fill="currentColor"/></svg>',
-    predeni: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><circle cx="11" cy="11" r="1.4" fill="currentColor"/><path d="M11 4v14M4 11h14M6 6l10 10M16 6 6 16"/><path d="M18 17l3 4"/></svg>',
-    barveni: '<svg viewBox="0 0 24 24"><path d="M12 3c3.5 4.4 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.6 6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg>',
-    obchod: '<svg viewBox="0 0 24 24"><path d="M4 9h16l-1.2 11H5.2z"/><path d="M8.5 9V7a3.5 3.5 0 0 1 7 0v2"/></svg>',
-    ravelry: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M5 9c4 0 9 2 13 7M4.5 13.5c4-1 9 0 11.5 4.5M8 4.8c4 2 7 6 8 13"/></svg>',
-    akce: '<svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>'
+    chov: '<svg viewBox="0 0 24 24"><path d="M7.6 14.6a2.1 2.1 0 0 1-.4-4 2.3 2.3 0 0 1 3.3-2.3 2.5 2.5 0 0 1 4.3-.1 2.3 2.3 0 0 1 3.5 2 2.1 2.1 0 0 1-.4 4.2 2.2 2.2 0 0 1-3.2.9 2.4 2.4 0 0 1-3.9-.1 2.2 2.2 0 0 1-3.2-.6z"/><ellipse cx="5.6" cy="11.6" rx="1.7" ry="2.3" transform="rotate(-20 5.6 11.6)"/><path d="M4.6 9.8l-1.3-.6"/><path d="M10 15.6v3M15 15.6v3"/></svg>',
+    predeni: '<svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><circle cx="12" cy="10" r="1"/><path d="M12 4v12M6.8 7l10.4 6M17.2 7L6.8 13"/><path d="M9 15.3L7 20.5M15 15.3l2 5.2M6 20.5h12"/></svg>',
+    barveni: '<svg viewBox="0 0 24 24"><path d="M12 3.5c3.2 4 5.5 7 5.5 9.9a5.5 5.5 0 0 1-11 0c0-2.9 2.3-5.9 5.5-9.9z"/><path d="M8.5 13.5c1.2-.8 2.3-.8 3.5 0s2.3.8 3.5 0"/></svg>',
+    obchod: '<svg viewBox="0 0 24 24"><path d="M5 10h14l-1.1 9.2a1 1 0 0 1-1 .8H7.1a1 1 0 0 1-1-.8z"/><path d="M9 10V8a3 3 0 0 1 6 0v2"/><circle cx="12" cy="15" r="2.2"/><path d="M10.2 14.2c1 .3 2.4 1 3.4 2"/></svg>',
+    ravelry: '<svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="6.3"/><path d="M4.2 11.8c3.2-.4 7.3 1 10.3 4.3M4 15.3c2.9-.6 6.5.4 8.4 3.6M7.3 8.4c2.9 1.5 5.3 4.8 6 9.6"/><path d="M13.2 9.2L20 3.5"/><circle cx="20.3" cy="3.3" r=".9"/></svg>',
+    akce: '<svg viewBox="0 0 24 24"><rect x="4.5" y="6" width="15" height="13.5" rx="2.5"/><path d="M4.5 10.5h15M9 4v3.5M15 4v3.5"/><circle cx="12" cy="15" r="1.3"/></svg>'
   };
   const PORADI = ['chov', 'predeni', 'barveni', 'obchod', 'ravelry', 'akce'];
 

@@ -53,7 +53,7 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 
 /* ikony */
 .ikona{display:inline-grid;place-items:center;border-radius:50%;color:var(--inkoust);flex:none}
-.ikona svg{width:62%;height:62%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ikona svg{width:66%;height:66%;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
 .k-chov{background:var(--k-chov)}.k-predeni{background:var(--k-predeni)}.k-barveni{background:var(--k-barveni)}
 .k-obchod{background:var(--k-obchod)}.k-ravelry{background:var(--k-ravelry)}.k-akce{background:var(--k-akce)}
 
@@ -88,8 +88,8 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 
 /* špendlíky */
 .spendlik{background:none;border:0}
-.spendlik .ikona{width:32px;height:32px;box-shadow:0 1px 4px rgba(29,29,27,.18);border:1.5px solid var(--inkoust)}
-.spendlik.vybrany .ikona{transform:scale(1.25);box-shadow:0 0 0 5px rgba(29,29,27,.15),0 1px 4px rgba(29,29,27,.18)}
+.spendlik .ikona{width:32px;height:32px;box-shadow:0 1px 5px rgba(29,29,27,.25);border:2px solid #fff}
+.spendlik.vybrany .ikona{transform:scale(1.25);box-shadow:0 0 0 2px #1d1d1b,0 2px 8px rgba(29,29,27,.3)}
 .spendlik .cislo{position:absolute;right:-6px;top:-6px;background:var(--inkoust);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 5px;border:1.5px solid #fffaf1}
 .leaflet-container{font:inherit;background:var(--krem2)}
 .leaflet-tile-pane{filter:saturate(.45) brightness(1.04) contrast(.95)}
