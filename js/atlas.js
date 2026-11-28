@@ -1,0 +1,355 @@
+/* Atlas vlny – aplikace mapy a kalendáře.
+   Data jsou v souborech data/*.csv (oddělovač středník). Kód není potřeba měnit při přidávání záznamů. */
+{
+  const KATEGORIE = {
+    chov:    { nazev: 'Chovatelé ovcí', jeden: 'Chov ovcí' },
+    predeni: { nazev: 'Přadlenky', jeden: 'Předení' },
+    barveni: { nazev: 'Barvíři', jeden: 'Barvení' },
+    obchod:  { nazev: 'Obchody s vlnou', jeden: 'Obchod s vlnou' },
+    ravelry: { nazev: 'Ravelry', jeden: 'Pletaři na Ravelry' },
+    akce:    { nazev: 'Akce', jeden: 'Akce' }
+  };
+  const IKONY = {
+    chov: '<svg viewBox="0 0 24 24"><path d="M6.5 13.5a3 3 0 0 1 .5-5.9 3.4 3.4 0 0 1 6-1.2 3.2 3.2 0 0 1 4.8 2.4 2.8 2.8 0 0 1-.6 5.4 3.2 3.2 0 0 1-5.4 1 3.3 3.3 0 0 1-5.3-1.7z"/><path d="M8.5 16.5v3.5M15 16.5v3.5"/><ellipse cx="19.3" cy="12" rx="1.9" ry="2.4" fill="currentColor"/></svg>',
+    predeni: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><circle cx="11" cy="11" r="1.4" fill="currentColor"/><path d="M11 4v14M4 11h14M6 6l10 10M16 6 6 16"/><path d="M18 17l3 4"/></svg>',
+    barveni: '<svg viewBox="0 0 24 24"><path d="M12 3c3.5 4.4 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.6 6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg>',
+    obchod: '<svg viewBox="0 0 24 24"><path d="M4 9h16l-1.2 11H5.2z"/><path d="M8.5 9V7a3.5 3.5 0 0 1 7 0v2"/></svg>',
+    ravelry: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M5 9c4 0 9 2 13 7M4.5 13.5c4-1 9 0 11.5 4.5M8 4.8c4 2 7 6 8 13"/></svg>',
+    akce: '<svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>'
+  };
+  const PORADI = ['chov', 'predeni', 'barveni', 'obchod', 'ravelry', 'akce'];
+
+  const parametry = new URLSearchParams(location.search);
+  const vlozeni = parametry.has('vlozeni');
+  if (vlozeni) document.body.classList.add('vlozeni');
+
+  /* ---------- pomocné funkce ---------- */
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const bezpecnyOdkaz = (u) => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
+  const bezDiakritiky = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const ikona = (k, velikost) => `<span class="ikona k-${k}"${velikost ? ` style="width:${velikost}px;height:${velikost}px"` : ''}>${IKONY[k] || ''}</span>`;
+
+  function nactiCSV(text) {
+    text = text.replace(/^﻿/, '');
+    const prvni = text.split(/\r?\n/, 1)[0] || '';
+    const odd = (prvni.match(/;/g) || []).length >= (prvni.match(/,/g) || []).length ? ';' : ',';
+    const radky = []; let radek = [], pole = '', uvoz = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (uvoz) {
+        if (c === '"' && text[i + 1] === '"') { pole += '"'; i++; }
+        else if (c === '"') uvoz = false;
+        else pole += c;
+      } else if (c === '"' && pole === '') uvoz = true;
+      else if (c === odd) { radek.push(pole); pole = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && text[i + 1] === '\n') i++;
+        radek.push(pole); radky.push(radek); radek = []; pole = '';
+      } else pole += c;
+    }
+    if (pole !== '' || radek.length) { radek.push(pole); radky.push(radek); }
+    const hlava = (radky.shift() || []).map((h) => h.trim().toLowerCase());
+    return radky
+      .filter((r) => r.some((x) => x.trim() !== ''))
+      .map((r) => Object.fromEntries(hlava.map((h, i) => [h, (r[i] || '').trim()])));
+  }
+
+  function datum(s) {
+    s = String(s || '').trim();
+    let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+    m = s.match(/^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})$/);
+    if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
+    return null;
+  }
+  const cislo = (s) => { const n = parseFloat(String(s || '').replace(',', '.')); return Number.isFinite(n) ? n : null; };
+  const MESICE = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'];
+  const DNY = ['ne', 'po', 'út', 'st', 'čt', 'pá', 'so'];
+  const fDatum = (d) => d ? `${d.getDate()}. ${d.getMonth() + 1}. ${d.getFullYear()}` : '';
+  function fRozsah(a) {
+    const od = a.od, d = a.do;
+    if (!d || +d === +od) return `${DNY[od.getDay()]} ${fDatum(od)}`;
+    if (od.getMonth() === d.getMonth() && od.getFullYear() === d.getFullYear()) return `${od.getDate()}.–${fDatum(d)}`;
+    return `${fDatum(od)} – ${fDatum(d)}`;
+  }
+  const profily = (n) => n === 1 ? 'profil' : (n >= 2 && n <= 4 ? 'profily' : 'profilů');
+  const dnes = new Date(); dnes.setHours(0, 0, 0, 0);
+
+  /* ---------- stav ---------- */
+  let zaznamy = [];
+  const zapnute = new Set(PORADI);
+  const pozadovane = (parametry.get('vrstvy') || '').split(',').map((x) => x.trim()).filter((x) => KATEGORIE[x]);
+  if (pozadovane.length) { zapnute.clear(); pozadovane.forEach((x) => zapnute.add(x)); }
+  let vybrany = null, hledany = '', plemeno = '', archiv = false, ravelryDatum = null;
+
+  /* ---------- mapa ---------- */
+  const CESKO = L.latLngBounds([48.55, 12.09], [51.06, 18.86]);
+  const mapa = L.map('mapa-platno', { zoomSnap: 0.25, minZoom: 6, maxZoom: 18, maxBounds: CESKO.pad(0.6), scrollWheelZoom: !vlozeni });
+  mapa.fitBounds(CESKO, { padding: [8, 8] });
+  mapa.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+  if (vlozeni) mapa.on('click focus', () => mapa.scrollWheelZoom.enable());
+
+  let chybDlazdic = 0;
+  const podklad = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    subdomains: 'abcd', maxZoom: 19,
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/attributions">CARTO</a>'
+  }).addTo(mapa);
+  podklad.on('tileerror', () => { if (++chybDlazdic === 4 && kraje) kraje.setStyle({ fillOpacity: 1 }); });
+
+  let kraje = null;
+  fetch('data/kraje.geojson').then((r) => r.json()).then((g) => {
+    kraje = L.geoJSON(g, {
+      interactive: false,
+      style: { color: '#2f4a3a', weight: 1.2, opacity: 0.55, fillColor: '#fbf5ea', fillOpacity: chybDlazdic >= 4 ? 1 : 0 }
+    }).addTo(mapa);
+    kraje.bringToBack();
+  }).catch(() => {});
+
+  const vrstva = L.layerGroup().addTo(mapa);
+
+  mapa.on('contextmenu', (e) => {
+    const t = `${e.latlng.lat.toFixed(5)};${e.latlng.lng.toFixed(5)}`;
+    const div = document.createElement('div');
+    div.className = 'souradnice';
+    div.innerHTML = `<div>Souřadnice tohoto místa:</div><code>${t}</code><br><button class="tlacitko" type="button">Zkopírovat</button>`;
+    div.querySelector('button').addEventListener('click', (ev) => {
+      navigator.clipboard?.writeText(t).then(() => { ev.target.textContent = 'Zkopírováno'; }, () => { ev.target.textContent = 'Označte a zkopírujte ručně'; });
+    });
+    L.popup().setLatLng(e.latlng).setContent(div).openOn(mapa);
+  });
+
+  /* ---------- načtení dat ---------- */
+  const nacti = (soubor) => fetch(soubor, { cache: 'no-cache' }).then((r) => r.ok ? r.text() : '').then(nactiCSV).catch(() => []);
+
+  Promise.all([nacti('data/mista.csv'), nacti('data/akce.csv'), nacti('data/ravelry.csv')]).then(([mista, akce, ravelry]) => {
+    mista.forEach((m) => {
+      const kat = (m.kategorie || '').split(/[,|/]/).map((x) => x.trim().toLowerCase()).filter((x) => KATEGORIE[x]);
+      if (!kat.length) return;
+      zaznamy.push({
+        typ: 'misto', id: 'm-' + (m.id || zaznamy.length), kategorie: kat, nazev: m.nazev, obec: m.obec, adresa: m.adresa,
+        lat: cislo(m.lat), lon: cislo(m.lon), popis: m.popis,
+        plemena: (m.plemena || '').split(',').map((x) => x.trim()).filter(Boolean),
+        web: m.web, zdroj: m.zdroj, overeno: datum(m.overeno)
+      });
+    });
+    akce.forEach((a, i) => {
+      const od = datum(a.datum_od); if (!od) return;
+      const d = datum(a.datum_do) || od;
+      zaznamy.push({
+        typ: 'akce', id: 'a-' + (a.id || i), kategorie: ['akce'], nazev: a.nazev, obec: a.obec, misto: a.misto, cas: a.cas,
+        od, do: d, lat: cislo(a.lat), lon: cislo(a.lon), popis: a.popis, odkaz: a.odkaz, dalsi: a.dalsi_zdroj, overeno: datum(a.overeno)
+      });
+    });
+    ravelry.forEach((r, i) => {
+      const n = parseInt(r.pocet, 10); if (!n) return;
+      const d = datum(r.aktualizovano); if (d && (!ravelryDatum || d > ravelryDatum)) ravelryDatum = d;
+      zaznamy.push({ typ: 'ravelry', id: 'r-' + i, kategorie: ['ravelry'], nazev: r.obec, obec: r.obec, lat: cislo(r.lat), lon: cislo(r.lon), pocet: n, overeno: d });
+    });
+    pripravFiltry();
+    vykresli();
+    vykresliAkce();
+    stavDat();
+    otevriZHashe();
+  });
+
+  /* ---------- filtry ---------- */
+  const elFiltry = document.getElementById('filtry');
+  const elPlemenoObal = document.getElementById('plemeno-obal');
+  const elPlemeno = document.getElementById('plemeno');
+
+  function naMape(z) {
+    if (z.lat == null || z.lon == null) return false;
+    if (z.typ === 'akce' && z.do < dnes) return false;
+    return true;
+  }
+
+  function pripravFiltry() {
+    elFiltry.innerHTML = PORADI.map((k) => {
+      const n = zaznamy.filter((z) => z.kategorie.includes(k) && naMape(z)).length;
+      return `<button type="button" class="chip" data-k="${k}" aria-pressed="${zapnute.has(k)}">${ikona(k)}<span>${KATEGORIE[k].nazev}</span><span class="pocet">${n}</span></button>`;
+    }).join('');
+    elFiltry.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => {
+      const k = b.dataset.k;
+      zapnute.has(k) ? zapnute.delete(k) : zapnute.add(k);
+      b.setAttribute('aria-pressed', zapnute.has(k));
+      vykresli();
+    }));
+    const plemena = [...new Set(zaznamy.flatMap((z) => z.plemena || []))].sort((a, b) => a.localeCompare(b, 'cs'));
+    elPlemeno.innerHTML = '<option value="">Všechna plemena</option>' + plemena.map((p) => `<option>${esc(p)}</option>`).join('');
+  }
+  elPlemeno.addEventListener('change', () => { plemeno = elPlemeno.value; vykresli(); });
+  document.getElementById('hledat').addEventListener('input', (e) => { hledany = bezDiakritiky(e.target.value.trim()); vykresli(); });
+
+  function viditelne() {
+    return zaznamy.filter((z) => {
+      if (!naMape(z)) return false;
+      if (!z.kategorie.some((k) => zapnute.has(k))) return false;
+      if (plemeno && z.kategorie.includes('chov') && !z.plemena.includes(plemeno)) return false;
+      if (plemeno && !z.kategorie.includes('chov')) return false;
+      if (hledany && !bezDiakritiky([z.nazev, z.obec, z.misto, z.popis, (z.plemena || []).join(' ')].join(' ')).includes(hledany)) return false;
+      return true;
+    });
+  }
+
+  /* ---------- vykreslení mapy ---------- */
+  const znacky = new Map();
+  function vykresli() {
+    elPlemenoObal.hidden = !zapnute.has('chov') || !elPlemeno.options.length || elPlemeno.options.length < 2;
+    if (elPlemenoObal.hidden && plemeno) { plemeno = ''; elPlemeno.value = ''; }
+    vrstva.clearLayers(); znacky.clear();
+    const vid = viditelne();
+    vid.forEach((z) => {
+      const k = z.kategorie[0];
+      const html = `${ikona(k)}${z.typ === 'ravelry' ? `<span class="cislo">${z.pocet}</span>` : ''}`;
+      const m = L.marker([z.lat, z.lon], {
+        title: z.nazev, alt: z.nazev, riseOnHover: true,
+        icon: L.divIcon({ className: 'spendlik' + (vybrany === z ? ' vybrany' : ''), html, iconSize: [32, 32], iconAnchor: [16, 16] })
+      }).on('click', () => vyber(z, false));
+      m.addTo(vrstva); znacky.set(z, m);
+    });
+    if (vybrany && !vid.includes(vybrany)) vybrany = null;
+    vykresliPanel(vid);
+  }
+
+  /* ---------- panel s detailem ---------- */
+  const elPanel = document.getElementById('panel');
+  function vykresliPanel(vid) {
+    vid = vid || viditelne();
+    if (vybrany) { elPanel.innerHTML = detail(vybrany); navazPanel(); return; }
+    if (vlozeni) { elPanel.innerHTML = ''; return; }
+    const serazene = [...vid].sort((a, b) => a.typ === 'akce' && b.typ === 'akce' ? a.od - b.od : String(a.nazev).localeCompare(String(b.nazev), 'cs'));
+    const prazdneVrstvy = PORADI.filter((k) => zapnute.has(k) && !zaznamy.some((z) => z.kategorie.includes(k) && naMape(z)));
+    elPanel.innerHTML = `
+      <p class="panel-hlava">${vid.length ? `Na mapě: ${vid.length} ${vid.length === 1 ? 'záznam' : vid.length < 5 ? 'záznamy' : 'záznamů'}. Klikněte na špendlík nebo na název.` : 'Tomuto výběru zatím nic neodpovídá.'}</p>
+      <ul class="seznam">${serazene.map((z) => `<li><button type="button" data-id="${esc(z.id)}">${ikona(z.kategorie[0])}<span>${esc(z.nazev)}<small>${esc(z.typ === 'akce' ? fRozsah(z) + ' · ' + (z.obec || '') : z.typ === 'ravelry' ? z.pocet + ' ' + profily(z.pocet) + ' na Ravelry' : z.obec)}</small></span></button></li>`).join('')}</ul>
+      ${prazdneVrstvy.length ? `<p class="prazdne">Zatím bez záznamů: ${prazdneVrstvy.map((k) => KATEGORIE[k].nazev).join(', ')}. Přibudou po ověření.</p>` : ''}`;
+    elPanel.querySelectorAll('[data-id]').forEach((b) => b.addEventListener('click', () => vyber(zaznamy.find((z) => z.id === b.dataset.id), true)));
+  }
+
+  function detail(z) {
+    const kat = z.kategorie.map((k) => `${ikona(k, 22)}<span>${KATEGORIE[k].jeden}</span>`).join('');
+    const zpet = `<button type="button" class="zpet" data-zpet>${vlozeni ? '× Zavřít' : '← Zpět na seznam'}</button>`;
+    if (z.typ === 'ravelry') {
+      return `${zpet}<div class="kat">${kat}</div>
+        <h3>${esc(z.obec)} · ${z.pocet} ${profily(z.pocet)} na Ravelry</h3>
+        <p>Tolik profilů na Ravelry uvádí tuto obec jako svou lokalitu. Jména ani odkazy na profily neukazujeme.</p>
+        ${z.overeno ? `<p class="overeno">Stav k ${fDatum(z.overeno)}</p>` : ''}`;
+    }
+    if (z.typ === 'akce') {
+      const probiha = z.od <= dnes && z.do >= dnes;
+      return `${zpet}<div class="kat">${kat}${probiha ? '<span class="probiha">Probíhá</span>' : ''}</div>
+        <h3>${esc(z.nazev)}</h3>
+        <dl><dt>Kdy</dt><dd>${esc(fRozsah(z))}${z.cas ? ', ' + esc(z.cas) : ''}</dd>
+        <dt>Kde</dt><dd>${esc([z.misto, z.obec].filter(Boolean).join(', '))}</dd></dl>
+        ${z.popis ? `<p>${esc(z.popis)}</p>` : ''}
+        <div class="odkazy">${bezpecnyOdkaz(z.odkaz) ? `<a href="${esc(bezpecnyOdkaz(z.odkaz))}" target="_blank" rel="noopener">Pozvánka u pořadatele</a>` : ''}
+        ${bezpecnyOdkaz(z.dalsi) ? `<a href="${esc(bezpecnyOdkaz(z.dalsi))}" target="_blank" rel="noopener">Další zdroj</a>` : ''}
+        ${vlozeni ? `<a href="./#${esc(z.id)}" target="_blank" rel="noopener">Celý kalendář</a>` : ''}</div>
+        ${z.overeno ? `<p class="overeno">Ověřeno ${fDatum(z.overeno)}</p>` : ''}`;
+    }
+    return `${zpet}<div class="kat">${kat}</div>
+      <h3>${esc(z.nazev)}</h3>
+      <p class="misto">${esc([z.adresa || z.obec].filter(Boolean).join(''))}</p>
+      ${z.popis ? `<p>${esc(z.popis)}</p>` : ''}
+      ${z.plemena.length ? `<div class="stitky">${z.plemena.map((p) => `<span class="stitek">${esc(p)}</span>`).join('')}</div>` : ''}
+      <div class="odkazy">${bezpecnyOdkaz(z.web) ? `<a href="${esc(bezpecnyOdkaz(z.web))}" target="_blank" rel="noopener">Web</a>` : ''}
+      ${bezpecnyOdkaz(z.zdroj) && z.zdroj !== z.web ? `<a href="${esc(bezpecnyOdkaz(z.zdroj))}" target="_blank" rel="noopener">Zdroj</a>` : ''}</div>
+      ${z.overeno ? `<p class="overeno">Ověřeno ${fDatum(z.overeno)}</p>` : ''}`;
+  }
+
+  function navazPanel() {
+    elPanel.querySelector('[data-zpet]')?.addEventListener('click', () => {
+      vybrany = null; vykresli();
+      if (!vlozeni && location.hash.match(/^#[mar]-/)) history.replaceState(null, '', location.pathname + location.search);
+    });
+  }
+
+  function vyber(z, priblizit) {
+    if (!z) return;
+    vybrany = z;
+    vykresli();
+    if (priblizit && z.lat != null) mapa.flyTo([z.lat, z.lon], Math.max(mapa.getZoom(), 10), { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 0.8 });
+    if (!vlozeni) {
+      history.replaceState(null, '', location.pathname + location.search + '#' + z.id);
+      if (matchMedia('(max-width: 900px)').matches && priblizit === false) elPanel.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  function otevriZHashe() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (!/^[mar]-/.test(h)) return;
+    const z = zaznamy.find((x) => x.id === h);
+    if (!z) return;
+    if (z.typ === 'akce' && z.do < dnes) { archiv = true; vykresliAkce(); document.getElementById('akce').scrollIntoView(); return; }
+    z.kategorie.forEach((k) => zapnute.add(k));
+    pripravFiltry();
+    vyber(z, true);
+  }
+
+  /* ---------- kalendář ---------- */
+  const elAkce = document.getElementById('seznam-akci');
+  const tabB = document.getElementById('tab-budouci'), tabA = document.getElementById('tab-archiv');
+  [tabB, tabA].forEach((t) => t.addEventListener('click', () => { archiv = t === tabA; vykresliAkce(); }));
+
+  function vykresliAkce() {
+    tabB.setAttribute('aria-selected', !archiv); tabA.setAttribute('aria-selected', archiv);
+    const akce = zaznamy.filter((z) => z.typ === 'akce' && (archiv ? z.do < dnes : z.do >= dnes))
+      .sort((a, b) => archiv ? b.od - a.od : a.od - b.od);
+    if (!akce.length) {
+      elAkce.innerHTML = `<p class="prazdne">${archiv ? 'Archiv je zatím prázdný. Akce se sem přesunou samy, jakmile proběhnou.' : 'Teď tu nejsou žádné nadcházející akce.'}</p>`;
+      return;
+    }
+    let mesic = '', html = '';
+    akce.forEach((a) => {
+      const m = `${MESICE[a.od.getMonth()]} ${a.od.getFullYear()}`;
+      if (m !== mesic) { html += `<h3 class="mesic">${m.charAt(0).toUpperCase() + m.slice(1)}</h3>`; mesic = m; }
+      const vice = +a.do !== +a.od;
+      const den = vice ? `${a.od.getDate()}.–${a.do.getDate()}.` : `${a.od.getDate()}.`;
+      const dny = vice ? `${DNY[a.od.getDay()]}–${DNY[a.do.getDay()]}` : DNY[a.od.getDay()];
+      const probiha = a.od <= dnes && a.do >= dnes;
+      html += `<article class="akce" id="karta-${esc(a.id)}">
+        <div class="datum"><b>${den}</b><span>${dny}${a.od.getMonth() !== a.do.getMonth() ? ' · ' + (a.do.getMonth() + 1) + '.' : ''}</span></div>
+        <div>
+          <h3>${esc(a.nazev)}${probiha ? '<span class="probiha">Probíhá</span>' : ''}</h3>
+          <p class="kde">${esc(fRozsah(a))}${a.cas ? ', ' + esc(a.cas) : ''} · ${esc([a.misto, a.obec].filter(Boolean).join(', '))}</p>
+          ${a.popis ? `<p>${esc(a.popis)}</p>` : ''}
+          <div class="odkazy">
+            ${bezpecnyOdkaz(a.odkaz) ? `<a href="${esc(bezpecnyOdkaz(a.odkaz))}" target="_blank" rel="noopener">Pozvánka u pořadatele</a>` : ''}
+            ${bezpecnyOdkaz(a.dalsi) ? `<a href="${esc(bezpecnyOdkaz(a.dalsi))}" target="_blank" rel="noopener">Další zdroj</a>` : ''}
+            ${!archiv && a.lat != null ? `<button type="button" data-mapa="${esc(a.id)}">Ukázat na mapě</button>` : ''}
+          </div>
+        </div>
+      </article>`;
+    });
+    elAkce.innerHTML = html;
+    elAkce.querySelectorAll('[data-mapa]').forEach((b) => b.addEventListener('click', () => {
+      zapnute.add('akce'); pripravFiltry();
+      document.getElementById('mapa').scrollIntoView();
+      vyber(zaznamy.find((z) => z.id === b.dataset.mapa), true);
+    }));
+  }
+
+  /* ---------- vložení na web, stav dat ---------- */
+  const adresa = location.hostname.endsWith('atlasvlny.cz') ? 'https://atlasvlny.cz/' : new URL('./', location.href).href.split('?')[0];
+  const kod = `<iframe src="${adresa}?vlozeni" width="100%" height="520" style="border:0;border-radius:12px" loading="lazy" title="Atlas vlny – mapa"></iframe>`;
+  const elKod = document.getElementById('kod-vlozeni');
+  if (elKod) elKod.textContent = kod;
+  document.getElementById('kopirovat')?.addEventListener('click', (e) => {
+    navigator.clipboard?.writeText(kod).then(() => { e.target.textContent = 'Zkopírováno'; }, () => { e.target.textContent = 'Označte kód a zkopírujte ručně'; });
+  });
+
+  function stavDat() {
+    const el = document.getElementById('stav-dat'); if (!el) return;
+    const mista = zaznamy.filter((z) => z.typ === 'misto').length;
+    const akce = zaznamy.filter((z) => z.typ === 'akce').length;
+    const tvar = (n, a, b, c) => n === 1 ? a : (n >= 2 && n <= 4 ? b : c);
+    el.textContent = `V atlasu je teď ${mista} ${tvar(mista, 'místo', 'místa', 'míst')} a ${akce} ${tvar(akce, 'akce', 'akce', 'akcí')}.` + (ravelryDatum ? ` Vrstva Ravelry je aktuální k ${fDatum(ravelryDatum)}.` : ' Vrstva Ravelry zatím čeká na první sčítání.');
+  }
+
+  if (vlozeni) {
+    const a = document.createElement('a');
+    a.className = 'vlastni-odkaz'; a.href = './'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Atlas vlny ↗';
+    document.querySelector('.mapa-mrizka').appendChild(a);
+  }
+  window.addEventListener('hashchange', otevriZHashe);
+}

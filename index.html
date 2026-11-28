@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas vlny</title>
+<meta name="description" content="Mapa lidí, míst a akcí kolem vlny v Česku: chovatelé ovcí, přadlenky, barvíři, obchody s vlnou a kalendář vlněných akcí.">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/atlas.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232f4a3a'/%3E%3Cpath d='M6 14c6-5 14-5 20 2M5 19c7-4 15-3 21 3M9 8c5 1 11 6 13 18' stroke='%23f6efe2' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="hlavicka">
+  <div class="hlavicka-in">
+    <a class="znacka" href="./">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M6 14c6-5 14-5 20 2M5 19c7-4 15-3 21 3M9 8c5 1 11 6 13 18"/></svg>
+      <span>
+        <strong>Atlas vlny</strong>
+        <small>Mapa lidí, míst a akcí kolem vlny v Česku</small>
+      </span>
+    </a>
+    <nav class="menu" aria-label="Hlavní">
+      <a href="#mapa">Mapa</a>
+      <a href="#akce">Akce</a>
+      <a href="#vlozit">Vložit na web</a>
+      <a href="#o-atlasu">O atlasu</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="mapa" class="mapa-sekce" aria-label="Mapa">
+    <div class="ovladani">
+      <div class="filtry" id="filtry" role="group" aria-label="Co ukázat na mapě"></div>
+      <div class="hledani">
+        <label class="pole">
+          <span class="sr">Hledat</span>
+          <input id="hledat" type="search" placeholder="Hledat obec nebo název" autocomplete="off">
+        </label>
+        <label class="pole" id="plemeno-obal" hidden>
+          <span class="sr">Plemeno ovcí</span>
+          <select id="plemeno"><option value="">Všechna plemena</option></select>
+        </label>
+      </div>
+    </div>
+    <div class="mapa-mrizka">
+      <div id="mapa-platno" class="mapa-platno" role="region" aria-label="Interaktivní mapa Česka"></div>
+      <aside id="panel" class="panel" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section id="akce" class="sekce">
+    <div class="sekce-in">
+      <div class="sekce-hlava">
+        <h2>Kalendář vlněných akcí</h2>
+        <div class="prepinac" role="tablist" aria-label="Které akce ukázat">
+          <button role="tab" id="tab-budouci" aria-selected="true">Nadcházející</button>
+          <button role="tab" id="tab-archiv" aria-selected="false">Archiv</button>
+        </div>
+      </div>
+      <p class="uvod">Setkání, dílny, festivaly i dílčí programy větších akcí, kde jde o vlnu: od ovcí a stříhání přes předení a barvení po pletení a opravy. U každé akce je odkaz na původní pozvánku.</p>
+      <div id="seznam-akci" class="seznam-akci"></div>
+    </div>
+  </section>
+
+  <section id="vlozit" class="sekce sekce-svetla">
+    <div class="sekce-in uzka">
+      <h2>Vložit mapu na svůj web</h2>
+      <p>Mapu si můžete vložit na vlastní stránky. Zkopírujte tento kód a vložte ho do stránky tam, kde má mapa být. Když v atlasu něco přibude, změna se u vás ukáže sama.</p>
+      <pre class="kod"><code id="kod-vlozeni"></code></pre>
+      <p class="akce-radek">
+        <button id="kopirovat" class="tlacitko">Zkopírovat kód</button>
+        <a id="nahled-vlozeni" class="odkaz" href="./?vlozeni" target="_blank" rel="noopener">Jak to bude vypadat</a>
+      </p>
+      <p class="pozn">Na konec adresy můžete přidat, které vrstvy se mají ukázat, třeba <code>?vlozeni&amp;vrstvy=chov,predeni</code>.</p>
+    </div>
+  </section>
+
+  <section id="o-atlasu" class="sekce">
+    <div class="sekce-in uzka">
+      <h2>O atlasu</h2>
+      <p>Atlas vlny sbírá na jedno místo chovatele ovcí, přadlenky, barvíře, obchody s vlnou bez akrylu a akce, kde se kolem vlny něco děje. Každý záznam má odkaz na zdroj a datum, kdy jsme ho ověřili.</p>
+      <p>Vrstva Ravelry ukazuje u obce jen počet profilů na Ravelry, které tu obec uvádějí jako svou lokalitu. Žádná jména ani odkazy na profily.</p>
+      <p>Záznamy přidáváme ručně, vždy až po ověření u pořadatele nebo v jiném veřejném zdroji.</p>
+      <p class="pozn" id="stav-dat"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="paticka">
+  <p>Atlas vlny · <a href="https://atlasvlny.cz">atlasvlny.cz</a></p>
+  <p class="pozn">Mapový podklad © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/attributions">CARTO</a></p>
+</footer>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="js/atlas.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+# Jak upravovat Atlas vlny
+
+Všechno, co je vidět na mapě a v kalendáři, je ve třech tabulkách ve složce `data`.
+Kód webu kvůli tomu nikdy měnit nemusíš.
+
+| Soubor | Co v něm je |
+|---|---|
+| `data/mista.csv` | chovatelé, přadlenky, barvíři, obchody |
+| `data/akce.csv` | kalendář akcí |
+| `data/ravelry.csv` | počty profilů na Ravelry podle obcí |
+
+Každý řádek je jeden záznam. Údaje v řádku jsou oddělené **středníkem** `;`.
+Pořadí údajů musí odpovídat prvnímu řádku (hlavičce). Prázdný údaj = dva středníky za sebou `;;`.
+
+## Jak přidat nebo opravit záznam na GitHubu
+
+1. Na GitHubu otevři repozitář a klikni na složku `data` a pak na soubor, třeba `akce.csv`.
+2. Vpravo nahoře klikni na ikonu tužky (Edit).
+3. Na konec připiš nový řádek (nejlépe zkopíruj existující řádek a přepiš ho).
+4. Vpravo nahoře klikni na zelené **Commit changes…** a pak ještě jednou **Commit changes**.
+5. Asi za minutu se změna ukáže na webu. Když ne, obnov stránku (Ctrl+F5).
+
+Když se něco pokazí, nic se neztratí: GitHub si pamatuje každou předchozí verzi.
+
+## Souřadnice místa
+
+Na mapě Atlasu klikni na místo **pravým tlačítkem myši**. Ukáže se okénko se souřadnicemi
+ve tvaru `49.21122;16.58471` a tlačítkem Zkopírovat. Vlož je do řádku na místo `lat;lon`.
+
+## mista.csv – sloupce
+
+- `id` – krátký jedinečný název bez mezer a diakritiky, např. `farma-u-ovecek`
+- `kategorie` – `chov`, `predeni`, `barveni`, `obchod`; víc najednou odděl čárkou: `predeni,barveni`
+- `nazev`, `obec`, `adresa` (adresu vyplň jen u veřejných provozoven)
+- `lat`, `lon` – souřadnice
+- `popis` – pár vět
+- `plemena` – u chovů, oddělená čárkou: `Shetlandská ovce, Valaška`
+- `web` – odkaz na web nebo Facebook, začíná `https://`
+- `zdroj` – odkud údaj máme
+- `overeno` – datum ověření
+
+## akce.csv – sloupce
+
+- `id`, `nazev`
+- `datum_od`, `datum_do` – `2026-12-05` nebo `5. 12. 2026`; jednodenní akce má `datum_do` prázdné
+- `cas` – např. `10:00–17:00`
+- `misto`, `obec`, `lat`, `lon`
+- `popis` – co se tam s vlnou děje
+- `odkaz` – pozvánka pořadatele; `dalsi_zdroj` – nepovinný druhý zdroj
+- `overeno` – datum ověření
+
+Akce se po skončení samy přesunou do Archivu.
+
+## ravelry.csv – sloupce
+
+`obec;lat;lon;pocet;aktualizovano` – jen počet, nikdy jména.
+
+## Pravidla
+
+- Repozitář je veřejný. Piš jen údaje, které už jsou veřejné a které se smějí zveřejnit.
+- Když text obsahuje středník, dej celý text do uvozovek: `"Prodej; kurzy"`.

@@ -1,0 +1,160 @@
+/*
+  VOICE   klidný, vlídný, řemeslný
+  IDEA    ručně vedený atlas: mapa je hlavní, detail jako lístek vedle ní
+  PICTURE živá mapa Česka s barevnými špendlíky podle kategorií
+  COLOUR  teplá krémová, tmavě zelená, tlumená cihlová (přání autorky)
+  LAYOUT  mapa + panel vedle (počítač), pod sebou (mobil); kalendář pod mapou
+*/
+:root{
+  --krem:#f6efe2; --krem2:#efe5d2; --papir:#fffaf1;
+  --zelena:#2f4a3a; --zelena2:#4d6b58; --cihla:#a5543f;
+  --inkoust:#26302a; --sedy:#6c6a60; --linka:#dccfb6;
+  --k-chov:#2f4a3a; --k-predeni:#7a5c7e; --k-barveni:#b07a26; --k-obchod:#a5543f; --k-ravelry:#3f6c84; --k-akce:#8b3f4f;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--krem);color:var(--inkoust);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3,.znacka strong{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-weight:700;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 .4em;color:var(--zelena)}
+a{color:var(--zelena)}
+a:hover{color:var(--cihla)}
+:focus-visible{outline:3px solid var(--cihla);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+
+/* hlavička */
+.hlavicka{background:var(--zelena);color:var(--krem);position:sticky;top:0;z-index:1000}
+.hlavicka-in{max-width:calc(1320px + 2*max(3vw,14px));margin:0 auto;padding:10px max(3vw,14px);display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.znacka{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+.znacka:hover{color:inherit}
+.znacka svg{width:38px;height:38px;flex:none}
+.znacka svg circle{fill:var(--krem)}
+.znacka svg path{stroke:var(--cihla);stroke-width:2.2;fill:none;stroke-linecap:round}
+.znacka strong{display:block;font-size:26px}
+.znacka small{display:block;font-size:14px;opacity:.85}
+.menu{display:flex;gap:4px;flex-wrap:wrap}
+.menu a{color:var(--krem);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
+.menu a:hover{background:rgba(255,255,255,.12);color:#fff}
+
+/* ovládání mapy */
+.mapa-sekce{max-width:calc(1320px + 2*max(3vw,14px));margin:0 auto;padding:16px max(3vw,14px) 24px}
+.ovladani{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.filtry{display:flex;flex-wrap:wrap;gap:8px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 6px;border-radius:999px;border:1.5px solid var(--linka);background:var(--papir);color:var(--inkoust);font:inherit;font-size:15px;cursor:pointer}
+.chip .ikona{width:30px;height:30px}
+.chip .pocet{font-size:13px;color:var(--sedy)}
+.chip[aria-pressed=false]{background:transparent;color:var(--sedy)}
+.chip[aria-pressed=false] .ikona{filter:grayscale(1);opacity:.45}
+.chip[aria-pressed=true]{border-color:var(--zelena2)}
+.hledani{display:flex;gap:8px;flex-wrap:wrap}
+.pole input,.pole select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--linka);background:var(--papir);color:var(--inkoust);width:240px;max-width:100%}
+
+/* ikony */
+.ikona{display:inline-grid;place-items:center;border-radius:50%;color:#fff;flex:none}
+.ikona svg{width:62%;height:62%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.k-chov{background:var(--k-chov)}.k-predeni{background:var(--k-predeni)}.k-barveni{background:var(--k-barveni)}
+.k-obchod{background:var(--k-obchod)}.k-ravelry{background:var(--k-ravelry)}.k-akce{background:var(--k-akce)}
+
+/* mapa a panel */
+.mapa-mrizka{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:stretch}
+.mapa-platno{height:min(72vh,680px);min-height:420px;border-radius:14px;border:1.5px solid var(--linka);background:var(--krem2);overflow:hidden}
+.panel{background:var(--papir);border:1.5px solid var(--linka);border-radius:14px;padding:18px;height:min(72vh,680px);min-height:420px;overflow:auto}
+@media (max-width:900px){
+  .mapa-mrizka{grid-template-columns:minmax(0,1fr)}
+  .mapa-platno{height:62vh;min-height:360px}
+  .panel{height:auto;min-height:0;max-height:none}
+}
+.panel h3{font-size:24px;margin:.2em 0 .3em;color:var(--zelena)}
+.panel .kat{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--sedy);align-items:center}
+.panel .misto{color:var(--sedy);margin:0 0 .8em}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px;margin:12px 0}
+.panel dt{color:var(--sedy)}
+.panel dd{margin:0}
+.zpet{background:none;border:0;padding:8px 0;font:inherit;font-size:15px;color:var(--zelena);cursor:pointer;min-height:44px}
+.zpet:hover{color:var(--cihla)}
+.stitky{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.stitek{background:var(--krem2);border-radius:999px;padding:3px 10px;font-size:13px}
+.seznam{list-style:none;margin:8px 0 0;padding:0}
+.seznam li+li{border-top:1px solid var(--krem2)}
+.seznam button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:10px 4px;font:inherit;color:inherit;cursor:pointer;min-height:44px}
+.seznam button:hover{background:var(--krem)}
+.seznam .ikona{width:28px;height:28px}
+.seznam small{display:block;color:var(--sedy);font-size:13px}
+.prazdne{color:var(--sedy);font-size:15px;background:var(--krem);border-radius:10px;padding:10px 12px}
+.overeno{font-size:13px;color:var(--sedy)}
+.panel-hlava{font-size:15px;color:var(--sedy);margin:0}
+
+/* špendlíky */
+.spendlik{background:none;border:0}
+.spendlik .ikona{width:32px;height:32px;box-shadow:0 2px 6px rgba(38,48,42,.35);border:2px solid #fffaf1}
+.spendlik.vybrany .ikona{transform:scale(1.25);box-shadow:0 0 0 4px rgba(165,84,63,.45),0 2px 6px rgba(38,48,42,.35)}
+.spendlik .cislo{position:absolute;right:-6px;top:-6px;background:var(--cihla);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 5px;border:1.5px solid #fffaf1}
+.leaflet-container{font:inherit;background:var(--krem2)}
+.leaflet-tile-pane{filter:sepia(.18) saturate(.85)}
+.leaflet-popup-content-wrapper{border-radius:10px}
+.souradnice button{margin-top:6px}
+
+/* sekce */
+.sekce{padding:clamp(28px,4vw,56px) max(3vw,14px)}
+.sekce-svetla{background:var(--papir);border-block:1.5px solid var(--linka)}
+.sekce-in{max-width:1320px;margin:0 auto}
+.sekce-in.uzka{max-width:760px}
+.sekce-hlava{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.uvod{max-width:68ch;color:var(--sedy);margin:.2em 0 1.4em}
+.prepinac{display:inline-flex;border:1.5px solid var(--linka);border-radius:999px;padding:3px;background:var(--papir)}
+.prepinac button{font:inherit;font-size:15px;border:0;background:none;padding:8px 16px;border-radius:999px;min-height:40px;cursor:pointer;color:var(--inkoust)}
+.prepinac button[aria-selected=true]{background:var(--zelena);color:var(--krem)}
+
+/* kalendář */
+.mesic{font-size:15px;color:var(--cihla);font-weight:700;margin:1.6em 0 .6em;text-transform:none}
+.mesic:first-child{margin-top:0}
+.akce{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--linka)}
+.datum{background:var(--papir);border:1.5px solid var(--linka);border-radius:12px;text-align:center;padding:8px 4px;align-self:start}
+.datum b{display:block;font-family:Charter,Cambria,Georgia,serif;font-size:26px;line-height:1.1;color:var(--zelena);white-space:nowrap}
+.datum span{display:block;font-size:13px;color:var(--sedy)}
+.akce h3{font-size:21px;margin:0 0 4px;color:var(--inkoust)}
+.akce .kde{color:var(--sedy);font-size:15px;margin:0 0 6px}
+.akce p{margin:0 0 8px;max-width:70ch}
+.odkazy{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:15px}
+.odkazy button{background:none;border:0;padding:0;font:inherit;color:var(--zelena);text-decoration:underline;cursor:pointer}
+.probiha{display:inline-block;background:var(--cihla);color:#fff;font-size:12px;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+
+/* vložení */
+.kod{background:var(--inkoust);color:var(--krem);padding:14px 16px;border-radius:10px;overflow-x:auto;white-space:pre-wrap}
+.kod code{color:inherit}
+.akce-radek{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.tlacitko{font:inherit;background:var(--zelena);color:var(--krem);border:0;border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer}
+.tlacitko:hover{background:var(--cihla)}
+.pozn{font-size:14px;color:var(--sedy)}
+.paticka{text-align:center;padding:24px 14px 36px;color:var(--sedy);font-size:14px}
+.paticka p{margin:.3em 0}
+
+@media (max-width:600px){
+  .hlavicka{position:static}
+  .mapa-platno{height:58vh}
+  .znacka strong{font-size:22px}
+  .znacka small{font-size:13px}
+  .menu a{padding:8px 9px;font-size:14px}
+  .pole input,.pole select{width:100%}
+  .hledani,.pole{width:100%}
+  .akce{grid-template-columns:70px minmax(0,1fr);gap:12px}
+  .datum b{font-size:21px}
+}
+
+/* režim pro vložení na cizí web */
+body.vlozeni{background:var(--papir)}
+body.vlozeni .hlavicka,body.vlozeni .sekce,body.vlozeni .paticka{display:none}
+body.vlozeni .mapa-sekce{padding:0;max-width:none;height:100vh;display:flex;flex-direction:column}
+body.vlozeni .ovladani{scrollbar-width:thin;padding:8px 10px;margin:0;gap:6px;flex-wrap:nowrap;overflow-x:auto;background:var(--papir);border-bottom:1px solid var(--linka)}
+body.vlozeni .filtry{flex-wrap:nowrap}
+body.vlozeni .chip{min-height:38px;font-size:14px;white-space:nowrap}
+body.vlozeni .chip .ikona{width:26px;height:26px}
+body.vlozeni .hledani{display:none}
+body.vlozeni .mapa-mrizka{display:block;position:relative;flex:1}
+body.vlozeni .mapa-platno{height:100%;min-height:0;border:0;border-radius:0}
+body.vlozeni .panel{position:absolute;z-index:800;left:10px;bottom:10px;width:min(340px,calc(100% - 20px));height:auto;max-height:60%;min-height:0;box-shadow:0 6px 24px rgba(38,48,42,.25)}
+body.vlozeni .panel:empty{display:none}
+.vlastni-odkaz{position:absolute;z-index:800;right:10px;top:10px;background:var(--zelena);color:var(--krem);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.vlastni-odkaz:hover{color:#fff;background:var(--cihla)}
