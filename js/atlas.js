@@ -90,9 +90,9 @@
   if (vlozeni) mapa.on('click focus', () => mapa.scrollWheelZoom.enable());
 
   let chybDlazdic = 0;
-  const podklad = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-    subdomains: 'abcd', maxZoom: 19,
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/attributions">CARTO</a>'
+  const podklad = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">přispěvatelé OpenStreetMap</a>'
   }).addTo(mapa);
   podklad.on('tileerror', () => { if (++chybDlazdic === 4 && kraje) kraje.setStyle({ fillOpacity: 1 }); });
 

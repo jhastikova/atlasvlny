@@ -92,7 +92,7 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .spendlik.vybrany .ikona{transform:scale(1.25);box-shadow:0 0 0 4px rgba(165,84,63,.45),0 2px 6px rgba(38,48,42,.35)}
 .spendlik .cislo{position:absolute;right:-6px;top:-6px;background:var(--cihla);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 5px;border:1.5px solid #fffaf1}
 .leaflet-container{font:inherit;background:var(--krem2)}
-.leaflet-tile-pane{filter:sepia(.18) saturate(.85)}
+.leaflet-tile-pane{filter:sepia(.3) saturate(.6) brightness(1.03)}
 .leaflet-popup-content-wrapper{border-radius:10px}
 .souradnice button{margin-top:6px}
 
