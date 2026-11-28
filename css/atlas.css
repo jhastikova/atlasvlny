@@ -211,3 +211,12 @@ table.doba td{padding:3px 0}
 table.doba tr.dnes th,table.doba tr.dnes td{font-weight:600;color:var(--inkoust)}
 .doba-vyjimky{margin:0;padding-left:18px;font-size:14px}
 .doba-text{font-size:14px}
+.vyber-foto{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none;background:var(--krem2)}
+.plemena{display:grid;gap:10px}
+.plemeno{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:start;padding:10px;border:1px solid var(--linka);border-radius:12px;background:var(--papir)}
+.plemeno img{width:84px;height:84px;border-radius:10px;object-fit:cover;background:var(--krem2)}
+.plemeno strong{display:block;font-size:15px}
+.plemeno p{margin:4px 0 6px;font-size:14px;line-height:1.4}
+.plemeno small{font-size:12px;color:var(--sedy)}
+.plemeno small a{color:var(--sedy)}
+.plemeno-vybrane{border-color:var(--inkoust)}

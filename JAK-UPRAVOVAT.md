@@ -66,3 +66,16 @@ Akce se po skončení samy přesunou do Archivu.
 
 - Repozitář je veřejný. Piš jen údaje, které už jsou veřejné a které se smějí zveřejnit.
 - Když text obsahuje středník, dej celý text do uvozovek: `"Prodej; kurzy"`.
+
+## plemena.csv – popisy a fotky plemen
+
+Každé plemeno ze sloupce `plemena` v mista.csv může mít v plemena.csv svůj řádek. Název musí být napsaný úplně stejně.
+
+- `plemeno` – název, např. `Shetlandská ovce`
+- `foto` – odkaz na obrázek (používáme fotky z Wikimedia Commons, které se smí volně použít s uvedením autora)
+- `foto_autor`, `foto_licence`, `foto_zdroj` – kdo fotku pořídil, pod jakou licencí a odkaz na stránku fotky
+- `popis` – dvě věty o plemeni a jeho vlně
+- `odkaz` – kde si o plemeni přečíst víc (třeba Wikipedie)
+
+Když plemeno v plemena.csv chybí, ukáže se jen jeho název bez fotky.
+

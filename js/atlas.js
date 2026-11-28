@@ -225,10 +225,25 @@
     return `<p class="mezinadpis">Otevírací doba</p>${radky ? `<table class="doba">${radky}</table>` : ''}${vyj}`;
   }
 
+  /* ---------- plemena ovcí (data/plemena.csv) ---------- */
+  const PLEMENA = {};
+  const fotoPlemene = (jmeno) => { const p = PLEMENA[jmeno]; const u = p && bezpecnyOdkaz(p.foto);
+    return u ? `<img class="vyber-foto" src="${esc(u)}" alt="" loading="lazy">` : '<span class="vyber-foto"></span>'; };
+  function kartaPlemene(jmeno) {
+    const p = PLEMENA[jmeno] || {};
+    const foto = bezpecnyOdkaz(p.foto), zdroj = bezpecnyOdkaz(p.foto_zdroj), odkaz = bezpecnyOdkaz(p.odkaz);
+    const vybrane = VYBERY[1].vybrane.has(jmeno);
+    return `<div class="plemeno${vybrane ? ' plemeno-vybrane' : ''}">
+      ${foto ? `<img src="${esc(foto)}" alt="${esc(jmeno)}" loading="lazy">` : ''}
+      <div><strong>${esc(jmeno)}</strong>${p.popis ? `<p>${esc(p.popis)}</p>` : ''}
+      <small>${odkaz ? `<a href="${esc(odkaz)}" target="_blank" rel="noopener">O plemeni</a>` : ''}${foto ? `${odkaz ? ' · ' : ''}Foto: ${zdroj ? `<a href="${esc(zdroj)}" target="_blank" rel="noopener">${esc(p.foto_autor || 'Wikimedia Commons')}</a>` : esc(p.foto_autor || '')}${p.foto_licence ? ', ' + esc(p.foto_licence) : ''}` : ''}</small></div></div>`;
+  }
+
   /* ---------- načtení dat ---------- */
   const nacti = (soubor) => fetch(soubor, { cache: 'no-cache' }).then((r) => r.ok ? r.text() : '').then(nactiCSV).catch(() => []);
 
-  Promise.all([nacti('data/mista.csv'), nacti('data/akce.csv'), nacti('data/ravelry.csv')]).then(([mista, akce, ravelry]) => {
+  Promise.all([nacti('data/mista.csv'), nacti('data/akce.csv'), nacti('data/ravelry.csv'), nacti('data/plemena.csv')]).then(([mista, akce, ravelry, plemena]) => {
+    plemena.forEach((p) => { if (p.plemeno) PLEMENA[p.plemeno.trim()] = p; });
     mista.forEach((m) => {
       const kat = (m.kategorie || '').split(/[,|/]/).map((x) => x.trim().toLowerCase()).filter((x) => KATEGORIE[x]);
       if (!kat.length) return;
@@ -264,7 +279,7 @@
   /* ---------- filtry ---------- */
   const elFiltry = document.getElementById('filtry');
   /* Zaškrtávací výběr (značky příze, plemena ovcí): vybere záznamy, které mají aspoň jednu zaškrtnutou položku. */
-  function zaskrtavaciVyber(jmeno, pole, kategorie, vseText, popisky) {
+  function zaskrtavaciVyber(jmeno, pole, kategorie, vseText, popisky, nahled) {
     const v = { pole, kategorie, vybrane: new Set(),
       obal: document.getElementById(jmeno + '-obal'), seznam: document.getElementById(jmeno + '-seznam'),
       souhrn: document.getElementById(jmeno + '-souhrn'), hledat: document.getElementById(jmeno + '-hledat') };
@@ -278,7 +293,7 @@
       zaznamy.forEach((z) => (z[pole] || []).forEach((x) => { pocty[x] = (pocty[x] || 0) + 1; }));
       const vse = Object.keys(pocty).sort((a, b) => a.localeCompare(b, 'cs', { sensitivity: 'base' }));
       v.seznam.innerHTML = vse.map((x) => { const pop = popisky && popisky[x];
-        return `<label class="vyber-polozka" data-hledat="${esc(bezDiakritiky(x + ' ' + (pop || '')))}"><input type="checkbox" value="${esc(x)}"${v.vybrane.has(x) ? ' checked' : ''}>
+        return `<label class="vyber-polozka" data-hledat="${esc(bezDiakritiky(x + ' ' + (pop || '')))}"><input type="checkbox" value="${esc(x)}"${v.vybrane.has(x) ? ' checked' : ''}>${nahled ? nahled(x) : ''}
         <span>${esc(x)}${pop ? ` <small>${esc(pop)}…</small>` : ''}</span><span class="pocet">${pocty[x]}</span></label>`; }).join('');
       v.obnovSouhrn();
     };
@@ -298,7 +313,7 @@
   }
   /* Nejznámější řady u značek, aby šly najít i podle názvu řady (např. Rios). */
   const RADY = { 'Malabrigo': 'Rios, Mechita, Arroyo, Sock', 'DROPS': 'Alpaca, Air, Nepal', 'Sandnes Garn': 'Tynn Silk Mohair, Peer Gynt, Sunday', 'Isager': 'Alpaca, Highland Wool', 'Schoppel Wolle': 'Zauberball' };
-  const VYBERY = [zaskrtavaciVyber('znacka', 'znacky', 'obchod', 'Všechny značky příze', RADY), zaskrtavaciVyber('plemeno', 'plemena', 'chov', 'Všechna plemena ovcí')];
+  const VYBERY = [zaskrtavaciVyber('znacka', 'znacky', 'obchod', 'Všechny značky příze', RADY), zaskrtavaciVyber('plemeno', 'plemena', 'chov', 'Všechna plemena ovcí', null, fotoPlemene)];
 
   function naMape(z) {
     if (z.lat == null || z.lon == null) return false;
@@ -401,7 +416,7 @@
       ${stitekOtevreni(stavOtevreni(z.doba))}
       <p class="misto">${esc([z.adresa || z.obec].filter(Boolean).join(''))}</p>
       ${z.popis ? `<p>${esc(z.popis)}</p>` : ''}
-      ${z.plemena.length ? `<p class="mezinadpis">Plemena ovcí</p><div class="stitky">${z.plemena.map((p) => `<span class="stitek${VYBERY[1].vybrane.has(p) ? ' stitek-vybrany' : ''}">${esc(p)}</span>`).join('')}</div>` : ''}
+      ${z.plemena.length ? `<p class="mezinadpis">${z.plemena.length > 1 ? 'Plemena ovcí' : 'Plemeno ovcí'}</p><div class="plemena">${z.plemena.map(kartaPlemene).join('')}</div>` : ''}
       ${z.znacky.length ? `<p class="mezinadpis">Značky přízí</p><div class="stitky">${z.znacky.map((p) => `<span class="stitek${VYBERY[0].vybrane.has(p) ? ' stitek-vybrany' : ''}">${esc(p)}</span>`).join('')}</div>` : ''}
       ${tabulkaDoby(z.doba)}
       <div class="odkazy">${bezpecnyOdkaz(z.web) ? `<a href="${esc(bezpecnyOdkaz(z.web))}" target="_blank" rel="noopener">Web</a>` : ''}
