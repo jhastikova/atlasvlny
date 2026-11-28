@@ -6,10 +6,10 @@
   LAYOUT  mapa + panel vedle (počítač), pod sebou (mobil); kalendář pod mapou
 */
 :root{
-  --krem:#fcfbf8; --krem2:#f3f0ea; --papir:#ffffff;
-  --zelena:#1d1d1b; --zelena2:#1d1d1b; --cihla:#b8613f; --akcent:#fbe2b4;
-  --inkoust:#1d1d1b; --sedy:#77756f; --linka:#e7e2d9;
-  --k-chov:#e9d59c; --k-predeni:#f3b3a0; --k-barveni:#9fd3cb; --k-obchod:#d6bfe9; --k-ravelry:#dfe78f; --k-akce:#f7c56f;
+  --krem:#fbfbfa; --krem2:#f0f2f2; --papir:#ffffff;
+  --zelena:#1d1d1b; --zelena2:#1d1d1b; --cihla:#b8613f; --akcent:#dde9f5;
+  --inkoust:#1d1d1b; --sedy:#77756f; --linka:#e1e4e4;
+  --k-chov:#b9dcc0; --k-predeni:#d4cbf1; --k-barveni:#a3d6d8; --k-obchod:#eec3d3; --k-ravelry:#f9c290; --k-akce:#bcd6ee;
   color-scheme:light;
 }
 *{box-sizing:border-box;min-width:0}
@@ -25,7 +25,7 @@ a:hover{color:var(--cihla)}
 code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 
 /* hlavička */
-.hlavicka{background:rgba(252,251,248,.92);backdrop-filter:blur(8px);color:var(--inkoust);border-bottom:1px solid var(--linka);position:sticky;top:0;z-index:1000}
+.hlavicka{background:rgba(251,251,250,.92);backdrop-filter:blur(8px);color:var(--inkoust);border-bottom:1px solid var(--linka);position:sticky;top:0;z-index:1000}
 .hlavicka-in{max-width:calc(1320px + 2*max(3vw,14px));margin:0 auto;padding:10px max(3vw,14px);display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
 .znacka{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
 .znacka:hover{color:inherit}
@@ -92,7 +92,7 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .spendlik.vybrany .ikona{transform:scale(1.25);box-shadow:0 0 0 5px rgba(29,29,27,.15),0 1px 4px rgba(29,29,27,.18)}
 .spendlik .cislo{position:absolute;right:-6px;top:-6px;background:var(--inkoust);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 5px;border:1.5px solid #fffaf1}
 .leaflet-container{font:inherit;background:var(--krem2)}
-.leaflet-tile-pane{filter:saturate(.55) sepia(.12) brightness(1.02) contrast(.96)}
+.leaflet-tile-pane{filter:saturate(.45) brightness(1.04) contrast(.95)}
 .leaflet-popup-content-wrapper{border-radius:10px}
 .souradnice button{margin-top:6px}
 
