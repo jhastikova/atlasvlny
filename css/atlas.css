@@ -68,6 +68,7 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
   .mapa-mrizka{grid-template-columns:minmax(0,1fr)}
   .mapa-platno{height:62vh;min-height:360px}
   .panel{height:auto;min-height:0;max-height:none}
+  .seznam{max-height:55vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-bottom:1px solid var(--krem2)}
 }
 .panel h3{font-size:24px;margin:.2em 0 .3em;color:var(--zelena)}
 .panel .kat{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--sedy);align-items:center}
