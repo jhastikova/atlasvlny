@@ -376,17 +376,24 @@
   /* ---------- panel s detailem ---------- */
   setInterval(() => { if (!document.querySelector('details[open]')) vykresliPanel(); }, 300000);
   const elPanel = document.getElementById('panel');
+  const LIMIT_SEZNAMU = 15;
+  let rozbalenySeznam = false, posledniVyber = '';
   function vykresliPanel(vid) {
     vid = vid || viditelne();
+    const klic = vid.map((z) => z.id).join('|');
+    if (klic !== posledniVyber) { rozbalenySeznam = false; posledniVyber = klic; }
     if (vybrany) { elPanel.innerHTML = detail(vybrany); navazPanel(); return; }
     if (vlozeni) { elPanel.innerHTML = ''; return; }
     const serazene = [...vid].sort((a, b) => a.typ === 'akce' && b.typ === 'akce' ? a.od - b.od : a.typ === 'ravelry' && b.typ === 'ravelry' ? b.pocet - a.pocet : String(a.nazev).localeCompare(String(b.nazev), 'cs'));
     const prazdneVrstvy = PORADI.filter((k) => zapnute.has(k) && !zaznamy.some((z) => z.kategorie.includes(k) && naMape(z)));
     elPanel.innerHTML = `
       <p class="panel-hlava">${vid.length ? `Na mapě: ${vid.length} ${vid.length === 1 ? 'záznam' : vid.length < 5 ? 'záznamy' : 'záznamů'}. Klikněte na špendlík nebo na název.` : 'Tomuto výběru zatím nic neodpovídá.'}</p>
-      <ul class="seznam">${serazene.map((z) => `<li><button type="button" data-id="${esc(z.id)}">${ikona(z.kategorie[0])}<span>${esc(z.nazev)}<small>${esc(z.typ === 'akce' ? fRozsah(z) + ' · ' + (z.obec || '') : z.typ === 'ravelry' ? z.pocet + ' ' + profily(z.pocet) + ' na Ravelry' : z.obec)}</small>${z.doba ? stitekOtevreni(stavOtevreni(z.doba)) : ''}</span></button></li>`).join('')}</ul>
+      <ul class="seznam">${(rozbalenySeznam || serazene.length <= LIMIT_SEZNAMU + 5 ? serazene : serazene.slice(0, LIMIT_SEZNAMU)).map((z) => `<li><button type="button" data-id="${esc(z.id)}">${ikona(z.kategorie[0])}<span>${esc(z.nazev)}<small>${esc(z.typ === 'akce' ? fRozsah(z) + ' · ' + (z.obec || '') : z.typ === 'ravelry' ? z.pocet + ' ' + profily(z.pocet) + ' na Ravelry' : z.obec)}</small>${z.doba ? stitekOtevreni(stavOtevreni(z.doba)) : ''}</span></button></li>`).join('')}</ul>
+      ${!rozbalenySeznam && serazene.length > LIMIT_SEZNAMU + 5 ? `<button type="button" class="seznam-vic" data-vic>Zobrazit všech ${serazene.length}</button>` : ''}
       ${prazdneVrstvy.length ? `<p class="prazdne">Zatím bez záznamů: ${prazdneVrstvy.map((k) => KATEGORIE[k].nazev).join(', ')}. Přibudou po ověření.</p>` : ''}`;
     elPanel.querySelectorAll('[data-id]').forEach((b) => b.addEventListener('click', () => vyber(zaznamy.find((z) => z.id === b.dataset.id), true)));
+    const vic = elPanel.querySelector('[data-vic]');
+    if (vic) vic.addEventListener('click', () => { rozbalenySeznam = true; vykresliPanel(); });
   }
 
   function detail(z) {
