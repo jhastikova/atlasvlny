@@ -110,8 +110,8 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 /* kalendář */
 .mesic{font-size:15px;color:var(--sedy);font-weight:700;margin:1.6em 0 .6em;text-transform:none}
 .mesic:first-child{margin-top:0}
-.akce{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid #e2e8ee}
-.datum{background:none;border:0;border-left:3px solid var(--k-akce);border-radius:0;text-align:left;padding:2px 0 2px 12px;align-self:start}
+.akce{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--linka)}
+.datum{background:none;border:0;border-right:1px solid var(--linka);border-radius:0;text-align:center;padding:0 16px 0 0;align-self:stretch}
 .datum b{display:block;font-size:22px;font-weight:600;line-height:1.1;color:var(--inkoust);white-space:nowrap}
 .datum span{display:block;font-size:13px;color:var(--sedy)}
 .akce h3{font-size:21px;margin:0 0 4px;color:var(--inkoust)}
@@ -159,10 +159,11 @@ body.vlozeni .panel:empty{display:none}
 .vlastni-odkaz{position:absolute;z-index:800;right:10px;top:10px;background:var(--inkoust);color:#fff;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .vlastni-odkaz:hover{color:#fff;background:var(--cihla)}
 .leaflet-control-attribution a{color:var(--sedy)}
-#akce{background:#f5f8fb;border-top:1px solid #e6ecf1}
-#akce .uvod{color:#5f6b74}
-#akce .prepinac{background:#fff;border-color:#d3dee8}
-#akce .prazdne{background:#eef3f7}
-#akce .mesic{color:#4f6475;margin:1.8em 0 .7em}
+#akce{background:var(--papir);border-top:1px solid var(--linka)}
+#akce .uvod{color:var(--sedy)}
+
+
+#akce .mesic{color:var(--inkoust);font-size:17px;margin:2em 0 0;padding-bottom:8px;border-bottom:2px solid var(--inkoust)}
 #akce .mesic:first-child{margin-top:0}
 
+.datum span{display:inline-block;margin-top:6px;background:var(--k-akce);border-radius:999px;padding:1px 9px;font-size:12px;color:var(--inkoust)}
