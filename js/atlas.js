@@ -85,7 +85,16 @@
   /* ---------- mapa ---------- */
   const CESKO = L.latLngBounds([48.55, 12.09], [51.06, 18.86]);
   const mapa = L.map('mapa-platno', { zoomSnap: 0.25, minZoom: 6, maxZoom: 18, maxBounds: CESKO.pad(0.6), scrollWheelZoom: !vlozeni });
-  mapa.fitBounds(CESKO, { padding: [8, 8] });
+  const elMapa = document.getElementById('mapa-platno');
+  mapa.setView([49.8, 15.47], 7);
+  const uvodniPohled = () => { mapa.invalidateSize(); mapa.fitBounds(CESKO, { padding: [8, 8] }); };
+  if (elMapa.clientWidth && elMapa.clientHeight) uvodniPohled();
+  else {
+    const hlidac = new ResizeObserver(() => {
+      if (elMapa.clientWidth && elMapa.clientHeight) { hlidac.disconnect(); if (!vybrany) uvodniPohled(); else mapa.invalidateSize(); }
+    });
+    hlidac.observe(elMapa);
+  }
   mapa.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
   if (vlozeni) mapa.on('click focus', () => mapa.scrollWheelZoom.enable());
 
