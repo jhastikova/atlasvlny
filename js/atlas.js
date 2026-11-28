@@ -98,6 +98,41 @@
   mapa.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
   if (vlozeni) mapa.on('click focus', () => mapa.scrollWheelZoom.enable());
 
+  /* ---------- tlačítko Kde jsem (poloha se nikam neukládá ani neodesílá) ---------- */
+  if ('geolocation' in navigator) {
+    let mojeMisto = null;
+    const KdeJsem = L.Control.extend({
+      options: { position: 'topleft' },
+      onAdd() {
+        const obal = L.DomUtil.create('div', 'leaflet-bar kde-jsem');
+        const tl = L.DomUtil.create('a', '', obal);
+        tl.href = '#'; tl.role = 'button'; tl.title = 'Kde jsem'; tl.setAttribute('aria-label', 'Ukázat moji polohu na mapě');
+        tl.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4" stroke="currentColor" stroke-width="2"/></svg>';
+        L.DomEvent.disableClickPropagation(obal);
+        L.DomEvent.on(tl, 'click', (e) => {
+          L.DomEvent.preventDefault(e);
+          obal.classList.add('hleda');
+          navigator.geolocation.getCurrentPosition((poz) => {
+            obal.classList.remove('hleda');
+            const ll = [poz.coords.latitude, poz.coords.longitude];
+            if (!CESKO.pad(0.6).contains(ll)) { alert('Vaše poloha je mimo mapu Česka.'); return; }
+            if (mojeMisto) mojeMisto.remove();
+            mojeMisto = L.layerGroup([
+              L.circle(ll, { radius: Math.min(poz.coords.accuracy, 2000), color: '#2a6fdb', weight: 1, fillOpacity: 0.12, interactive: false }),
+              L.circleMarker(ll, { radius: 7, color: '#fff', weight: 2, fillColor: '#2a6fdb', fillOpacity: 1 }).bindTooltip('Tady jsem')
+            ]).addTo(mapa);
+            vybrany = null; history.replaceState(null, '', location.pathname + location.search);
+            mapa.flyTo(ll, Math.max(mapa.getZoom(), 11), { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 0.8 });
+            vykresli();
+          }, () => { obal.classList.remove('hleda'); alert('Polohu se nepodařilo zjistit. Zkontrolujte, jestli má prohlížeč povolený přístup k poloze.'); },
+          { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+        });
+        return obal;
+      }
+    });
+    if (!vlozeni) mapa.addControl(new KdeJsem());
+  }
+
   let chybDlazdic = 0;
   const podklad = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
