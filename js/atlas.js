@@ -109,7 +109,7 @@
   fetch('data/kraje.geojson').then((r) => r.json()).then((g) => {
     kraje = L.geoJSON(g, {
       interactive: false,
-      style: { color: '#2f4a3a', weight: 1.2, opacity: 0.55, fillColor: '#fbf5ea', fillOpacity: chybDlazdic >= 4 ? 1 : 0 }
+      style: { color: '#1d1d1b', weight: 1, opacity: 0.35, fillColor: '#fcfbf8', fillOpacity: chybDlazdic >= 4 ? 1 : 0 }
     }).addTo(mapa);
     kraje.bringToBack();
   }).catch(() => {});
