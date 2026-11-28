@@ -79,6 +79,9 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .zpet:hover{color:var(--cihla)}
 .stitky{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .stitek{background:var(--krem2);border-radius:999px;padding:3px 10px;font-size:13px}
+#znacka{width:320px;max-width:100%}
+.stitek-vybrany{background:var(--k-obchod);font-weight:600}
+.mezinadpis{margin:14px 0 6px;font-size:13px;color:var(--sedy)}
 .seznam{list-style:none;margin:8px 0 0;padding:0}
 .seznam li+li{border-top:1px solid var(--krem2)}
 .seznam button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:10px 4px;font:inherit;color:inherit;cursor:pointer;min-height:44px}

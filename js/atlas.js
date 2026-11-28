@@ -80,7 +80,7 @@
   const zapnute = new Set(PORADI);
   const pozadovane = (parametry.get('vrstvy') || '').split(',').map((x) => x.trim()).filter((x) => KATEGORIE[x]);
   if (pozadovane.length) { zapnute.clear(); pozadovane.forEach((x) => zapnute.add(x)); }
-  let vybrany = null, hledany = '', plemeno = '', archiv = false, ravelryDatum = null;
+  let vybrany = null, hledany = '', plemeno = '', znacka = '', archiv = false, ravelryDatum = null;
 
   /* ---------- mapa ---------- */
   const CESKO = L.latLngBounds([48.55, 12.09], [51.06, 18.86]);
@@ -138,6 +138,7 @@
         typ: 'misto', id: 'm-' + (m.id || zaznamy.length), kategorie: kat, nazev: m.nazev, obec: m.obec, adresa: m.adresa,
         lat: cislo(m.lat), lon: cislo(m.lon), popis: m.popis,
         plemena: (m.plemena || '').split(',').map((x) => x.trim()).filter(Boolean),
+        znacky: (m.znacky || '').split(',').map((x) => x.trim()).filter(Boolean),
         web: m.web, zdroj: m.zdroj, overeno: datum(m.overeno)
       });
     });
@@ -165,6 +166,10 @@
   const elFiltry = document.getElementById('filtry');
   const elPlemenoObal = document.getElementById('plemeno-obal');
   const elPlemeno = document.getElementById('plemeno');
+  const elZnackaObal = document.getElementById('znacka-obal');
+  const elZnacka = document.getElementById('znacka');
+  /* Nejznámější řady u značek, aby šly najít i podle názvu řady (např. Rios). */
+  const RADY = { 'Malabrigo': 'Rios, Mechita, Arroyo, Sock', 'DROPS': 'Alpaca, Air, Nepal', 'Sandnes Garn': 'Tynn Silk Mohair, Peer Gynt, Sunday', 'Isager': 'Alpaca, Highland Wool', 'Schoppel Wolle': 'Zauberball' };
 
   function naMape(z) {
     if (z.lat == null || z.lon == null) return false;
@@ -181,7 +186,7 @@
     elFiltry.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => {
       const k = b.dataset.k;
       const vseZapnuto = zapnute.size === PORADI.length;
-      if (k === 'vse') PORADI.forEach((x) => zapnute.add(x));
+      if (k === 'vse') { PORADI.forEach((x) => zapnute.add(x)); znacka = ''; plemeno = ''; elPlemeno.value = ''; }
       else if (vseZapnuto) { zapnute.clear(); zapnute.add(k); }
       else if (zapnute.has(k)) { zapnute.delete(k); if (!zapnute.size) PORADI.forEach((x) => zapnute.add(x)); }
       else zapnute.add(k);
@@ -190,7 +195,14 @@
     }));
     const plemena = [...new Set(zaznamy.flatMap((z) => z.plemena || []))].sort((a, b) => a.localeCompare(b, 'cs'));
     elPlemeno.innerHTML = '<option value="">Všechna plemena</option>' + plemena.map((p) => `<option>${esc(p)}</option>`).join('');
+    const pocty = {};
+    zaznamy.forEach((z) => (z.znacky || []).forEach((x) => { pocty[x] = (pocty[x] || 0) + 1; }));
+    const zn = Object.keys(pocty).sort((a, b) => a.localeCompare(b, 'cs', { sensitivity: 'base' }));
+    elZnacka.innerHTML = '<option value="">Všechny značky příze</option>' + zn.map((x) =>
+      `<option value="${esc(x)}">${esc(x)}${RADY[x] ? ' (' + esc(RADY[x]) + '…)' : ''} · ${pocty[x]}</option>`).join('');
+    elZnacka.value = znacka;
   }
+  elZnacka.addEventListener('change', () => { znacka = elZnacka.value; vybrany = null; vykresli(); });
   elPlemeno.addEventListener('change', () => { plemeno = elPlemeno.value; vykresli(); });
   document.getElementById('hledat').addEventListener('input', (e) => { hledany = bezDiakritiky(e.target.value.trim()); vykresli(); });
 
@@ -200,7 +212,8 @@
       if (!z.kategorie.some((k) => zapnute.has(k))) return false;
       if (plemeno && z.kategorie.includes('chov') && !z.plemena.includes(plemeno)) return false;
       if (plemeno && !z.kategorie.includes('chov')) return false;
-      if (hledany && !bezDiakritiky([z.nazev, z.obec, z.misto, z.popis, (z.plemena || []).join(' ')].join(' ')).includes(hledany)) return false;
+      if (znacka && !(z.znacky || []).includes(znacka)) return false;
+      if (hledany && !bezDiakritiky([z.nazev, z.obec, z.misto, z.popis, (z.plemena || []).join(' '), (z.znacky || []).join(' ')].join(' ')).includes(hledany)) return false;
       return true;
     });
   }
@@ -210,6 +223,8 @@
   function vykresli() {
     elPlemenoObal.hidden = !zapnute.has('chov') || !elPlemeno.options.length || elPlemeno.options.length < 2;
     if (elPlemenoObal.hidden && plemeno) { plemeno = ''; elPlemeno.value = ''; }
+    elZnackaObal.hidden = !zapnute.has('obchod') || elZnacka.options.length < 2;
+    if (elZnackaObal.hidden && znacka) { znacka = ''; elZnacka.value = ''; }
     vrstva.clearLayers(); znacky.clear();
     const vid = viditelne();
     vid.forEach((z) => {
@@ -267,6 +282,7 @@
       <p class="misto">${esc([z.adresa || z.obec].filter(Boolean).join(''))}</p>
       ${z.popis ? `<p>${esc(z.popis)}</p>` : ''}
       ${z.plemena.length ? `<div class="stitky">${z.plemena.map((p) => `<span class="stitek">${esc(p)}</span>`).join('')}</div>` : ''}
+      ${z.znacky.length ? `<p class="mezinadpis">Značky přízí</p><div class="stitky">${z.znacky.map((p) => `<span class="stitek${p === znacka ? ' stitek-vybrany' : ''}">${esc(p)}</span>`).join('')}</div>` : ''}
       <div class="odkazy">${bezpecnyOdkaz(z.web) ? `<a href="${esc(bezpecnyOdkaz(z.web))}" target="_blank" rel="noopener">Web</a>` : ''}
       ${bezpecnyOdkaz(z.zdroj) && z.zdroj !== z.web ? `<a href="${esc(bezpecnyOdkaz(z.zdroj))}" target="_blank" rel="noopener">Zdroj</a>` : ''}</div>
       ${z.overeno ? `<p class="overeno">Ověřeno ${fDatum(z.overeno)}</p>` : ''}`;

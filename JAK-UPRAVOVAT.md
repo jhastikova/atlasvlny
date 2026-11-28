@@ -35,6 +35,7 @@ ve tvaru `49.21122;16.58471` a tlačítkem Zkopírovat. Vlož je do řádku na m
 - `lat`, `lon` – souřadnice
 - `popis` – pár vět
 - `plemena` – u chovů, oddělená čárkou: `Shetlandská ovce, Valaška`
+- `znacky` – u obchodů značky přízí, které prodávají, oddělené čárkou: `Malabrigo, Isager, Sandnes Garn`. Z nich se sám sestaví filtr „Značka příze“. Stejnou značku piš vždy stejně (třeba `Lang Yarns`, ne jednou `LANG`), jinak bude ve filtru dvakrát.
 - `web` – odkaz na web nebo Facebook, začíná `https://`
 - `zdroj` – odkud údaj máme
 - `overeno` – datum ověření
