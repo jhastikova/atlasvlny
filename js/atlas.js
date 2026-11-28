@@ -173,14 +173,19 @@
   }
 
   function pripravFiltry() {
-    elFiltry.innerHTML = PORADI.map((k) => {
+    const vse = zapnute.size === PORADI.length;
+    elFiltry.innerHTML = `<button type="button" class="chip chip-vse" data-k="vse" aria-pressed="${vse}"><span>Vše</span></button>` + PORADI.map((k) => {
       const n = zaznamy.filter((z) => z.kategorie.includes(k) && naMape(z)).length;
-      return `<button type="button" class="chip" data-k="${k}" aria-pressed="${zapnute.has(k)}">${ikona(k)}<span>${KATEGORIE[k].nazev}</span><span class="pocet">${n}</span></button>`;
+      return `<button type="button" class="chip" data-k="${k}" aria-pressed="${!vse && zapnute.has(k)}">${ikona(k)}<span>${KATEGORIE[k].nazev}</span><span class="pocet">${n}</span></button>`;
     }).join('');
     elFiltry.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => {
       const k = b.dataset.k;
-      zapnute.has(k) ? zapnute.delete(k) : zapnute.add(k);
-      b.setAttribute('aria-pressed', zapnute.has(k));
+      const vseZapnuto = zapnute.size === PORADI.length;
+      if (k === 'vse') PORADI.forEach((x) => zapnute.add(x));
+      else if (vseZapnuto) { zapnute.clear(); zapnute.add(k); }
+      else if (zapnute.has(k)) { zapnute.delete(k); if (!zapnute.size) PORADI.forEach((x) => zapnute.add(x)); }
+      else zapnute.add(k);
+      pripravFiltry();
       vykresli();
     }));
     const plemena = [...new Set(zaznamy.flatMap((z) => z.plemena || []))].sort((a, b) => a.localeCompare(b, 'cs'));

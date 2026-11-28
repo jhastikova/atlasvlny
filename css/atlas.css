@@ -46,7 +46,10 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .chip .ikona{width:30px;height:30px}
 .chip .pocet{font-size:13px;color:var(--sedy)}
 .chip[aria-pressed=false]{background:transparent;color:var(--sedy)}
-.chip[aria-pressed=false] .ikona{background:transparent;box-shadow:inset 0 0 0 1px var(--linka);opacity:.6}
+.chip[aria-pressed=false]{background:var(--papir);color:var(--inkoust)}
+.chip-vse{padding:6px 16px}
+.chip[aria-pressed=true]{background:var(--inkoust);color:#fff}
+.chip[aria-pressed=true] .pocet{color:rgba(255,255,255,.7)}
 .chip[aria-pressed=true]{border-color:var(--inkoust)}
 .hledani{display:flex;gap:8px;flex-wrap:wrap}
 .pole input,.pole select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--linka);background:var(--papir);color:var(--inkoust);width:240px;max-width:100%}
