@@ -36,6 +36,12 @@ ve tvaru `49.21122;16.58471` a tlačítkem Zkopírovat. Vlož je do řádku na m
 - `popis` – pár vět
 - `plemena` – u chovů, oddělená čárkou: `Shetlandská ovce, Valaška`
 - `znacky` – u obchodů značky přízí, které prodávají, oddělené čárkou: `Malabrigo, Isager, Sandnes Garn`. Z nich se sám sestaví filtr „Značka příze“. Stejnou značku piš vždy stejně (třeba `Lang Yarns`, ne jednou `LANG`), jinak bude ve filtru dvakrát.
+- `oteviraci_doba` – u obchodů. Dny odděl lomítkem s mezerami ` / `, víc úseků za den čárkou:
+  `po-pá 9-19 / so 10-13` nebo `út 9-12, 13-17 / st 10-17`.
+  `so1 10-13` znamená jen první sobotu v měsíci.
+  Mimořádný den napiš datem: `2026-12-12 9-13`, zavřeno na delší dobu: `2026-12-23..2027-01-11 zavřeno`.
+  Podle toho atlas sám ukáže „Otevřeno do …“ nebo „Zavřeno, otevře …“ (vždy podle českého času).
+  Když napíšeš obyčejnou větu (třeba „Mění se každý týden“), ukáže se jen ta věta bez štítku.
 - `web` – odkaz na web nebo Facebook, začíná `https://`
 - `zdroj` – odkud údaj máme
 - `overeno` – datum ověření

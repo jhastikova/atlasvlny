@@ -127,6 +127,104 @@
     L.popup().setLatLng(e.latlng).setContent(div).openOn(mapa);
   });
 
+  /* ---------- otevírací doba ----------
+     Zápis v tabulce: "po-pá 9-19 / so 10-13 / so1 10-13" (so1 = první sobota v měsíci),
+     víc úseků za den čárkou "út 9-12, 13-17", mimořádné dny datem "2026-12-12 9-13",
+     rozsah "2026-12-23..2027-01-11 zavřeno". Cokoli jiného se ukáže jen jako text. */
+  const DNY_ZK = ['po', 'út', 'st', 'čt', 'pá', 'so', 'ne'];
+  const DNY_CELE = ['Pondělí', 'Úterý', 'Středa', 'Čtvrtek', 'Pátek', 'Sobota', 'Neděle'];
+  const dnyNorm = (s) => bezDiakritiky(s).slice(0, 2);
+  const DNY_N = DNY_ZK.map(dnyNorm);
+  const minuty = (s) => { const m = s.trim().match(/^(\d{1,2})(?:[:.](\d{2}))?$/); return m && +m[1] <= 24 ? +m[1] * 60 + (+m[2] || 0) : null; };
+  function useky(s) {
+    s = s.trim().toLowerCase();
+    if (/^zav/.test(s)) return [];
+    const out = [];
+    for (const u of s.split(',')) {
+      const m = u.trim().match(/^(\S+)\s*[-–]\s*(\S+)$/);
+      const a = m && minuty(m[1]), b = m && minuty(m[2]);
+      if (a == null || b == null || b <= a) return null;
+      out.push([a, b]);
+    }
+    return out;
+  }
+  const DATUM_RE = /^(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}\.\s*\d{1,2}\.\s*\d{4})/;
+  function parsujDobu(text) {
+    if (!text || !text.trim()) return null;
+    const doba = { tyden: {}, prvniSo: null, vyjimky: [], text: text.trim() };
+    for (const cast of text.split(/\s\/\s|\n/)) {
+      let c = cast.trim(); if (!c) continue;
+      const d1 = c.match(DATUM_RE);
+      if (d1) {
+        const od = datum(d1[1]); c = c.slice(d1[0].length).trim();
+        let doD = od;
+        const d2 = c.match(/^(?:\.\.|[-–])\s*/) && c.replace(/^(?:\.\.|[-–])\s*/, '').match(DATUM_RE);
+        if (d2) { doD = datum(d2[1]); c = c.replace(/^(?:\.\.|[-–])\s*/, '').slice(d2[0].length).trim(); }
+        const u = useky(c);
+        if (!od || !doD || !u) return { text: doba.text };
+        doba.vyjimky.push({ od, do: doD, useky: u });
+        continue;
+      }
+      const m = c.match(/^([a-zá-ž]{2})(1?)(?:\s*[-–]\s*([a-zá-ž]{2}))?\s+(.+)$/i);
+      const i1 = m ? DNY_N.indexOf(dnyNorm(m[1])) : -1;
+      const i2 = m && m[3] ? DNY_N.indexOf(dnyNorm(m[3])) : i1;
+      const u = m && useky(m[4]);
+      if (i1 < 0 || i2 < i1 || !u) return { text: doba.text };
+      if (m[2]) { if (i1 !== 5) return { text: doba.text }; doba.prvniSo = u; continue; }
+      for (let i = i1; i <= i2; i++) doba.tyden[i] = u;
+    }
+    return doba;
+  }
+  /* Teď v Praze, ať je návštěvník kdekoli. */
+  function prahaTed() {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Prague', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+    return { den: new Date(+p.year, +p.month - 1, +p.day), min: +p.hour * 60 + +p.minute };
+  }
+  function usekyDne(doba, den) {
+    const v = doba.vyjimky.find((x) => den >= x.od && den <= x.do);
+    if (v) return v.useky;
+    const dt = (den.getDay() + 6) % 7;
+    if (dt === 5 && doba.prvniSo && den.getDate() <= 7) return doba.prvniSo;
+    return doba.tyden[dt] || [];
+  }
+  const fCas = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+  const fUseky = (u) => u.length ? u.map(([a, b]) => `${fCas(a)}–${fCas(b)}`).join(', ') : 'zavřeno';
+  function stavOtevreni(doba) {
+    if (!doba || !doba.tyden) return null;
+    const { den, min } = prahaTed();
+    const dnes = usekyDne(doba, den);
+    const ted = dnes.find(([a, b]) => min >= a && min < b);
+    if (ted) return { otevreno: true, text: `Otevřeno do ${fCas(ted[1])}` };
+    const pozdeji = dnes.find(([a]) => a > min);
+    if (pozdeji) return { otevreno: false, text: `Zavřeno, otevře v ${fCas(pozdeji[0])}` };
+    for (let i = 1; i <= 45; i++) {
+      const d = new Date(den); d.setDate(d.getDate() + i);
+      const u = usekyDne(doba, d);
+      if (u.length) {
+        const kdy = i === 1 ? 'zítra' : i < 7 ? ['v pondělí', 'v úterý', 've středu', 've čtvrtek', 'v pátek', 'v sobotu', 'v neděli'][(d.getDay() + 6) % 7] : `${d.getDate()}. ${d.getMonth() + 1}.`;
+        return { otevreno: false, text: `Zavřeno, otevře ${kdy} v ${fCas(u[0][0])}` };
+      }
+    }
+    return { otevreno: false, text: 'Zavřeno' };
+  }
+  const stitekOtevreni = (s) => s ? `<span class="oteviraci-stav ${s.otevreno ? 'je-otevreno' : 'je-zavreno'}">${esc(s.text)}</span>` : '';
+  function tabulkaDoby(doba) {
+    if (!doba) return '';
+    if (!doba.tyden) return `<p class="mezinadpis">Otevírací doba</p><p class="doba-text">${esc(doba.text)}</p>`;
+    const { den } = prahaTed();
+    const dnesI = (den.getDay() + 6) % 7;
+    const maTyden = Object.keys(doba.tyden).length || doba.prvniSo;
+    const radky = maTyden ? DNY_CELE.map((n, i) => {
+      let t = fUseky(doba.tyden[i] || []);
+      if (i === 5 && doba.prvniSo) t = (doba.tyden[5] ? t + '; ' : '') + 'první sobota v měsíci ' + fUseky(doba.prvniSo);
+      return `<tr${i === dnesI ? ' class="dnes"' : ''}><th>${n}</th><td>${t}</td></tr>`;
+    }).join('') : '';
+    const brzy = doba.vyjimky.filter((v) => v.do >= den).sort((a, b) => a.od - b.od).slice(0, 6);
+    const vyj = brzy.length ? `<p class="mezinadpis">${maTyden ? 'Mimořádně' : 'Otevřeno jen v tyto dny'}</p><ul class="doba-vyjimky">${brzy.map((v) =>
+      `<li>${v.od - v.do ? `${fDatum(v.od)} až ${fDatum(v.do)}` : fDatum(v.od)}: ${fUseky(v.useky)}</li>`).join('')}</ul>` : '';
+    return `<p class="mezinadpis">Otevírací doba</p>${radky ? `<table class="doba">${radky}</table>` : ''}${vyj}`;
+  }
+
   /* ---------- načtení dat ---------- */
   const nacti = (soubor) => fetch(soubor, { cache: 'no-cache' }).then((r) => r.ok ? r.text() : '').then(nactiCSV).catch(() => []);
 
@@ -139,6 +237,7 @@
         lat: cislo(m.lat), lon: cislo(m.lon), popis: m.popis,
         plemena: (m.plemena || '').split(',').map((x) => x.trim()).filter(Boolean),
         znacky: (m.znacky || '').split(',').map((x) => x.trim()).filter(Boolean),
+        doba: parsujDobu(m.oteviraci_doba),
         web: m.web, zdroj: m.zdroj, overeno: datum(m.overeno)
       });
     });
@@ -261,6 +360,7 @@
   }
 
   /* ---------- panel s detailem ---------- */
+  setInterval(() => { if (!document.querySelector('details[open]')) vykresliPanel(); }, 300000);
   const elPanel = document.getElementById('panel');
   function vykresliPanel(vid) {
     vid = vid || viditelne();
@@ -270,7 +370,7 @@
     const prazdneVrstvy = PORADI.filter((k) => zapnute.has(k) && !zaznamy.some((z) => z.kategorie.includes(k) && naMape(z)));
     elPanel.innerHTML = `
       <p class="panel-hlava">${vid.length ? `Na mapě: ${vid.length} ${vid.length === 1 ? 'záznam' : vid.length < 5 ? 'záznamy' : 'záznamů'}. Klikněte na špendlík nebo na název.` : 'Tomuto výběru zatím nic neodpovídá.'}</p>
-      <ul class="seznam">${serazene.map((z) => `<li><button type="button" data-id="${esc(z.id)}">${ikona(z.kategorie[0])}<span>${esc(z.nazev)}<small>${esc(z.typ === 'akce' ? fRozsah(z) + ' · ' + (z.obec || '') : z.typ === 'ravelry' ? z.pocet + ' ' + profily(z.pocet) + ' na Ravelry' : z.obec)}</small></span></button></li>`).join('')}</ul>
+      <ul class="seznam">${serazene.map((z) => `<li><button type="button" data-id="${esc(z.id)}">${ikona(z.kategorie[0])}<span>${esc(z.nazev)}<small>${esc(z.typ === 'akce' ? fRozsah(z) + ' · ' + (z.obec || '') : z.typ === 'ravelry' ? z.pocet + ' ' + profily(z.pocet) + ' na Ravelry' : z.obec)}</small>${z.doba ? stitekOtevreni(stavOtevreni(z.doba)) : ''}</span></button></li>`).join('')}</ul>
       ${prazdneVrstvy.length ? `<p class="prazdne">Zatím bez záznamů: ${prazdneVrstvy.map((k) => KATEGORIE[k].nazev).join(', ')}. Přibudou po ověření.</p>` : ''}`;
     elPanel.querySelectorAll('[data-id]').forEach((b) => b.addEventListener('click', () => vyber(zaznamy.find((z) => z.id === b.dataset.id), true)));
   }
@@ -299,10 +399,12 @@
     }
     return `${zpet}<div class="kat">${kat}</div>
       <h3>${esc(z.nazev)}</h3>
+      ${stitekOtevreni(stavOtevreni(z.doba))}
       <p class="misto">${esc([z.adresa || z.obec].filter(Boolean).join(''))}</p>
       ${z.popis ? `<p>${esc(z.popis)}</p>` : ''}
       ${z.plemena.length ? `<div class="stitky">${z.plemena.map((p) => `<span class="stitek">${esc(p)}</span>`).join('')}</div>` : ''}
       ${z.znacky.length ? `<p class="mezinadpis">Značky přízí</p><div class="stitky">${z.znacky.map((p) => `<span class="stitek${vybraneZnacky.has(p) ? ' stitek-vybrany' : ''}">${esc(p)}</span>`).join('')}</div>` : ''}
+      ${tabulkaDoby(z.doba)}
       <div class="odkazy">${bezpecnyOdkaz(z.web) ? `<a href="${esc(bezpecnyOdkaz(z.web))}" target="_blank" rel="noopener">Web</a>` : ''}
       ${bezpecnyOdkaz(z.zdroj) && z.zdroj !== z.web ? `<a href="${esc(bezpecnyOdkaz(z.zdroj))}" target="_blank" rel="noopener">Zdroj</a>` : ''}</div>
       ${z.overeno ? `<p class="overeno">Ověřeno ${fDatum(z.overeno)}</p>` : ''}`;

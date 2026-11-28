@@ -199,3 +199,15 @@ body.vlozeni .panel:empty{display:none}
 .dokal-menu a:hover,.dokal-menu button:hover{background:var(--krem2);color:var(--inkoust)}
 .panel .dokal-menu{left:auto;right:auto}
 @media (max-width:700px){.vyber-znacek{width:100%}}
+.oteviraci-stav{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;margin:4px 0 0;color:var(--sedy)}
+.oteviraci-stav::before{content:"";width:8px;height:8px;border-radius:50%;background:#c9c6bf;flex:none}
+.oteviraci-stav.je-otevreno{color:#2f6b3f}
+.oteviraci-stav.je-otevreno::before{background:#4caf6a}
+.panel h3+.oteviraci-stav{margin:-.2em 0 .6em;font-size:14px}
+.seznam .oteviraci-stav{display:flex;font-size:12px;margin-top:2px}
+table.doba{border-collapse:collapse;font-size:14px;width:100%}
+table.doba th{text-align:left;font-weight:400;color:var(--sedy);padding:3px 12px 3px 0;white-space:nowrap;width:1%}
+table.doba td{padding:3px 0}
+table.doba tr.dnes th,table.doba tr.dnes td{font-weight:600;color:var(--inkoust)}
+.doba-vyjimky{margin:0;padding-left:18px;font-size:14px}
+.doba-text{font-size:14px}
