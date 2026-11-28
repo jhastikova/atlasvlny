@@ -79,7 +79,23 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .zpet:hover{color:var(--cihla)}
 .stitky{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .stitek{background:var(--krem2);border-radius:999px;padding:3px 10px;font-size:13px}
-#znacka{width:320px;max-width:100%}
+.vyber-znacek{position:relative;width:320px;max-width:100%}
+.vyber-znacek[hidden]{display:none}
+.vyber-znacek summary{list-style:none;cursor:pointer;font-size:16px;min-height:44px;padding:10px 34px 10px 12px;border-radius:10px;border:1.5px solid var(--linka);background:var(--papir);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
+.vyber-znacek summary::-webkit-details-marker{display:none}
+.vyber-znacek summary::after{content:"▾";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--sedy)}
+.vyber-znacek summary.aktivni{border-color:var(--inkoust);font-weight:600}
+.vyber-menu{position:absolute;z-index:1000;left:0;top:calc(100% + 6px);width:340px;max-width:calc(100vw - 32px);background:#fff;border:1px solid var(--linka);border-radius:12px;box-shadow:0 6px 20px rgba(29,29,27,.12);padding:10px;display:grid;gap:8px}
+.vyber-menu input[type=search]{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1.5px solid var(--linka);width:100%}
+.vyber-seznam{max-height:320px;overflow:auto;display:grid}
+.vyber-polozka{display:flex;align-items:center;gap:10px;padding:7px 6px;border-radius:6px;cursor:pointer;font-size:15px}
+.vyber-polozka[hidden]{display:none}
+.vyber-polozka:hover{background:var(--krem2)}
+.vyber-polozka input{width:18px;height:18px;accent-color:var(--inkoust);flex:none;margin:0}
+.vyber-polozka span:first-of-type{flex:1}
+.vyber-polozka small{color:var(--sedy);font-size:12px}
+.vyber-polozka .pocet{color:var(--sedy);font-size:13px}
+.vyber-zrusit{justify-self:start;font:inherit;font-size:14px;background:none;border:0;text-decoration:underline;cursor:pointer;color:var(--inkoust);padding:4px 6px}
 .stitek-vybrany{background:var(--k-obchod);font-weight:600}
 .mezinadpis{margin:14px 0 6px;font-size:13px;color:var(--sedy)}
 .seznam{list-style:none;margin:8px 0 0;padding:0}
@@ -182,3 +198,4 @@ body.vlozeni .panel:empty{display:none}
 .dokal-menu a,.dokal-menu button{display:block;text-align:left;padding:9px 10px;border-radius:6px;text-decoration:none;color:var(--inkoust);font:inherit;font-size:15px;background:none;border:0;cursor:pointer}
 .dokal-menu a:hover,.dokal-menu button:hover{background:var(--krem2);color:var(--inkoust)}
 .panel .dokal-menu{left:auto;right:auto}
+@media (max-width:700px){.vyber-znacek{width:100%}}
