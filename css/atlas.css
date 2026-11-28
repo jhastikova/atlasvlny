@@ -167,3 +167,4 @@ body.vlozeni .panel:empty{display:none}
 #akce .mesic:first-child{margin-top:0}
 
 .datum span{display:inline-block;margin-top:6px;background:var(--k-akce);border-radius:999px;padding:1px 9px;font-size:12px;color:var(--inkoust)}
+.panel .odkazy button{background:none;border:0;padding:0;font:inherit;color:var(--inkoust);text-decoration:underline;cursor:pointer}

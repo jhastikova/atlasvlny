@@ -253,6 +253,7 @@
         ${z.popis ? `<p>${esc(z.popis)}</p>` : ''}
         <div class="odkazy">${bezpecnyOdkaz(z.odkaz) ? `<a href="${esc(bezpecnyOdkaz(z.odkaz))}" target="_blank" rel="noopener">Pozvánka u pořadatele</a>` : ''}
         ${bezpecnyOdkaz(z.dalsi) ? `<a href="${esc(bezpecnyOdkaz(z.dalsi))}" target="_blank" rel="noopener">Další zdroj</a>` : ''}
+        ${z.do >= dnes ? `<button type="button" data-ics-detail>Uložit do kalendáře</button><a href="${esc(googleOdkaz(z))}" target="_blank" rel="noopener">Google Kalendář</a>` : ''}
         ${vlozeni ? `<a href="./#${esc(z.id)}" target="_blank" rel="noopener">Celý kalendář</a>` : ''}</div>
         ${z.overeno ? `<p class="overeno">Ověřeno ${fDatum(z.overeno)}</p>` : ''}`;
     }
@@ -267,6 +268,7 @@
   }
 
   function navazPanel() {
+    elPanel.querySelector('[data-ics-detail]')?.addEventListener('click', () => stahniIcs(vybrany));
     elPanel.querySelector('[data-zpet]')?.addEventListener('click', () => {
       vybrany = null; vykresli();
       if (!vlozeni && location.hash.match(/^#[mar]-/)) history.replaceState(null, '', location.pathname + location.search);
@@ -293,6 +295,47 @@
     z.kategorie.forEach((k) => zapnute.add(k));
     pripravFiltry();
     vyber(z, true);
+  }
+
+
+  /* ---------- uložení akce do kalendáře ---------- */
+  const dvoj = (n) => String(n).padStart(2, '0');
+  const ymd = (d) => `${d.getFullYear()}${dvoj(d.getMonth() + 1)}${dvoj(d.getDate())}`;
+  function casyAkce(a) {
+    const m = String(a.cas || '').match(/(\d{1,2})[:.](\d{2})\s*[–—-]\s*(\d{1,2})[:.](\d{2})/);
+    const m1 = String(a.cas || '').match(/(\d{1,2})[:.](\d{2})/);
+    if (+a.do !== +a.od || !m1) {
+      const konec = new Date(a.do); konec.setDate(konec.getDate() + 1);
+      return { celodenni: true, od: ymd(a.od), do: ymd(konec) };
+    }
+    const z = `${ymd(a.od)}T${dvoj(m1[1])}${m1[2]}00`;
+    const k = m ? `${ymd(a.od)}T${dvoj(m[3])}${m[4]}00` : `${ymd(a.od)}T${dvoj((+m1[1] + 2) % 24)}${m1[2]}00`;
+    return { celodenni: false, od: z, do: k };
+  }
+  const icsText = (t) => String(t || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1');
+  function stahniIcs(a) {
+    const c = casyAkce(a);
+    const misto = [a.misto, a.obec].filter(Boolean).join(', ');
+    const popis = [a.popis, a.cas ? 'Čas: ' + a.cas : '', a.odkaz ? 'Pozvánka: ' + a.odkaz : ''].filter(Boolean).join('\n');
+    const radky = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Atlas vlny//CS', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+      `UID:${a.id}@atlasvlny.cz`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '')}`,
+      c.celodenni ? `DTSTART;VALUE=DATE:${c.od}` : `DTSTART;TZID=Europe/Prague:${c.od}`,
+      c.celodenni ? `DTEND;VALUE=DATE:${c.do}` : `DTEND;TZID=Europe/Prague:${c.do}`,
+      `SUMMARY:${icsText(a.nazev)}`, `LOCATION:${icsText(misto)}`, `DESCRIPTION:${icsText(popis)}`,
+      bezpecnyOdkaz(a.odkaz) ? `URL:${bezpecnyOdkaz(a.odkaz)}` : '', 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean);
+    const blob = new Blob([radky.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const odkaz = document.createElement('a');
+    odkaz.href = url; odkaz.download = (a.id || 'akce') + '.ics';
+    document.body.appendChild(odkaz); odkaz.click(); odkaz.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+  function googleOdkaz(a) {
+    const c = casyAkce(a);
+    const p = new URLSearchParams({ action: 'TEMPLATE', text: a.nazev || '', dates: `${c.od}/${c.do}`,
+      location: [a.misto, a.obec].filter(Boolean).join(', '), details: [a.popis, a.odkaz].filter(Boolean).join('\n\n') });
+    if (!c.celodenni) p.set('ctz', 'Europe/Prague');
+    return 'https://calendar.google.com/calendar/render?' + p.toString();
   }
 
   /* ---------- kalendář ---------- */
@@ -326,11 +369,13 @@
             ${bezpecnyOdkaz(a.odkaz) ? `<a href="${esc(bezpecnyOdkaz(a.odkaz))}" target="_blank" rel="noopener">Pozvánka u pořadatele</a>` : ''}
             ${bezpecnyOdkaz(a.dalsi) ? `<a href="${esc(bezpecnyOdkaz(a.dalsi))}" target="_blank" rel="noopener">Další zdroj</a>` : ''}
             ${!archiv && a.lat != null ? `<button type="button" data-mapa="${esc(a.id)}">Ukázat na mapě</button>` : ''}
+            ${!archiv ? `<button type="button" data-ics="${esc(a.id)}">Uložit do kalendáře</button><a href="${esc(googleOdkaz(a))}" target="_blank" rel="noopener">Google Kalendář</a>` : ''}
           </div>
         </div>
       </article>`;
     });
     elAkce.innerHTML = html;
+    elAkce.querySelectorAll('[data-ics]').forEach((b) => b.addEventListener('click', () => stahniIcs(zaznamy.find((z) => z.id === b.dataset.ics))));
     elAkce.querySelectorAll('[data-mapa]').forEach((b) => b.addEventListener('click', () => {
       zapnute.add('akce'); pripravFiltry();
       document.getElementById('mapa').scrollIntoView();
