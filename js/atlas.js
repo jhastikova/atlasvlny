@@ -380,7 +380,7 @@
     vid = vid || viditelne();
     if (vybrany) { elPanel.innerHTML = detail(vybrany); navazPanel(); return; }
     if (vlozeni) { elPanel.innerHTML = ''; return; }
-    const serazene = [...vid].sort((a, b) => a.typ === 'akce' && b.typ === 'akce' ? a.od - b.od : String(a.nazev).localeCompare(String(b.nazev), 'cs'));
+    const serazene = [...vid].sort((a, b) => a.typ === 'akce' && b.typ === 'akce' ? a.od - b.od : a.typ === 'ravelry' && b.typ === 'ravelry' ? b.pocet - a.pocet : String(a.nazev).localeCompare(String(b.nazev), 'cs'));
     const prazdneVrstvy = PORADI.filter((k) => zapnute.has(k) && !zaznamy.some((z) => z.kategorie.includes(k) && naMape(z)));
     elPanel.innerHTML = `
       <p class="panel-hlava">${vid.length ? `Na mapě: ${vid.length} ${vid.length === 1 ? 'záznam' : vid.length < 5 ? 'záznamy' : 'záznamů'}. Klikněte na špendlík nebo na název.` : 'Tomuto výběru zatím nic neodpovídá.'}</p>
@@ -396,6 +396,7 @@
       return `${zpet}<div class="kat">${kat}</div>
         <h3>${esc(z.obec)} · ${z.pocet} ${profily(z.pocet)} na Ravelry</h3>
         <p>Tolik profilů na Ravelry uvádí tuto obec jako svou lokalitu. Jména ani odkazy na profily neukazujeme.</p>
+        <p class="overeno">Na Ravelry má Česko uvedeno asi 2 700 profilů, ale obec jen zhruba 1 500 z nich. Na mapě jsou obce, kde jsou aspoň 3 profily.</p>
         ${z.overeno ? `<p class="overeno">Stav k ${fDatum(z.overeno)}</p>` : ''}`;
     }
     if (z.typ === 'akce') {
