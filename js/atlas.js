@@ -386,7 +386,7 @@
     if (vybrany) { elPanel.innerHTML = detail(vybrany); navazPanel(); return; }
     if (vlozeni) { elPanel.innerHTML = ''; return; }
     let vyrez = vid;
-    try { const b = mapa.getBounds().pad(0.02); vyrez = vid.filter((z) => z.lat == null || b.contains([z.lat, z.lon])); } catch (e) { /* mapa ještě není připravená */ }
+    try { if (mapa.getSize().x < 50 || mapa.getSize().y < 50) throw 0; const b = mapa.getBounds().pad(0.02); vyrez = vid.filter((z) => z.lat == null || b.contains([z.lat, z.lon])); } catch (e) { /* mapa ještě není připravená */ }
     const serazene = [...vyrez].sort((a, b) => a.typ === 'akce' && b.typ === 'akce' ? a.od - b.od : a.typ === 'ravelry' && b.typ === 'ravelry' ? b.pocet - a.pocet : String(a.nazev).localeCompare(String(b.nazev), 'cs'));
     const prazdneVrstvy = PORADI.filter((k) => zapnute.has(k) && !zaznamy.some((z) => z.kategorie.includes(k) && naMape(z)));
     elPanel.innerHTML = `
