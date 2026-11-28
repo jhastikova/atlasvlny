@@ -96,7 +96,7 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .vyber-polozka small{color:var(--sedy);font-size:12px}
 .vyber-polozka .pocet{color:var(--sedy);font-size:13px}
 .vyber-zrusit{justify-self:start;font:inherit;font-size:14px;background:none;border:0;text-decoration:underline;cursor:pointer;color:var(--inkoust);padding:4px 6px}
-.stitek-vybrany{background:var(--k-obchod);font-weight:600}
+.stitek-vybrany{background:var(--inkoust);color:#fff}
 .mezinadpis{margin:14px 0 6px;font-size:13px;color:var(--sedy)}
 .seznam{list-style:none;margin:8px 0 0;padding:0}
 .seznam li+li{border-top:1px solid var(--krem2)}

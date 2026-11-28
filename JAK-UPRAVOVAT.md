@@ -34,7 +34,7 @@ ve tvaru `49.21122;16.58471` a tlačítkem Zkopírovat. Vlož je do řádku na m
 - `nazev`, `obec`, `adresa` (adresu vyplň jen u veřejných provozoven)
 - `lat`, `lon` – souřadnice
 - `popis` – pár vět
-- `plemena` – u chovů, oddělená čárkou: `Shetlandská ovce, Valaška`
+- `plemena` – u chovů, oddělená čárkou: `Shetlandská ovce, Valašská ovce`. Z nich se sám sestaví filtr plemen. Stejné plemeno piš vždy stejně, jinak bude ve filtru dvakrát.
 - `znacky` – u obchodů značky přízí, které prodávají, oddělené čárkou: `Malabrigo, Isager, Sandnes Garn`. Z nich se sám sestaví filtr „Značka příze“. Stejnou značku piš vždy stejně (třeba `Lang Yarns`, ne jednou `LANG`), jinak bude ve filtru dvakrát.
 - `oteviraci_doba` – u obchodů. Dny odděl lomítkem s mezerami ` / `, víc úseků za den čárkou:
   `po-pá 9-19 / so 10-13` nebo `út 9-12, 13-17 / st 10-17`.
