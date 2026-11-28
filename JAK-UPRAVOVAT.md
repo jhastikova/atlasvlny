@@ -75,7 +75,7 @@ Každé plemeno ze sloupce `plemena` v mista.csv může mít v plemena.csv svůj
 - `foto` – odkaz na obrázek (používáme fotky z Wikimedia Commons, které se smí volně použít s uvedením autora)
 - `foto_autor`, `foto_licence`, `foto_zdroj` – kdo fotku pořídil, pod jakou licencí a odkaz na stránku fotky
 - `popis` – dvě věty o plemeni a jeho vlně
-- `odkaz` – kde si o plemeni přečíst víc (třeba Wikipedie)
+- `odkaz` – kde si o plemeni přečíst víc. Používáme stránky Svazu chovatelů ovcí a koz: https://schok.cz/ovce/plemena/
 
 Když plemeno v plemena.csv chybí, ukáže se jen jeho název bez fotky.
 

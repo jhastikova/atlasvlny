@@ -236,7 +236,7 @@
     return `<div class="plemeno${vybrane ? ' plemeno-vybrane' : ''}">
       ${foto ? `<img src="${esc(foto)}" alt="${esc(jmeno)}" loading="lazy">` : ''}
       <div><strong>${esc(jmeno)}</strong>${p.popis ? `<p>${esc(p.popis)}</p>` : ''}
-      <small>${odkaz ? `<a href="${esc(odkaz)}" target="_blank" rel="noopener">O plemeni</a>` : ''}${foto ? `${odkaz ? ' · ' : ''}Foto: ${zdroj ? `<a href="${esc(zdroj)}" target="_blank" rel="noopener">${esc(p.foto_autor || 'Wikimedia Commons')}</a>` : esc(p.foto_autor || '')}${p.foto_licence ? ', ' + esc(p.foto_licence) : ''}` : ''}</small></div></div>`;
+      <small>${odkaz ? `<a href="${esc(odkaz)}" target="_blank" rel="noopener">O plemeni${/schok\.cz/.test(odkaz) ? ' (SCHOK)' : ''}</a>` : ''}${foto ? `${odkaz ? ' · ' : ''}Foto: ${zdroj ? `<a href="${esc(zdroj)}" target="_blank" rel="noopener">${esc(p.foto_autor || 'Wikimedia Commons')}</a>` : esc(p.foto_autor || '')}${p.foto_licence ? ', ' + esc(p.foto_licence) : ''}` : ''}</small></div></div>`;
   }
 
   /* ---------- načtení dat ---------- */
