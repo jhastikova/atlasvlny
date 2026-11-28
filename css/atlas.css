@@ -168,3 +168,11 @@ body.vlozeni .panel:empty{display:none}
 
 .datum span{display:inline-block;margin-top:6px;background:var(--k-akce);border-radius:999px;padding:1px 9px;font-size:12px;color:var(--inkoust)}
 .panel .odkazy button{background:none;border:0;padding:0;font:inherit;color:var(--inkoust);text-decoration:underline;cursor:pointer}
+.dokal{position:relative;display:inline-block}
+.dokal summary{list-style:none;cursor:pointer;text-decoration:underline;color:var(--inkoust)}
+.dokal summary::-webkit-details-marker{display:none}
+.dokal summary::after{content:" ▾";font-size:.8em}
+.dokal-menu{position:absolute;z-index:900;left:0;top:calc(100% + 6px);min-width:250px;background:#fff;border:1px solid var(--linka);border-radius:10px;box-shadow:0 6px 20px rgba(29,29,27,.12);padding:6px;display:grid}
+.dokal-menu a,.dokal-menu button{display:block;text-align:left;padding:9px 10px;border-radius:6px;text-decoration:none;color:var(--inkoust);font:inherit;font-size:15px;background:none;border:0;cursor:pointer}
+.dokal-menu a:hover,.dokal-menu button:hover{background:var(--krem2);color:var(--inkoust)}
+.panel .dokal-menu{left:auto;right:auto}

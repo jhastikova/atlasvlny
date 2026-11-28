@@ -253,7 +253,7 @@
         ${z.popis ? `<p>${esc(z.popis)}</p>` : ''}
         <div class="odkazy">${bezpecnyOdkaz(z.odkaz) ? `<a href="${esc(bezpecnyOdkaz(z.odkaz))}" target="_blank" rel="noopener">Pozvánka u pořadatele</a>` : ''}
         ${bezpecnyOdkaz(z.dalsi) ? `<a href="${esc(bezpecnyOdkaz(z.dalsi))}" target="_blank" rel="noopener">Další zdroj</a>` : ''}
-        ${z.do >= dnes ? `<button type="button" data-ics-detail>Uložit do kalendáře</button><a href="${esc(googleOdkaz(z))}" target="_blank" rel="noopener">Google Kalendář</a>` : ''}
+        ${z.do >= dnes ? menuKalendare(z) : ''}
         ${vlozeni ? `<a href="./#${esc(z.id)}" target="_blank" rel="noopener">Celý kalendář</a>` : ''}</div>
         ${z.overeno ? `<p class="overeno">Ověřeno ${fDatum(z.overeno)}</p>` : ''}`;
     }
@@ -268,7 +268,7 @@
   }
 
   function navazPanel() {
-    elPanel.querySelector('[data-ics-detail]')?.addEventListener('click', () => stahniIcs(vybrany));
+    elPanel.querySelectorAll('[data-ics]').forEach((b) => b.addEventListener('click', () => stahniIcs(vybrany)));
     elPanel.querySelector('[data-zpet]')?.addEventListener('click', () => {
       vybrany = null; vykresli();
       if (!vlozeni && location.hash.match(/^#[mar]-/)) history.replaceState(null, '', location.pathname + location.search);
@@ -342,6 +342,22 @@
     return 'https://calendar.google.com/calendar/render?' + p.toString();
   }
 
+
+  function outlookOdkaz(a, domena) {
+    const c = casyAkce(a);
+    const iso = (t) => t.length === 8 ? `${t.slice(0, 4)}-${t.slice(4, 6)}-${t.slice(6, 8)}` : `${t.slice(0, 4)}-${t.slice(4, 6)}-${t.slice(6, 8)}T${t.slice(9, 11)}:${t.slice(11, 13)}:00`;
+    const p = new URLSearchParams({ path: '/calendar/action/compose', rru: 'addevent', subject: a.nazev || '', startdt: iso(c.od), enddt: iso(c.do),
+      location: [a.misto, a.obec].filter(Boolean).join(', '), body: [a.popis, a.odkaz].filter(Boolean).join('\n\n') });
+    if (c.celodenni) p.set('allday', 'true');
+    return `https://${domena}/calendar/0/deeplink/compose?` + p.toString();
+  }
+  const menuKalendare = (a) => `<details class="dokal"><summary>Uložit do kalendáře</summary><div class="dokal-menu">
+      <a href="${esc(googleOdkaz(a))}" target="_blank" rel="noopener">Google Kalendář</a>
+      <a href="${esc(outlookOdkaz(a, 'outlook.live.com'))}" target="_blank" rel="noopener">Outlook.com</a>
+      <a href="${esc(outlookOdkaz(a, 'outlook.office.com'))}" target="_blank" rel="noopener">Outlook pracovní (Microsoft 365)</a>
+      <button type="button" data-ics="${esc(a.id)}">Apple, Outlook v počítači a další (soubor .ics)</button>
+    </div></details>`;
+
   /* ---------- kalendář ---------- */
   const elAkce = document.getElementById('seznam-akci');
   const tabB = document.getElementById('tab-budouci'), tabA = document.getElementById('tab-archiv');
@@ -373,7 +389,7 @@
             ${bezpecnyOdkaz(a.odkaz) ? `<a href="${esc(bezpecnyOdkaz(a.odkaz))}" target="_blank" rel="noopener">Pozvánka u pořadatele</a>` : ''}
             ${bezpecnyOdkaz(a.dalsi) ? `<a href="${esc(bezpecnyOdkaz(a.dalsi))}" target="_blank" rel="noopener">Další zdroj</a>` : ''}
             ${!archiv && a.lat != null ? `<button type="button" data-mapa="${esc(a.id)}">Ukázat na mapě</button>` : ''}
-            ${!archiv ? `<button type="button" data-ics="${esc(a.id)}">Uložit do kalendáře</button><a href="${esc(googleOdkaz(a))}" target="_blank" rel="noopener">Google Kalendář</a>` : ''}
+            ${!archiv ? menuKalendare(a) : ''}
           </div>
         </div>
       </article>`;
@@ -410,4 +426,7 @@
     document.querySelector('.mapa-mrizka').appendChild(a);
   }
   window.addEventListener('hashchange', otevriZHashe);
+  document.addEventListener('click', (e) => {
+    document.querySelectorAll('details.dokal[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; });
+  });
 }
