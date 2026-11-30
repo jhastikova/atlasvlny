@@ -243,3 +243,14 @@ table.doba tr.dnes th,table.doba tr.dnes td{font-weight:600;color:var(--inkoust)
 .znacky-eshopu strong{color:var(--inkoust);font-weight:600}
 #eshopy h2::before{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--k-eshop);margin-right:.35em;vertical-align:.12em}
 .menu a[href="#eshopy"],.menu a[href="#eshopy"]:hover{background:var(--k-eshop)}
+
+.druh{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.02em;border-radius:6px;padding:2px 8px;margin:0 0 4px;background:var(--krem2);color:var(--inkoust)}
+.akce .druh{display:table}
+.kat .druh{margin:0 0 0 6px}
+.druh-kurz{background:#b5452b;color:#fff}
+.druh-vystava{background:#e6dcf3}
+.druh-trh{background:#f6dfb8}
+.druh-setkani{background:#d6ead8}
+.filtr-druhu{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.filtr-druhu button{font:inherit;font-size:14px;border:1.5px solid var(--linka);background:var(--papir);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;color:var(--inkoust)}
+.filtr-druhu button[aria-pressed=true]{background:var(--inkoust);color:#fff;border-color:var(--inkoust)}

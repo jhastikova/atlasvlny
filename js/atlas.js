@@ -299,7 +299,7 @@
       const d = datum(a.datum_do) || od;
       zaznamy.push({
         typ: 'akce', id: 'a-' + (a.id || i), kategorie: ['akce'], nazev: a.nazev, obec: a.obec, misto: a.misto, cas: a.cas,
-        od, do: d, lat: cislo(a.lat), lon: cislo(a.lon), popis: a.popis, odkaz: a.odkaz, dalsi: a.dalsi_zdroj, overeno: datum(a.overeno)
+        od, do: d, lat: cislo(a.lat), lon: cislo(a.lon), popis: a.popis, odkaz: a.odkaz, dalsi: a.dalsi_zdroj, overeno: datum(a.overeno), druh: (a.typ || '').trim()
       });
     });
     ravelry.forEach((r, i) => {
@@ -452,7 +452,7 @@
     }
     if (z.typ === 'akce') {
       const probiha = z.od <= dnes && z.do >= dnes;
-      return `${zpet}<div class="kat">${kat}${probiha ? '<span class="probiha">Probíhá</span>' : ''}</div>
+      return `${zpet}<div class="kat">${kat}${stitekDruhu(z)}${probiha ? '<span class="probiha">Probíhá</span>' : ''}</div>
         <h3>${esc(z.nazev)}</h3>
         <dl><dt>Kdy</dt><dd>${esc(fRozsah(z))}${z.cas ? ', ' + esc(z.cas) : ''}</dd>
         <dt>Kde</dt><dd>${esc([z.misto, z.obec].filter(Boolean).join(', '))}</dd></dl>
@@ -572,12 +572,19 @@
   const tabB = document.getElementById('tab-budouci'), tabA = document.getElementById('tab-archiv');
   [tabB, tabA].forEach((t) => t.addEventListener('click', () => { archiv = t === tabA; vykresliAkce(); }));
 
+  const DRUHY = { kurz: 'Kurz · nutná přihláška', setkani: 'Setkání', vystava: 'Výstava', trh: 'Festival / trh' };
+  const DRUHY_FILTR = [['', 'Vše'], ['kurz', 'Kurzy'], ['setkani', 'Setkání'], ['vystava', 'Výstavy'], ['trh', 'Festivaly a trhy']];
+  const stitekDruhu = (z) => DRUHY[z.druh] ? `<span class="druh druh-${z.druh}">${DRUHY[z.druh]}</span>` : '';
+  let druhFiltr = '';
+  const elDruhy = document.getElementById('filtr-druhu');
+  if (elDruhy) elDruhy.addEventListener('click', (e) => { const b = e.target.closest('[data-druh]'); if (!b) return; druhFiltr = b.dataset.druh; vykresliAkce(); });
   function vykresliAkce() {
+    if (elDruhy) elDruhy.innerHTML = DRUHY_FILTR.map(([k, n]) => `<button type="button" data-druh="${k}" aria-pressed="${druhFiltr === k}">${n}</button>`).join('');
     tabB.setAttribute('aria-selected', !archiv); tabA.setAttribute('aria-selected', archiv);
-    const akce = zaznamy.filter((z) => z.typ === 'akce' && (archiv ? z.do < dnes : z.do >= dnes))
+    const akce = zaznamy.filter((z) => z.typ === 'akce' && (!druhFiltr || z.druh === druhFiltr) && (archiv ? z.do < dnes : z.do >= dnes))
       .sort((a, b) => archiv ? b.od - a.od : a.od - b.od);
     if (!akce.length) {
-      elAkce.innerHTML = `<p class="prazdne">${archiv ? 'Archiv je zatím prázdný. Akce se sem přesunou samy, jakmile proběhnou.' : 'Teď tu nejsou žádné nadcházející akce.'}</p>`;
+      elAkce.innerHTML = `<p class="prazdne">${archiv ? 'Archiv je zatím prázdný. Akce se sem přesunou samy, jakmile proběhnou.' : (druhFiltr ? 'V tomto výběru teď nejsou žádné nadcházející akce.' : 'Teď tu nejsou žádné nadcházející akce.')}</p>`;
       return;
     }
     let mesic = '', html = '';
@@ -595,7 +602,7 @@
       html += `<article class="akce" id="karta-${esc(a.id)}">
         <div class="datum"><b>${den}</b><span>${dny}</span></div>
         <div>
-          <h3>${esc(a.nazev)}${probiha ? '<span class="probiha">Probíhá</span>' : ''}</h3>
+          ${stitekDruhu(a)}<h3>${esc(a.nazev)}${probiha ? '<span class="probiha">Probíhá</span>' : ''}</h3>
           <p class="kde">${esc(fRozsah(a))}${a.cas ? ', ' + esc(a.cas) : ''} · ${esc([a.misto, a.obec].filter(Boolean).join(', '))}</p>
           ${a.popis ? `<p>${esc(a.popis)}</p>` : ''}
           <div class="odkazy">
