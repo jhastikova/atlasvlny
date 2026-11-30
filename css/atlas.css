@@ -247,7 +247,7 @@ table.doba tr.dnes th,table.doba tr.dnes td{font-weight:600;color:var(--inkoust)
 .druh{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.02em;border-radius:6px;padding:2px 8px;margin:0 0 4px;background:var(--krem2);color:var(--inkoust)}
 .akce .druh{display:table}
 .kat .druh{margin:0 0 0 6px}
-.druh-kurz{background:#b5452b;color:#fff}
+.druh-kurz{background:#f6d6cf}
 .druh-vystava{background:#e6dcf3}
 .druh-trh{background:#f6dfb8}
 .druh-setkani{background:#d6ead8}

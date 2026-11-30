@@ -572,7 +572,7 @@
   const tabB = document.getElementById('tab-budouci'), tabA = document.getElementById('tab-archiv');
   [tabB, tabA].forEach((t) => t.addEventListener('click', () => { archiv = t === tabA; vykresliAkce(); }));
 
-  const DRUHY = { kurz: 'Kurz · nutná přihláška', setkani: 'Setkání', vystava: 'Výstava', trh: 'Festival / trh' };
+  const DRUHY = { kurz: 'Kurz', setkani: 'Setkání', vystava: 'Výstava', trh: 'Festival / trh' };
   const DRUHY_FILTR = [['', 'Vše'], ['kurz', 'Kurzy'], ['setkani', 'Setkání'], ['vystava', 'Výstavy'], ['trh', 'Festivaly a trhy']];
   const stitekDruhu = (z) => DRUHY[z.druh] ? `<span class="druh druh-${z.druh}">${DRUHY[z.druh]}</span>` : '';
   let druhFiltr = '';
