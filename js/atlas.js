@@ -84,10 +84,12 @@
 
   /* ---------- mapa ---------- */
   const CESKO = L.latLngBounds([48.55, 12.09], [51.06, 18.86]);
-  const mapa = L.map('mapa-platno', { zoomSnap: 0.25, minZoom: 6, maxZoom: 18, maxBounds: CESKO.pad(0.6), scrollWheelZoom: !vlozeni });
+  const CESKO_SLOVENSKO = L.latLngBounds([47.73, 12.09], [51.06, 22.57]);
+  let POHLED = CESKO;
+  const mapa = L.map('mapa-platno', { zoomSnap: 0.25, minZoom: 6, maxZoom: 18, maxBounds: CESKO_SLOVENSKO.pad(0.4), scrollWheelZoom: !vlozeni });
   const elMapa = document.getElementById('mapa-platno');
   mapa.setView([49.8, 15.47], 7);
-  const uvodniPohled = () => { mapa.invalidateSize(); mapa.fitBounds(CESKO, { padding: [8, 8] }); };
+  const uvodniPohled = () => { mapa.invalidateSize(); mapa.fitBounds(POHLED, { padding: [8, 8] }); };
   if (elMapa.clientWidth && elMapa.clientHeight) uvodniPohled();
   else {
     const hlidac = new ResizeObserver(() => {
@@ -115,7 +117,7 @@
           navigator.geolocation.getCurrentPosition((poz) => {
             obal.classList.remove('hleda');
             const ll = [poz.coords.latitude, poz.coords.longitude];
-            if (!CESKO.pad(0.6).contains(ll)) { alert('Vaše poloha je mimo mapu Česka.'); return; }
+            if (!CESKO_SLOVENSKO.pad(0.4).contains(ll)) { alert('Vaše poloha je mimo mapu Česka a Slovenska.'); return; }
             if (mojeMisto) mojeMisto.remove();
             mojeMisto = L.layerGroup([
               L.circle(ll, { radius: Math.min(poz.coords.accuracy, 2000), color: '#2a6fdb', weight: 1, fillOpacity: 0.12, interactive: false }),
@@ -305,6 +307,7 @@
       zaznamy.push({ typ: 'ravelry', id: 'r-' + i, kategorie: ['ravelry'], nazev: r.obec, obec: r.obec, lat: cislo(r.lat), lon: cislo(r.lon), pocet: n, overeno: d });
     });
     pripravFiltry();
+    if (zaznamy.some((z) => z.lat != null && !CESKO.contains([z.lat, z.lon]) && CESKO_SLOVENSKO.contains([z.lat, z.lon]))) { POHLED = CESKO_SLOVENSKO; if (!vybrany && elMapa.clientWidth) uvodniPohled(); }
     vykresli();
     vykresliAkce();
     stavDat();
