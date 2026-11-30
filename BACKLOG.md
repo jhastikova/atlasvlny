@@ -6,6 +6,7 @@ Nápady a úkoly, které ještě čekají na data nebo na rozhodnutí.
 - **Plemena ovcí u e-shopů** – u přízí, česanců a rouna uvádět plemeno (např. valaška, shetlandská ovce) a filtrovat podle něj, stejně jako u chovatelů na mapě.
 - **Lanora** – e-shop z návrhu, chybí odkaz.
 - **Hana Tomanová** – chovatelka shetlandských ovcí, okres Prostějov (je v e-shopech). Na mapu chovatelů, až budeme znát obec.
+- **Další chovatelé shetlandů** (seznam na shetlandskaovce.cz/chovatele-so/), bez webu nebo bez nabídky vlny: Farma Mrákotice (Sedlec-Prčice), Spolek Krásná Světlá (Lhota pod Hořičkami, svetlaovecka.org nejde), Farma Lysá nad Labem, Toušeňská zahrada (Lázně Toušeň, jen med). Ověřit, jestli prodávají rouno.
 - **Na mapu?** Hartmanka, Šumavská dílna, KlbkoVlny.sk (sklad v Žilině) – čeká na rozhodnutí.
 - **Prodejci rouna (do mapy chovatelů)** – surového rouna k předení a plstění je málo, hledat dál:
   - zeptat se chovatelů, kteří už jsou na mapě, jestli rouno prodají (často ho mají, jen ne na webu),
