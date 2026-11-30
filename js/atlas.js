@@ -279,7 +279,8 @@
   /* ---------- načtení dat ---------- */
   const nacti = (soubor) => fetch(soubor, { cache: 'no-cache' }).then((r) => r.ok ? r.text() : '').then(nactiCSV).catch(() => []);
 
-  Promise.all([nacti('data/mista.csv'), nacti('data/akce.csv'), nacti('data/ravelry.csv'), nacti('data/plemena.csv')]).then(([mista, akce, ravelry, plemena]) => {
+  Promise.all([nacti('data/mista.csv'), nacti('data/akce.csv'), nacti('data/ravelry.csv'), nacti('data/plemena.csv'), nacti('data/eshopy.csv')]).then(([mista, akce, ravelry, plemena, eshopy]) => {
+    ESHOPY = eshopy.filter((e) => e.nazev && bezpecnyOdkaz(e.web));
     plemena.forEach((p) => { if (p.plemeno) PLEMENA[p.plemeno.trim()] = p; });
     mista.forEach((m) => {
       const kat = (m.kategorie || '').split(/[,|/]/).map((x) => x.trim().toLowerCase()).filter((x) => KATEGORIE[x]);
@@ -310,6 +311,7 @@
     if (zaznamy.some((z) => z.lat != null && !CESKO.contains([z.lat, z.lon]) && CESKO_SLOVENSKO.contains([z.lat, z.lon]))) { POHLED = CESKO_SLOVENSKO; if (!vybrany && elMapa.clientWidth) uvodniPohled(); }
     vykresli();
     vykresliAkce();
+    vykresliEshopy();
     stavDat();
     otevriZHashe();
   });
@@ -613,6 +615,64 @@
     }));
   }
 
+  /* ---------- e-shopy (data/eshopy.csv), samostatný seznam mimo mapu ---------- */
+  let ESHOPY = [];
+  const SORTIMENT = { rouno: 'Rouno', cesanec: 'Česanec', prize: 'Příze', predeni: 'Na předení', pleteni: 'Na pletení' };
+  const TYPY = { chov: 'Chovatelé', tvurce: 'Malí tvůrci', obchod: 'Obchody' };
+  const TYP_JEDEN = { chov: 'Chovatel', tvurce: 'Malý tvůrce', obchod: 'Obchod' };
+  const ZEME = { CZ: 'Česko', SK: 'Slovensko' };
+  const eFiltr = { sortiment: new Set(), typ: new Set(), zeme: '', hledany: '' };
+  const elEshopy = document.getElementById('seznam-eshopu');
+  const seznamZ = (s) => String(s || '').split(',').map((x) => x.trim()).filter(Boolean);
+  function eshopChipy(el, slovnik, mnozina) {
+    if (!el) return;
+    el.innerHTML = Object.entries(slovnik).map(([k, n]) => `<button type="button" class="chip chip-vse" data-k="${k}" aria-pressed="${mnozina.has(k)}"><span>${n}</span></button>`).join('');
+    el.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+      const k = b.dataset.k; mnozina.has(k) ? mnozina.delete(k) : mnozina.add(k);
+      b.setAttribute('aria-pressed', mnozina.has(k)); vykresliEshopy();
+    }));
+  }
+  function vykresliEshopy() {
+    if (!elEshopy) return;
+    const vid = ESHOPY.filter((e) => {
+      if (eFiltr.zeme && e.zeme !== eFiltr.zeme) return false;
+      if (eFiltr.sortiment.size && !seznamZ(e.sortiment).some((k) => eFiltr.sortiment.has(k))) return false;
+      if (eFiltr.typ.size && !eFiltr.typ.has(e.typ)) return false;
+      if (eFiltr.hledany && !bezDiakritiky([e.nazev, e.odkud, e.popis].join(' ')).includes(eFiltr.hledany)) return false;
+      return true;
+    }).sort((a, b) => a.nazev.localeCompare(b.nazev, 'cs'));
+    const n = vid.length, tvar = n === 1 ? 'e-shop' : (n >= 2 && n <= 4 ? 'e-shopy' : 'e-shopů');
+    const elPocet = document.getElementById('eshop-pocet'); if (elPocet) elPocet.textContent = `${n} ${tvar}`;
+    if (!n) { elEshopy.innerHTML = '<p class="prazdne">Tomuhle výběru nic neodpovídá.</p>'; return; }
+    elEshopy.innerHTML = vid.map((e) => {
+      const web = bezpecnyOdkaz(e.web);
+      const naMapu = e.misto_id && zaznamy.some((z) => z.id === 'm-' + e.misto_id);
+      const stitky = seznamZ(e.sortiment).map((k) => SORTIMENT[k]).filter(Boolean);
+      const kde = [e.odkud, ZEME[e.zeme]].filter(Boolean).join(', ');
+      return `<article class="eshop">
+        <h3><a href="${esc(web)}" target="_blank" rel="noopener">${esc(e.nazev)}</a></h3>
+        <p class="kde">${esc([TYP_JEDEN[e.typ], kde].filter(Boolean).join(' · '))}</p>
+        ${e.popis ? `<p>${esc(e.popis)}</p>` : ''}
+        ${stitky.length ? `<p class="stitky">${stitky.map((s) => `<span>${esc(s)}</span>`).join('')}</p>` : ''}
+        ${naMapu ? `<div class="odkazy"><button type="button" data-misto="${esc(e.misto_id)}">Ukázat na mapě</button></div>` : ''}
+      </article>`;
+    }).join('');
+    elEshopy.querySelectorAll('[data-misto]').forEach((b) => b.addEventListener('click', () => {
+      const z = zaznamy.find((x) => x.id === 'm-' + b.dataset.misto); if (!z) return;
+      z.kategorie.forEach((k) => zapnute.add(k)); pripravFiltry();
+      document.getElementById('mapa').scrollIntoView();
+      vyber(z, true);
+    }));
+  }
+  eshopChipy(document.getElementById('eshop-sortiment'), SORTIMENT, eFiltr.sortiment);
+  eshopChipy(document.getElementById('eshop-typ'), TYPY, eFiltr.typ);
+  document.getElementById('eshop-hledat')?.addEventListener('input', (e) => { eFiltr.hledany = bezDiakritiky(e.target.value.trim()); vykresliEshopy(); });
+  document.querySelectorAll('#eshopy [data-zeme]').forEach((b) => b.addEventListener('click', () => {
+    eFiltr.zeme = b.dataset.zeme;
+    document.querySelectorAll('#eshopy [data-zeme]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    vykresliEshopy();
+  }));
+
   /* ---------- vložení na web, stav dat ---------- */
   const adresa = location.hostname.endsWith('atlasvlny.cz') ? 'https://atlasvlny.cz/' : new URL('./', location.href).href.split('?')[0];
   const kod = `<iframe src="${adresa}?vlozeni" width="100%" height="520" style="border:0;border-radius:12px" loading="lazy" title="Atlas vlny – mapa"></iframe>`;
@@ -627,7 +687,7 @@
     const mista = zaznamy.filter((z) => z.typ === 'misto').length;
     const akce = zaznamy.filter((z) => z.typ === 'akce').length;
     const tvar = (n, a, b, c) => n === 1 ? a : (n >= 2 && n <= 4 ? b : c);
-    el.textContent = `V atlasu je teď ${mista} ${tvar(mista, 'místo', 'místa', 'míst')} a ${akce} ${tvar(akce, 'akce', 'akce', 'akcí')}.` + (ravelryDatum ? ` Vrstva Ravelry je aktuální k ${fDatum(ravelryDatum)}.` : ' Vrstva Ravelry zatím čeká na první sčítání.');
+    el.textContent = `V atlasu je teď ${mista} ${tvar(mista, 'místo', 'místa', 'míst')}, ${akce} ${tvar(akce, 'akce', 'akce', 'akcí')} a ${ESHOPY.length} ${tvar(ESHOPY.length, 'e-shop', 'e-shopy', 'e-shopů')}.` + (ravelryDatum ? ` Vrstva Ravelry je aktuální k ${fDatum(ravelryDatum)}.` : ' Vrstva Ravelry zatím čeká na první sčítání.');
   }
 
   if (vlozeni) {

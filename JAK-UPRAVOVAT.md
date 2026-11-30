@@ -1,12 +1,13 @@
 # Jak upravovat Atlas vlny
 
-Všechno, co je vidět na mapě a v kalendáři, je ve třech tabulkách ve složce `data`.
+Všechno, co je vidět na mapě a v kalendáři, je v tabulkách ve složce `data`.
 Kód webu kvůli tomu nikdy měnit nemusíš.
 
 | Soubor | Co v něm je |
 |---|---|
 | `data/mista.csv` | chovatelé, přadlenky, barvíři, obchody |
 | `data/akce.csv` | kalendář akcí |
+| `data/eshopy.csv` | seznam e-shopů (není na mapě) |
 | `data/ravelry.csv` | počty profilů na Ravelry podle obcí |
 
 Každý řádek je jeden záznam. Údaje v řádku jsou oddělené **středníkem** `;`.
@@ -57,6 +58,18 @@ ve tvaru `49.21122;16.58471` a tlačítkem Zkopírovat. Vlož je do řádku na m
 - `overeno` – datum ověření
 
 Akce se po skončení samy přesunou do Archivu.
+
+## eshopy.csv – sloupce
+
+- `id`, `nazev`, `web` – adresa e-shopu (povinná)
+- `zeme` – `CZ` nebo `SK`; `odkud` – obec nebo kraj, jen když ho prodejce sám uvádí
+- `sortiment` – jedno nebo víc z: `rouno`, `cesanec`, `prize`, `predeni` (kolovrátky, vřetánka, pomůcky na předení), `pleteni` (pomůcky na pletení), oddělené čárkou
+- `typ` – `chov`, `tvurce` (přadlenky, barvířky, malí výrobci) nebo `obchod`
+- `popis`
+- `misto_id` – když je prodejce i na mapě, sem patří jeho `id` z mista.csv a u e-shopu se ukáže odkaz „Ukázat na mapě“
+- `overeno` – datum ověření
+
+Do seznamu patří jen specializované e-shopy s přírodními vlákny, ne galanterie s akrylem.
 
 ## ravelry.csv – sloupce
 
