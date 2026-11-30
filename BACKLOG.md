@@ -6,6 +6,12 @@ Nápady a úkoly, které ještě čekají na data nebo na rozhodnutí.
 - **Plemena ovcí u e-shopů** – u přízí, česanců a rouna uvádět plemeno (např. valaška, shetlandská ovce) a filtrovat podle něj, stejně jako u chovatelů na mapě.
 - **Lanora** – e-shop z návrhu, chybí odkaz.
 - **Na mapu?** Hartmanka, Šumavská dílna, KlbkoVlny.sk (sklad v Žilině) – čeká na rozhodnutí.
+- **Prodejci rouna (do mapy chovatelů)** – surového rouna k předení a plstění je málo, hledat dál:
+  - zeptat se chovatelů, kteří už jsou na mapě, jestli rouno prodají (často ho mají, jen ne na webu),
+  - výzva v Atlasu „Prodáváte rouno? Ozvěte se.“,
+  - Česká asociace střihačů ovcí (FB skupina) – kdo kde stříhá a co se děje s vlnou,
+  - Slovensko: OZ Naša vlna (nasavlna.sk, Zvolen), adresář textilnakniznica.sk/sk/organizacie (např. Vlna pod Tatrami), fórum ZCHOK „Predám ovčiu vlnu“,
+  - neověřené tipy: bio-jehneci.cz (rubrika ovčí rouno), Ovce vřesová – včelařství (webnode, ceník z r. 2018), Klub chovatelů shetlandských ovcí.
 
 ## Barvy, které už web používá
 
