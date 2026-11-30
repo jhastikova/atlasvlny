@@ -311,6 +311,7 @@
     if (zaznamy.some((z) => z.lat != null && !CESKO.contains([z.lat, z.lon]) && CESKO_SLOVENSKO.contains([z.lat, z.lon]))) { POHLED = CESKO_SLOVENSKO; if (!vybrany && elMapa.clientWidth) uvodniPohled(); }
     vykresli();
     vykresliAkce();
+    E_VYBERY.forEach((v) => v.napln());
     vykresliEshopy();
     stavDat();
     otevriZHashe();
@@ -617,11 +618,13 @@
 
   /* ---------- e-shopy (data/eshopy.csv), samostatný seznam mimo mapu ---------- */
   let ESHOPY = [];
-  const SORTIMENT = { rouno: 'Rouno', cesanec: 'Česanec', prize: 'Příze', predeni: 'Na předení', pleteni: 'Na pletení' };
+  const SORTIMENT = { rouno: 'Rouno', cesanec: 'Česanec', prize: 'Příze' };
+  const POMUCKY = { jehlice: 'Jehlice', vretanka: 'Vřetánka', kolovratky: 'Kolovrátky', cesani: 'Pomůcky na česání', plsteni: 'Pomůcky na plstění' };
+  const KOLOVRATKY = new Set(['Ashford', 'Kromski', 'Louët', 'Schacht', 'Lendrum', 'Majacraft', 'Spinolution', 'Electric Eel']);
   const TYPY = { chov: 'Chovatelé', tvurce: 'Malí tvůrci', obchod: 'Obchody' };
   const TYP_JEDEN = { chov: 'Chovatel', tvurce: 'Malý tvůrce', obchod: 'Obchod' };
   const ZEME = { CZ: 'Česko', SK: 'Slovensko' };
-  const eFiltr = { sortiment: new Set(), typ: new Set(), zeme: '', hledany: '' };
+  const eFiltr = { sortiment: new Set(), pomucky: new Set(), typ: new Set(), zeme: '', hledany: '' };
   const elEshopy = document.getElementById('seznam-eshopu');
   const seznamZ = (s) => String(s || '').split(',').map((x) => x.trim()).filter(Boolean);
   function eshopChipy(el, slovnik, mnozina) {
@@ -632,13 +635,51 @@
       b.setAttribute('aria-pressed', mnozina.has(k)); vykresliEshopy();
     }));
   }
+  /* Zaškrtávací výběr značek u e-shopů, stejný vzhled jako výběr značek u mapy. */
+  function eshopVyber(jmeno, pole, vseText, popisek) {
+    const v = { vybrane: new Set(), seznam: document.getElementById(jmeno + '-seznam'),
+      souhrn: document.getElementById(jmeno + '-souhrn'), hledat: document.getElementById(jmeno + '-hledat') };
+    if (!v.seznam) return null;
+    v.obnovSouhrn = () => {
+      const x = [...v.vybrane];
+      v.souhrn.textContent = !x.length ? vseText : x.length <= 2 ? x.join(', ') : `${x.length} vybrané: ${x.slice(0, 2).join(', ')}…`;
+      v.souhrn.classList.toggle('aktivni', x.length > 0);
+    };
+    v.napln = () => {
+      const pocty = {};
+      ESHOPY.forEach((e) => seznamZ(e[pole]).forEach((x) => { pocty[x] = (pocty[x] || 0) + 1; }));
+      v.seznam.innerHTML = Object.keys(pocty).sort((a, b) => a.localeCompare(b, 'cs', { sensitivity: 'base' })).map((x) => { const pop = popisek && popisek(x);
+        return `<label class="vyber-polozka" data-hledat="${esc(bezDiakritiky(x + ' ' + (pop || '')))}"><input type="checkbox" value="${esc(x)}"${v.vybrane.has(x) ? ' checked' : ''}>
+        <span>${esc(x)}${pop ? ` <small>${esc(pop)}</small>` : ''}</span><span class="pocet">${pocty[x]}</span></label>`; }).join('');
+      v.obnovSouhrn();
+    };
+    v.propousti = (e) => !v.vybrane.size || seznamZ(e[pole]).some((x) => v.vybrane.has(x));
+    v.seznam.addEventListener('change', (e) => {
+      const c = e.target; if (!c.matches('input[type=checkbox]')) return;
+      if (c.checked) v.vybrane.add(c.value); else v.vybrane.delete(c.value);
+      v.obnovSouhrn(); vykresliEshopy();
+    });
+    v.hledat.addEventListener('input', () => {
+      const q = bezDiakritiky(v.hledat.value.trim());
+      v.seznam.querySelectorAll('.vyber-polozka').forEach((l) => { l.hidden = q && !l.dataset.hledat.includes(q); });
+    });
+    document.getElementById(jmeno + '-zrusit').addEventListener('click', () => {
+      v.vybrane.clear(); v.seznam.querySelectorAll('input').forEach((c) => { c.checked = false; }); v.obnovSouhrn(); vykresliEshopy();
+    });
+    return v;
+  }
+  const E_VYBERY = [eshopVyber('eznacka', 'znacky', 'Všechny značky příze', (x) => RADY[x]),
+    eshopVyber('epomucka', 'znacky_pomucek', 'Všechny značky jehlic a kolovrátků', (x) => KOLOVRATKY.has(x) ? 'kolovrátky' : 'jehlice a pomůcky')].filter(Boolean);
+  const kratkySeznam = (x, n) => x.length <= n ? x.join(', ') : `${x.slice(0, n).join(', ')} a ${x.length - n} dalších`;
   function vykresliEshopy() {
     if (!elEshopy) return;
     const vid = ESHOPY.filter((e) => {
       if (eFiltr.zeme && e.zeme !== eFiltr.zeme) return false;
       if (eFiltr.sortiment.size && !seznamZ(e.sortiment).some((k) => eFiltr.sortiment.has(k))) return false;
+      if (eFiltr.pomucky.size && !seznamZ(e.pomucky).some((k) => eFiltr.pomucky.has(k))) return false;
       if (eFiltr.typ.size && !eFiltr.typ.has(e.typ)) return false;
-      if (eFiltr.hledany && !bezDiakritiky([e.nazev, e.odkud, e.popis].join(' ')).includes(eFiltr.hledany)) return false;
+      if (!E_VYBERY.every((v) => v.propousti(e))) return false;
+      if (eFiltr.hledany && !bezDiakritiky([e.nazev, e.odkud, e.popis, e.znacky, e.znacky_pomucek].join(' ')).includes(eFiltr.hledany)) return false;
       return true;
     }).sort((a, b) => a.nazev.localeCompare(b.nazev, 'cs'));
     const n = vid.length, tvar = n === 1 ? 'e-shop' : (n >= 2 && n <= 4 ? 'e-shopy' : 'e-shopů');
@@ -647,13 +688,16 @@
     elEshopy.innerHTML = vid.map((e) => {
       const web = bezpecnyOdkaz(e.web);
       const naMapu = e.misto_id && zaznamy.some((z) => z.id === 'm-' + e.misto_id);
-      const stitky = seznamZ(e.sortiment).map((k) => SORTIMENT[k]).filter(Boolean);
+      const stitky = [...seznamZ(e.sortiment).map((k) => SORTIMENT[k]), ...seznamZ(e.pomucky).map((k) => POMUCKY[k])].filter(Boolean);
+      const zn = seznamZ(e.znacky), znp = seznamZ(e.znacky_pomucek);
       const kde = [e.odkud, ZEME[e.zeme]].filter(Boolean).join(', ');
       return `<article class="eshop">
         <h3><a href="${esc(web)}" target="_blank" rel="noopener">${esc(e.nazev)}</a></h3>
         <p class="kde">${esc([TYP_JEDEN[e.typ], kde].filter(Boolean).join(' · '))}</p>
         ${e.popis ? `<p>${esc(e.popis)}</p>` : ''}
         ${stitky.length ? `<p class="stitky">${stitky.map((s) => `<span>${esc(s)}</span>`).join('')}</p>` : ''}
+        ${zn.length ? `<p class="znacky-eshopu"><strong>Příze:</strong> ${esc(kratkySeznam(zn, 8))}</p>` : ''}
+        ${znp.length ? `<p class="znacky-eshopu"><strong>Jehlice a kolovrátky:</strong> ${esc(znp.join(', '))}</p>` : ''}
         ${naMapu ? `<div class="odkazy"><button type="button" data-misto="${esc(e.misto_id)}">Ukázat na mapě</button></div>` : ''}
       </article>`;
     }).join('');
@@ -665,6 +709,7 @@
     }));
   }
   eshopChipy(document.getElementById('eshop-sortiment'), SORTIMENT, eFiltr.sortiment);
+  eshopChipy(document.getElementById('eshop-pomucky'), POMUCKY, eFiltr.pomucky);
   eshopChipy(document.getElementById('eshop-typ'), TYPY, eFiltr.typ);
   document.getElementById('eshop-hledat')?.addEventListener('input', (e) => { eFiltr.hledany = bezDiakritiky(e.target.value.trim()); vykresliEshopy(); });
   document.querySelectorAll('#eshopy [data-zeme]').forEach((b) => b.addEventListener('click', () => {

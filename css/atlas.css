@@ -239,3 +239,5 @@ table.doba tr.dnes th,table.doba tr.dnes td{font-weight:600;color:var(--inkoust)
 .eshop p{margin:0 0 8px;font-size:15px}
 .stitky{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto!important}
 .stitky span{font-size:13px;background:var(--akcent);border-radius:999px;padding:2px 10px}
+.znacky-eshopu{font-size:13px;color:var(--sedy);margin:6px 0 0}
+.znacky-eshopu strong{color:var(--inkoust);font-weight:600}
