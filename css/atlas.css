@@ -227,3 +227,17 @@ table.doba tr.dnes th,table.doba tr.dnes td{font-weight:600;color:var(--inkoust)
 .kde-jsem a{display:flex;align-items:center;justify-content:center;color:var(--inkoust)}
 .kde-jsem.hleda a{color:#2a6fdb;animation:kdejsem 1s ease-in-out infinite alternate}
 @keyframes kdejsem{from{opacity:1}to{opacity:.35}}
+
+/* e-shopy */
+.eshop-ovladani{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:8px}
+.prepinac button[aria-pressed=true]{background:var(--inkoust);color:#fff}
+.seznam-eshopu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:10px}
+.eshop{background:var(--krem);border:1.5px solid var(--linka);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.eshop h3{font-size:19px;margin:0;overflow-wrap:anywhere}
+.eshop h3 a{color:var(--inkoust)}
+.eshop .kde{color:var(--sedy);font-size:14px;margin:0 0 6px}
+.eshop p{margin:0 0 8px;font-size:15px}
+.stitky{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto!important}
+.stitky span{font-size:13px;background:var(--akcent);border-radius:999px;padding:2px 10px}
+.znacky-eshopu{font-size:13px;color:var(--sedy);margin:6px 0 0}
+.znacky-eshopu strong{color:var(--inkoust);font-weight:600}
