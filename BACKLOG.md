@@ -5,6 +5,7 @@ Nápady a úkoly, které ještě čekají na data nebo na rozhodnutí.
 - **Tkaní** – nová kategorie (tkadleny, tkalcovské dílny, kurzy tkaní). Barva vyhrazená: světle hnědá, např. `#d9c2a3`. Data ještě dodá Jana.
 - **Plemena ovcí u e-shopů** – u přízí, česanců a rouna uvádět plemeno (např. valaška, shetlandská ovce) a filtrovat podle něj, stejně jako u chovatelů na mapě.
 - **Lanora** – e-shop z návrhu, chybí odkaz.
+- **Hana Tomanová** – chovatelka shetlandských ovcí, okres Prostějov (je v e-shopech). Na mapu chovatelů, až budeme znát obec.
 - **Na mapu?** Hartmanka, Šumavská dílna, KlbkoVlny.sk (sklad v Žilině) – čeká na rozhodnutí.
 - **Prodejci rouna (do mapy chovatelů)** – surového rouna k předení a plstění je málo, hledat dál:
   - zeptat se chovatelů, kteří už jsou na mapě, jestli rouno prodají (často ho mají, jen ne na webu),
