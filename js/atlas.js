@@ -673,7 +673,7 @@
     return v;
   }
   const E_VYBERY = [eshopVyber('eznacka', 'znacky', 'Všechny značky příze', (x) => RADY[x]),
-    eshopVyber('epomucka', 'znacky_pomucek', 'Všechny značky jehlic a kolovrátků', (x) => KOLOVRATKY.has(x) ? 'kolovrátky' : 'jehlice a pomůcky')].filter(Boolean);
+    eshopVyber('epomucka', 'znacky_pomucek', 'Všechny značky pomůcek', (x) => KOLOVRATKY.has(x) ? 'kolovrátky' : 'jehlice a pomůcky')].filter(Boolean);
   const kratkySeznam = (x, n) => x.length <= n ? x.join(', ') : `${x.slice(0, n).join(', ')} a ${x.length - n} dalších`;
   function vykresliEshopy() {
     if (!elEshopy) return;
@@ -700,7 +700,7 @@
         ${e.popis ? `<p>${esc(e.popis)}</p>` : ''}
         ${stitky.length ? `<p class="stitky">${stitky.map((s) => `<span>${esc(s)}</span>`).join('')}</p>` : ''}
         ${zn.length ? `<p class="znacky-eshopu"><strong>Příze:</strong> ${esc(kratkySeznam(zn, 8))}</p>` : ''}
-        ${znp.length ? `<p class="znacky-eshopu"><strong>Jehlice a kolovrátky:</strong> ${esc(znp.join(', '))}</p>` : ''}
+        ${znp.length ? `<p class="znacky-eshopu"><strong>Pomůcky:</strong> ${esc(znp.join(', '))}</p>` : ''}
         ${naMapu ? `<div class="odkazy"><button type="button" data-misto="${esc(e.misto_id)}">Ukázat na mapě</button></div>` : ''}
       </article>`;
     }).join('');
