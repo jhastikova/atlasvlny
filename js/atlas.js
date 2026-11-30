@@ -89,7 +89,7 @@
   const mapa = L.map('mapa-platno', { zoomSnap: 0.25, minZoom: 6, maxZoom: 18, maxBounds: CESKO_SLOVENSKO.pad(0.4), scrollWheelZoom: !vlozeni });
   const elMapa = document.getElementById('mapa-platno');
   mapa.setView([49.8, 15.47], 7);
-  const uvodniPohled = () => { mapa.invalidateSize(); mapa.fitBounds(POHLED, { padding: [8, 8] }); };
+  const uvodniPohled = () => { mapa.invalidateSize(); mapa.fitBounds(POHLED, { padding: [8, 8], animate: false }); };
   if (elMapa.clientWidth && elMapa.clientHeight) uvodniPohled();
   else {
     const hlidac = new ResizeObserver(() => {
