@@ -9,7 +9,7 @@
   --krem:#fbfbfa; --krem2:#f0f2f2; --papir:#ffffff;
   --zelena:#1d1d1b; --zelena2:#1d1d1b; --cihla:#b8613f; --akcent:#dde9f5;
   --inkoust:#1d1d1b; --sedy:#77756f; --linka:#e1e4e4;
-  --k-chov:#b9dcc0; --k-predeni:#d4cbf1; --k-barveni:#a3d6d8; --k-obchod:#eec3d3; --k-ravelry:#f9c290; --k-akce:#bcd6ee;
+  --k-chov:#b9dcc0; --k-predeni:#d4cbf1; --k-barveni:#a3d6d8; --k-obchod:#eec3d3; --k-ravelry:#f9c290; --k-akce:#bcd6ee; --k-eshop:#f3df8c; --k-eshop2:#fdf8e4;
   color-scheme:light;
 }
 *{box-sizing:border-box;min-width:0}
@@ -232,12 +232,14 @@ table.doba tr.dnes th,table.doba tr.dnes td{font-weight:600;color:var(--inkoust)
 .eshop-ovladani{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:8px}
 .prepinac button[aria-pressed=true]{background:var(--inkoust);color:#fff}
 .seznam-eshopu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:10px}
-.eshop{background:var(--krem);border:1.5px solid var(--linka);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.eshop{background:var(--k-eshop2);border:1.5px solid #efe3b4;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .eshop h3{font-size:19px;margin:0;overflow-wrap:anywhere}
 .eshop h3 a{color:var(--inkoust)}
 .eshop .kde{color:var(--sedy);font-size:14px;margin:0 0 6px}
 .eshop p{margin:0 0 8px;font-size:15px}
 .stitky{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto!important}
-.stitky span{font-size:13px;background:var(--akcent);border-radius:999px;padding:2px 10px}
+.stitky span{font-size:13px;background:var(--k-eshop);border-radius:999px;padding:2px 10px}
 .znacky-eshopu{font-size:13px;color:var(--sedy);margin:6px 0 0}
 .znacky-eshopu strong{color:var(--inkoust);font-weight:600}
+#eshopy h2::before{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--k-eshop);margin-right:.35em;vertical-align:.12em}
+.menu a[href="#eshopy"],.menu a[href="#eshopy"]:hover{background:var(--k-eshop)}
