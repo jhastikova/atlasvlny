@@ -290,7 +290,7 @@
   /* ---------- plemena ovcí (data/plemena.csv) ---------- */
   const PLEMENA = {};
   const fotoPlemene = (jmeno) => { const p = PLEMENA[jmeno]; const u = p && bezpecnyOdkaz(p.foto);
-    return u ? `<img class="vyber-foto" src="${esc(u)}" alt="" loading="lazy">` : '<span class="vyber-foto"></span>'; };
+    return u ? `<img class="vyber-foto" src="${esc(u)}" alt="" loading="lazy">` : '<i class="vyber-foto"></i>'; };
   function kartaPlemene(jmeno) {
     const p = PLEMENA[jmeno] || {};
     const foto = bezpecnyOdkaz(p.foto), zdroj = bezpecnyOdkaz(p.foto_zdroj), odkaz = bezpecnyOdkaz(p.odkaz);
@@ -362,8 +362,9 @@
     };
     v.napln = () => {
       const pocty = {};
-      zaznamy.forEach((z) => z.typ !== 'berani' && (z[pole] || []).forEach((x) => { pocty[x] = (pocty[x] || 0) + 1; }));
-      const vse = Object.keys(pocty).sort((a, b) => a.localeCompare(b, 'cs', { sensitivity: 'base' }));
+      /* Seznam obsahuje všechny položky, počty jen ze zapnutých vrstev. */
+      zaznamy.forEach((z) => (z[pole] || []).forEach((x) => { if (!(x in pocty)) pocty[x] = 0; if (z.kategorie.some((k) => zapnute.has(k))) pocty[x]++; }));
+      const vse = Object.keys(pocty).filter((x) => pocty[x] || v.vybrane.has(x)).sort((a, b) => a.localeCompare(b, 'cs', { sensitivity: 'base' }));
       v.seznam.innerHTML = vse.map((x) => { const pop = popisky && popisky[x];
         return `<label class="vyber-polozka" data-hledat="${esc(bezDiakritiky(x + ' ' + (pop || '')))}"><input type="checkbox" value="${esc(x)}"${v.vybrane.has(x) ? ' checked' : ''}>${nahled ? nahled(x) : ''}
         <span>${esc(x)}${pop ? ` <small>${esc(pop)}…</small>` : ''}</span><span class="pocet">${pocty[x]}</span></label>`; }).join('');
@@ -385,7 +386,7 @@
   }
   /* Nejznámější řady u značek, aby šly najít i podle názvu řady (např. Rios). */
   const RADY = { 'Malabrigo': 'Rios, Mechita, Arroyo, Sock', 'DROPS': 'Alpaca, Air, Nepal', 'Sandnes Garn': 'Tynn Silk Mohair, Peer Gynt, Sunday', 'Isager': 'Alpaca, Highland Wool', 'Schoppel Wolle': 'Zauberball' };
-  const VYBERY = [zaskrtavaciVyber('znacka', 'znacky', 'obchod', 'Všechny značky příze', RADY), zaskrtavaciVyber('plemeno', 'plemena', 'chov', 'Všechna plemena ovcí', null, fotoPlemene)];
+  const VYBERY = [zaskrtavaciVyber('znacka', 'znacky', 'obchod', 'Všechny značky příze', RADY), zaskrtavaciVyber('plemeno', 'plemena', ['chov', 'berani'], 'Všechna plemena ovcí', null, fotoPlemene)];
 
   function naMape(z) {
     if (z.lat == null || z.lon == null) return false;
@@ -393,17 +394,22 @@
     return true;
   }
 
+  let predBerany = null;
   function pripravFiltry() {
     const vse = vseZakladni();
     elFiltry.innerHTML = `<button type="button" class="chip chip-vse" data-k="vse" aria-pressed="${vse}"><span>Vše</span></button>` + PORADI.map((k) => {
       const n = zaznamy.filter((z) => z.kategorie.includes(k) && naMape(z)).length;
-      return `<button type="button" class="chip" data-k="${k}" aria-pressed="${NAVIC.has(k) ? zapnute.has(k) : !vse && zapnute.has(k)}"${NAVIC.has(k) ? ' title="Vrstva navíc, zapíná se zvlášť"' : ''}>${ikona(k)}<span>${KATEGORIE[k].nazev}</span><span class="pocet">${n}</span></button>`;
+      return `${NAVIC.has(k) ? '<span class="filtry-zlom"></span>' : ''}<button type="button" class="chip" data-k="${k}" aria-pressed="${NAVIC.has(k) ? zapnute.has(k) : !vse && zapnute.has(k)}"${NAVIC.has(k) ? ' title="Vrstva navíc, zapíná se zvlášť"' : ''}>${ikona(k)}<span>${KATEGORIE[k].nazev}</span><span class="pocet">${n}</span></button>`;
     }).join('');
     elFiltry.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => {
       const k = b.dataset.k;
       const vseZapnuto = vseZakladni();
-      if (k === 'vse') { ZAKLADNI.forEach((x) => zapnute.add(x)); VYBERY.forEach((v) => v.zrus()); }
-      else if (NAVIC.has(k)) { if (zapnute.has(k)) zapnute.delete(k); else zapnute.add(k); }
+      if (k === 'vse') { predBerany = null; ZAKLADNI.forEach((x) => zapnute.add(x)); VYBERY.forEach((v) => v.zrus()); }
+      else if (NAVIC.has(k)) {
+        /* Zapnutí beranů nechá z ostatních vrstev jen chovatele ovcí, vypnutí vrátí předchozí výběr. */
+        if (zapnute.has(k)) { zapnute.delete(k); if (predBerany) { ZAKLADNI.forEach((x) => zapnute.delete(x)); predBerany.forEach((x) => zapnute.add(x)); predBerany = null; } }
+        else { predBerany = ZAKLADNI.filter((x) => zapnute.has(x)); ZAKLADNI.forEach((x) => zapnute.delete(x)); zapnute.add('chov'); zapnute.add(k); }
+      }
       else if (vseZapnuto) { ZAKLADNI.forEach((x) => zapnute.delete(x)); zapnute.add(k); }
       else if (zapnute.has(k)) { zapnute.delete(k); if (!ZAKLADNI.some((x) => zapnute.has(x))) ZAKLADNI.forEach((x) => zapnute.add(x)); }
       else zapnute.add(k);
@@ -428,7 +434,7 @@
   const znacky = new Map();
   function vykresli() {
     VYBERY.forEach((v) => {
-      v.obal.hidden = !zapnute.has(v.kategorie) || !v.seznam.children.length;
+      v.obal.hidden = ![].concat(v.kategorie).some((k) => zapnute.has(k)) || !v.seznam.children.length;
       if (v.obal.hidden && v.vybrane.size) v.zrus();
     });
     vrstva.clearLayers(); znacky.clear();

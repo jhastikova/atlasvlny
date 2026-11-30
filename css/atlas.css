@@ -42,6 +42,7 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .mapa-sekce{max-width:calc(1320px + 2*max(3vw,14px));margin:0 auto;padding:16px max(3vw,14px) 24px}
 .ovladani{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
 .filtry{display:flex;flex-wrap:wrap;gap:8px}
+.filtry-zlom{flex-basis:100%;height:0}
 .chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 6px;border-radius:999px;border:1.5px solid var(--linka);background:var(--papir);color:var(--inkoust);font:inherit;font-size:15px;cursor:pointer}
 .chip .ikona{width:30px;height:30px}
 .chip .pocet{font-size:13px;color:var(--sedy)}
@@ -174,6 +175,7 @@ body.vlozeni .hlavicka,body.vlozeni .sekce,body.vlozeni .paticka{display:none}
 body.vlozeni .mapa-sekce{padding:0;max-width:none;height:100vh;display:flex;flex-direction:column}
 body.vlozeni .ovladani{scrollbar-width:thin;padding:8px 10px;margin:0;gap:6px;flex-wrap:nowrap;overflow-x:auto;background:var(--papir);border-bottom:1px solid var(--linka)}
 body.vlozeni .filtry{flex-wrap:nowrap}
+body.vlozeni .filtry-zlom{display:none}
 body.vlozeni .chip{min-height:38px;font-size:14px;white-space:nowrap}
 body.vlozeni .chip .ikona{width:26px;height:26px}
 body.vlozeni .hledani{display:none}
