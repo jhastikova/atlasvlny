@@ -100,6 +100,24 @@
   mapa.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
   if (vlozeni) mapa.on('click focus', () => mapa.scrollWheelZoom.enable());
 
+  /* ---------- tlačítko Celá mapa (návrat na úvodní pohled) ---------- */
+  const CelaMapa = L.Control.extend({
+    options: { position: 'topleft' },
+    onAdd() {
+      const obal = L.DomUtil.create('div', 'leaflet-bar cela-mapa');
+      const tl = L.DomUtil.create('a', '', obal);
+      tl.href = '#'; tl.role = 'button'; tl.title = 'Zobrazit celou mapu'; tl.setAttribute('aria-label', 'Zobrazit celou mapu');
+      tl.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+      L.DomEvent.disableClickPropagation(obal);
+      L.DomEvent.on(tl, 'click', (e) => {
+        L.DomEvent.preventDefault(e);
+        mapa.flyToBounds(POHLED, { padding: [8, 8], duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 0.6 });
+      });
+      return obal;
+    }
+  });
+  mapa.addControl(new CelaMapa());
+
   /* ---------- tlačítko Kde jsem (poloha se nikam neukládá ani neodesílá) ---------- */
   if ('geolocation' in navigator) {
     let mojeMisto = null;
@@ -460,6 +478,7 @@
         <div class="odkazy">${bezpecnyOdkaz(z.odkaz) ? `<a href="${esc(bezpecnyOdkaz(z.odkaz))}" target="_blank" rel="noopener">Pozvánka u pořadatele</a>` : ''}
         ${bezpecnyOdkaz(z.dalsi) ? `<a href="${esc(bezpecnyOdkaz(z.dalsi))}" target="_blank" rel="noopener">Další zdroj</a>` : ''}
         ${z.do >= dnes ? menuKalendare(z) : ''}
+        ${!vlozeni ? menuSdileni(z) : ''}
         ${vlozeni ? `<a href="./#${esc(z.id)}" target="_blank" rel="noopener">Celý kalendář</a>` : ''}</div>
         ${z.overeno ? `<p class="overeno">Ověřeno ${fDatum(z.overeno)}</p>` : ''}`;
     }
@@ -567,6 +586,33 @@
       <button type="button" data-ics="${esc(a.id)}">Apple, Outlook v počítači a další (soubor .ics)</button>
     </div></details>`;
 
+  /* ---------- sdílení akce ---------- */
+  const odkazAkce = (a) => `${location.origin}${location.pathname}#${encodeURIComponent(a.id)}`;
+  const textAkce = (a) => `${a.nazev} (${fRozsah(a)}, ${[a.misto, a.obec].filter(Boolean).join(', ')})`;
+  const menuSdileni = (a) => `<details class="dokal sdilet"><summary data-sdilet="${esc(a.id)}">Sdílet</summary><div class="dokal-menu">
+      <a href="${esc('https://wa.me/?text=' + encodeURIComponent(textAkce(a) + ' ' + odkazAkce(a)))}" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="${esc('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(odkazAkce(a)))}" target="_blank" rel="noopener">Facebook</a>
+      <button type="button" data-kopirovat="${esc(a.id)}">Kopírovat odkaz</button>
+      ${navigator.share ? `<button type="button" data-nativni="${esc(a.id)}">Další aplikace (Instagram, Messenger…)</button>` : ''}
+    </div></details>`;
+  const sdilejNativne = (a) => navigator.share({ title: a.nazev, text: textAkce(a), url: odkazAkce(a) }).catch(() => {});
+  document.addEventListener('click', (e) => {
+    const najdi = (id) => zaznamy.find((z) => z.id === id);
+    const s = e.target.closest('[data-sdilet]');
+    if (s && navigator.share && matchMedia('(pointer: coarse)').matches) {
+      e.preventDefault(); sdilejNativne(najdi(s.dataset.sdilet)); return;
+    }
+    const n = e.target.closest('[data-nativni]');
+    if (n) { sdilejNativne(najdi(n.dataset.nativni)); return; }
+    const k = e.target.closest('[data-kopirovat]');
+    if (k) {
+      const url = odkazAkce(najdi(k.dataset.kopirovat));
+      const hotovo = () => { k.textContent = 'Zkopírováno ✓'; setTimeout(() => { k.textContent = 'Kopírovat odkaz'; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(hotovo, () => prompt('Zkopírujte odkaz:', url));
+      else prompt('Zkopírujte odkaz:', url);
+    }
+  });
+
   /* ---------- kalendář ---------- */
   const elAkce = document.getElementById('seznam-akci');
   const tabB = document.getElementById('tab-budouci'), tabA = document.getElementById('tab-archiv');
@@ -610,6 +656,7 @@
             ${bezpecnyOdkaz(a.dalsi) ? `<a href="${esc(bezpecnyOdkaz(a.dalsi))}" target="_blank" rel="noopener">Další zdroj</a>` : ''}
             ${!archiv && a.lat != null ? `<button type="button" data-mapa="${esc(a.id)}">Ukázat na mapě</button>` : ''}
             ${!archiv ? menuKalendare(a) : ''}
+            ${!archiv ? menuSdileni(a) : ''}
           </div>
         </div>
       </article>`;

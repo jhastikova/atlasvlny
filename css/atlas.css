@@ -224,7 +224,7 @@ table.doba tr.dnes th,table.doba tr.dnes td{font-weight:600;color:var(--inkoust)
 .plemeno small{font-size:12px;color:var(--sedy)}
 .plemeno small a{color:var(--sedy)}
 .plemeno-vybrane{border-color:var(--inkoust)}
-.kde-jsem a{display:flex;align-items:center;justify-content:center;color:var(--inkoust)}
+.cela-mapa a,.kde-jsem a{display:flex;align-items:center;justify-content:center;color:var(--inkoust)}
 .kde-jsem.hleda a{color:#2a6fdb;animation:kdejsem 1s ease-in-out infinite alternate}
 @keyframes kdejsem{from{opacity:1}to{opacity:.35}}
 
@@ -254,3 +254,4 @@ table.doba tr.dnes th,table.doba tr.dnes td{font-weight:600;color:var(--inkoust)
 .filtr-druhu{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .filtr-druhu button{font:inherit;font-size:14px;border:1.5px solid var(--linka);background:var(--papir);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;color:var(--inkoust)}
 .filtr-druhu button[aria-pressed=true]{background:var(--inkoust);color:#fff;border-color:var(--inkoust)}
+.sdilet .dokal-menu{min-width:220px}
