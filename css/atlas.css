@@ -192,6 +192,7 @@ body.vlozeni .panel:empty{display:none}
 #akce .mesic:first-child{margin-top:0}
 
 .datum span{display:inline-block;margin-top:6px;background:var(--k-akce);border-radius:999px;padding:1px 9px;font-size:12px;color:var(--inkoust)}
+.datum span:has(br){border-radius:10px;line-height:1.35;padding:3px 9px}
 .panel .odkazy button{background:none;border:0;padding:0;font:inherit;color:var(--inkoust);text-decoration:underline;cursor:pointer}
 .dokal{position:relative;display:inline-block}
 .dokal summary{list-style:none;cursor:pointer;text-decoration:underline;color:var(--inkoust)}

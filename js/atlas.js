@@ -579,11 +579,15 @@
       const m = `${MESICE[a.od.getMonth()]} ${a.od.getFullYear()}`;
       if (m !== mesic) { html += `<h3 class="mesic">${m.charAt(0).toUpperCase() + m.slice(1)}</h3>`; mesic = m; }
       const vice = +a.do !== +a.od;
-      const den = vice ? `${a.od.getDate()}.–${a.do.getDate()}.` : `${a.od.getDate()}.`;
-      const dny = vice ? `${DNY[a.od.getDay()]}–${DNY[a.do.getDay()]}` : DNY[a.od.getDay()];
+      const jinyMesic = vice && (a.od.getMonth() !== a.do.getMonth() || a.od.getFullYear() !== a.do.getFullYear());
+      const dlouha = vice && (a.do - a.od) / 864e5 > 7;
+      const den = !vice ? `${a.od.getDate()}.` : jinyMesic ? `${a.od.getDate()}. ${a.od.getMonth() + 1}.` : `${a.od.getDate()}.–${a.do.getDate()}.`;
+      const dny = !vice ? DNY[a.od.getDay()]
+        : dlouha || jinyMesic ? `do&nbsp;${a.do.getDate()}.&nbsp;${a.do.getMonth() + 1}.${a.do.getFullYear() !== a.od.getFullYear() ? '<br>' + a.do.getFullYear() : ''}`
+        : `${DNY[a.od.getDay()]}–${DNY[a.do.getDay()]}`;
       const probiha = a.od <= dnes && a.do >= dnes;
       html += `<article class="akce" id="karta-${esc(a.id)}">
-        <div class="datum"><b>${den}</b><span>${dny}${a.od.getMonth() !== a.do.getMonth() ? ' · ' + (a.do.getMonth() + 1) + '.' : ''}</span></div>
+        <div class="datum"><b>${den}</b><span>${dny}</span></div>
         <div>
           <h3>${esc(a.nazev)}${probiha ? '<span class="probiha">Probíhá</span>' : ''}</h3>
           <p class="kde">${esc(fRozsah(a))}${a.cas ? ', ' + esc(a.cas) : ''} · ${esc([a.misto, a.obec].filter(Boolean).join(', '))}</p>
