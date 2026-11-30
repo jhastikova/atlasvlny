@@ -109,19 +109,19 @@ Dubné;48.9763;14.3605;Zwartbles 1;1;2025-12-31
 Dvorce;49.8334;17.5477;Romney Marsh 1;1;2025-12-31
 Dvory nad Lužnicí;48.8528;14.9006;Clun Forest 1;1;2025-12-31
 Dvůr Králové nad Labem;50.4318;15.8141;Clun Forest 1, Ouessantská ovce 1;2;2025-12-31
-DĚČÍN;50.7727;14.2129;Kerry Hill 1, Ouessantská ovce 1, Valašská ovce 1;3;2025-12-31
+Děčín;50.7727;14.2129;Kerry Hill 1, Ouessantská ovce 1, Valašská ovce 1;3;2025-12-31
 Dědová;49.7612;15.9866;Clun Forest 2;2;2025-12-31
 Dětmarovice;49.8942;18.4609;Ouessantská ovce 1;1;2025-12-31
 Dříteč;50.1052;15.8089;Clun Forest 1, Ouessantská ovce 1;2;2025-12-31
-FRÝDEK-MÍSTEK;49.682;18.3674;Valašská ovce 1;1;2025-12-31
+Frýdek-Místek;49.682;18.3674;Valašská ovce 1;1;2025-12-31
 Františkovy Lázně;50.1202;12.3498;Kerry Hill 1;1;2025-12-31
 Frenštát pod Radhoštěm;49.5484;18.2109;Romney Marsh 2;2;2025-12-31
 Frýdlant;50.9215;15.0799;Romney Marsh 2, Zwartbles 2;4;2025-12-31
 Frýdlant nad Ostravicí;49.5919;18.3586;Valašská ovce 2;2;2025-12-31
 Golčův Jeníkov;49.8164;15.477;Clun Forest 1;1;2025-12-31
 Grygov;49.538;17.3109;Zwartbles 1;1;2025-12-31
-HAVÍŘOV;49.7805;18.4307;Romanovská ovce 1, Valašská ovce 1;2;2025-12-31
-HRADEC KRÁLOVÉ;50.2105;15.8253;Clun Forest 1, Romney Marsh 1, Šedá vřesová ovce 1;3;2025-12-31
+Havířov;49.7805;18.4307;Romanovská ovce 1, Valašská ovce 1;2;2025-12-31
+Hradec Králové;50.2105;15.8253;Clun Forest 1, Romney Marsh 1, Šedá vřesová ovce 1;3;2025-12-31
 Halenkovice;49.1711;17.4717;Clun Forest 1;1;2025-12-31
 Halámky;48.8532;14.9152;Jákobova ovce 1, Valašská ovce 1, Zwartbles 1;3;2025-12-31
 Hartmanice;49.1696;13.4547;Zwartbles 1;1;2025-12-31
@@ -319,7 +319,7 @@ Ostrata;49.271;17.7669;Romney Marsh 1;1;2025-12-31
 Ostroměř;50.3726;15.5496;Zwartbles 1;1;2025-12-31
 Ostrovec-Lhotka;49.9076;13.7282;Clun Forest 1;1;2025-12-31
 Ostrožská Nová Ves;49.0044;17.4364;Valašská ovce 1;1;2025-12-31
-PLZEŇ;49.7385;13.3737;Ouessantská ovce 1, Zwartbles 1;2;2025-12-31
+Plzeň;49.7385;13.3737;Ouessantská ovce 1, Zwartbles 1;2;2025-12-31
 Pacov;49.4709;15.0018;Šedá vřesová ovce 1;1;2025-12-31
 Pardubice;50.0344;15.7813;Clun Forest 1;1;2025-12-31
 Paseky nad Jizerou;50.7241;15.4006;Romney Marsh 1, Skudde 1;1;2025-12-31
@@ -507,7 +507,7 @@ Včelákov;49.8178;15.8845;Zwartbles 1;1;2025-12-31
 Větřní;48.7744;14.2863;Zwartbles 1;1;2025-12-31
 Všeruby;49.8418;13.2295;Ouessantská ovce 1, Valašská ovce 1;2;2025-12-31
 Všetaty;50.282;14.5931;Zwartbles 1;1;2025-12-31
-ZLÍN;49.2245;17.6629;Ouessantská ovce 1, Romney Marsh 1;2;2025-12-31
+Zlín;49.2245;17.6629;Ouessantská ovce 1, Romney Marsh 1;2;2025-12-31
 Zahrádky;50.6342;14.5247;Valašská ovce 1;1;2025-12-31
 Zašová;49.4742;18.0445;Shetlandská ovce 1;1;2025-12-31
 Zdechovice;50.013;15.4696;Skudde 1;1;2025-12-31
@@ -526,7 +526,7 @@ Zádveřice-Raková;49.2166;17.8056;Romney Marsh 1;1;2025-12-31
 Ústí nad Orlicí;49.9723;16.3998;Romanovská ovce 1;1;2025-12-31
 Úštěk;50.5858;14.3477;Ouessantská ovce 1, Shetlandská ovce 1;2;2025-12-31
 Úžice;49.8721;14.9728;Zwartbles 1;1;2025-12-31
-ČESKÉ BUDĚJOVICE;48.9758;14.4804;Ouessantská ovce 1, Zwartbles 1, Šumavská ovce 1;3;2025-12-31
+České Budějovice;48.9758;14.4804;Ouessantská ovce 1, Zwartbles 1, Šumavská ovce 1;3;2025-12-31
 Čachrov;49.2655;13.3027;Zwartbles 2, Šumavská ovce 2, Ouessantská ovce 1;5;2025-12-31
 Čeladná;49.5488;18.3377;Valašská ovce 1;1;2025-12-31
 Černilov;50.2627;15.9226;Clun Forest 1;1;2025-12-31
