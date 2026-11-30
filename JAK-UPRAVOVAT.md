@@ -64,7 +64,7 @@ Akce se po skončení samy přesunou do Archivu.
 - `id`, `nazev`, `web` – adresa e-shopu (povinná)
 - `zeme` – `CZ` nebo `SK`; `odkud` – obec nebo kraj, jen když ho prodejce sám uvádí
 - `sortiment` – materiál, jedno nebo víc z: `rouno`, `cesanec`, `prize`, oddělené čárkou
-- `znacky` – značky přízí, které e-shop prodává, oddělené čárkou (pište stejně jako ve sloupci `znacky` v mista.csv, např. `Sandnes Garn`, `DROPS`, `Ístex`)
+- `znacky` – značky přízí, které e-shop prodává, oddělené čárkou. U tvůrců a chovatelů s vlastní přízí patří mezi značky i jejich vlastní název (např. `Vlnárska manufaktúra`), aby se podle něj dalo hledat (pište stejně jako ve sloupci `znacky` v mista.csv, např. `Sandnes Garn`, `DROPS`, `Ístex`)
 - `znacky_pomucek` – značky jehlic a kolovrátků (např. `KnitPro`, `ChiaoGoo`, `addi`, `Ashford`, `Kromski`, `Louët`); kolovrátkové značky web pozná podle seznamu `KOLOVRATKY` v js/atlas.js
 - `pomucky` – typy pomůcek, jedno nebo víc z: `jehlice`, `vretanka`, `kolovratky`, `cesani` (mykadla, česačky), `plsteni` (jehly a vlna na plstění)
 - `typ` – `chov`, `tvurce` (přadlenky, barvířky, malí výrobci) nebo `obchod`
