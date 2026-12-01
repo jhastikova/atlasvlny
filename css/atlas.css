@@ -9,7 +9,7 @@
   --krem:#fbfbfa; --krem2:#f0f2f2; --papir:#ffffff;
   --zelena:#1d1d1b; --zelena2:#1d1d1b; --cihla:#b8613f; --akcent:#dde9f5;
   --inkoust:#1d1d1b; --sedy:#77756f; --linka:#e1e4e4;
-  --k-chov:#b9dcc0; --k-predeni:#d4cbf1; --k-barveni:#a3d6d8; --k-obchod:#eec3d3; --k-ravelry:#f9c290; --k-akce:#bcd6ee; --k-eshop:#f3df8c; --k-eshop2:#fdf8e4; --k-berani:#d3d3d0;
+  --k-chov:#b9dcc0; --k-predeni:#d4cbf1; --k-barveni:#a3d6d8; --k-obchod:#eec3d3; --k-ravelry:#f9c290; --k-akce:#bcd6ee; --k-eshop:#f3df8c; --k-eshop2:#fdf8e4; --k-berani:#d3d3d0; --k-tkani:#d9c2a3;
   color-scheme:light;
 }
 *{box-sizing:border-box;min-width:0}
@@ -58,7 +58,7 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 /* ikony */
 .ikona{display:inline-grid;place-items:center;border-radius:50%;color:var(--inkoust);flex:none}
 .ikona svg{width:66%;height:66%;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
-.k-chov{background:var(--k-chov)}.k-predeni{background:var(--k-predeni)}.k-barveni{background:var(--k-barveni)}
+.k-chov{background:var(--k-chov)}.k-predeni{background:var(--k-predeni)}.k-barveni{background:var(--k-barveni)}.k-tkani{background:var(--k-tkani)}
 .k-obchod{background:var(--k-obchod)}.k-ravelry{background:var(--k-ravelry)}.k-akce{background:var(--k-akce)}.k-berani{background:var(--k-berani)}
 
 /* mapa a panel */
