@@ -323,6 +323,7 @@
         lat: cislo(m.lat), lon: cislo(m.lon), popis: m.popis,
         plemena: (m.plemena || '').split(',').map((x) => x.trim()).filter(Boolean),
         znacky: (m.znacky || '').split(',').map((x) => x.trim()).filter(Boolean),
+        znackyPomucek: (ESHOPY.find((e) => e.misto_id && e.misto_id.trim() === (m.id || '').trim())?.znacky_pomucek || '').split(',').map((x) => x.trim()).filter(Boolean),
         doba: parsujDobu(m.oteviraci_doba),
         web: m.web, zdroj: m.zdroj, overeno: datum(m.overeno)
       });
@@ -394,7 +395,7 @@
   }
   /* Nejznámější řady u značek, aby šly najít i podle názvu řady (např. Rios). */
   const RADY = { 'Malabrigo': 'Rios, Mechita, Arroyo, Sock', 'DROPS': 'Alpaca, Air, Nepal', 'Sandnes Garn': 'Tynn Silk Mohair, Peer Gynt, Sunday', 'Isager': 'Alpaca, Highland Wool', 'Schoppel Wolle': 'Zauberball' };
-  const VYBERY = [zaskrtavaciVyber('znacka', 'znacky', 'obchod', 'Všechny značky příze', RADY), zaskrtavaciVyber('plemeno', 'plemena', ['chov', 'berani'], 'Všechna plemena ovcí', null, fotoPlemene)];
+  const VYBERY = [zaskrtavaciVyber('znacka', 'znacky', 'obchod', 'Všechny značky příze', RADY), zaskrtavaciVyber('plemeno', 'plemena', ['chov', 'berani'], 'Všechna plemena ovcí', null, fotoPlemene), zaskrtavaciVyber('pomucka', 'znackyPomucek', 'obchod', 'Všechny značky pomůcek')];
 
   function naMape(z) {
     if (z.lat == null || z.lon == null) return false;
@@ -533,6 +534,7 @@
       ${z.popis ? `<p>${esc(z.popis)}</p>` : ''}
       ${z.plemena.length ? `<p class="mezinadpis">${z.plemena.length > 1 ? 'Plemena ovcí' : 'Plemeno ovcí'}</p><div class="plemena">${z.plemena.map(kartaPlemene).join('')}</div>` : ''}
       ${z.znacky.length ? `<p class="mezinadpis">Značky přízí</p><div class="stitky">${z.znacky.map((p) => `<span class="stitek${VYBERY[0].vybrane.has(p) ? ' stitek-vybrany' : ''}">${esc(p)}</span>`).join('')}</div>` : ''}
+      ${z.znackyPomucek && z.znackyPomucek.length ? `<p class="mezinadpis">Značky pomůcek</p><div class="stitky">${z.znackyPomucek.map((p) => `<span class="stitek${VYBERY[2].vybrane.has(p) ? ' stitek-vybrany' : ''}">${esc(p)}</span>`).join('')}</div>` : ''}
       ${tabulkaDoby(z.doba)}
       <div class="odkazy">${bezpecnyOdkaz(z.web) ? `<a href="${esc(bezpecnyOdkaz(z.web))}" target="_blank" rel="noopener">Web</a>` : ''}
       ${bezpecnyOdkaz(z.zdroj) && z.zdroj !== z.web ? `<a href="${esc(bezpecnyOdkaz(z.zdroj))}" target="_blank" rel="noopener">Zdroj</a>` : ''}</div>
