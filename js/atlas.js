@@ -2,7 +2,7 @@
    Data jsou v souborech data/*.csv (oddělovač středník). Kód není potřeba měnit při přidávání záznamů. */
 {
   const KATEGORIE = {
-    chov:    { nazev: 'Chovatelé ovcí', jeden: 'Chov ovcí' },
+    chov:    { nazev: 'Farmy s vlnou', jeden: 'Farma s vlnou' },
     predeni: { nazev: 'Přadlenky', jeden: 'Předení' },
     barveni: { nazev: 'Barvíři', jeden: 'Barvení' },
     pradelna: { nazev: 'Přádelny', jeden: 'Přádelna' },
