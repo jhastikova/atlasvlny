@@ -402,7 +402,7 @@
     return true;
   }
 
-  let predBerany = null;
+  let predBerany = null, predRavelry = null;
   function pripravFiltry() {
     const vse = vseZakladni();
     elFiltry.innerHTML = `<button type="button" class="chip chip-vse" data-k="vse" aria-pressed="${vse}"><span>Vše</span></button>` + PORADI.map((k) => {
@@ -412,13 +412,18 @@
     elFiltry.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => {
       const k = b.dataset.k;
       const vseZapnuto = vseZakladni();
-      if (k === 'vse') { predBerany = null; ZAKLADNI.forEach((x) => zapnute.add(x)); VYBERY.forEach((v) => v.zrus()); }
-      else if (k === 'ravelry') { if (zapnute.has(k)) zapnute.delete(k); else zapnute.add(k); }
+      if (k === 'vse') { predBerany = null; predRavelry = null; zapnute.delete('ravelry'); ZAKLADNI.forEach((x) => zapnute.add(x)); VYBERY.forEach((v) => v.zrus()); }
+      else if (k === 'ravelry') {
+        /* Zapnutí Ravelry vypne všechny ostatní vrstvy, vypnutí vrátí předchozí výběr. */
+        if (zapnute.has(k)) { zapnute.delete(k); if (predRavelry) { predRavelry.forEach((x) => zapnute.add(x)); predRavelry = null; } else ZAKLADNI.forEach((x) => zapnute.add(x)); }
+        else { predRavelry = [...zapnute]; zapnute.clear(); zapnute.add(k); predBerany = null; }
+      }
       else if (NAVIC.has(k)) {
         /* Zapnutí beranů nechá z ostatních vrstev jen chovatele ovcí, vypnutí vrátí předchozí výběr. */
         if (zapnute.has(k)) { zapnute.delete(k); if (predBerany) { ZAKLADNI.forEach((x) => zapnute.delete(x)); predBerany.forEach((x) => zapnute.add(x)); predBerany = null; } }
-        else { predBerany = ZAKLADNI.filter((x) => zapnute.has(x)); ZAKLADNI.forEach((x) => zapnute.delete(x)); zapnute.add('chov'); zapnute.add(k); }
+        else { predBerany = ZAKLADNI.filter((x) => zapnute.has(x)); ZAKLADNI.forEach((x) => zapnute.delete(x)); zapnute.delete('ravelry'); predRavelry = null; zapnute.add('chov'); zapnute.add(k); }
       }
+      else if (zapnute.has('ravelry') && !ZAKLADNI.some((x) => zapnute.has(x))) { zapnute.delete('ravelry'); predRavelry = null; zapnute.add(k); }
       else if (vseZapnuto) { ZAKLADNI.forEach((x) => zapnute.delete(x)); zapnute.add(k); }
       else if (zapnute.has(k)) { zapnute.delete(k); if (!ZAKLADNI.some((x) => zapnute.has(x))) ZAKLADNI.forEach((x) => zapnute.add(x)); }
       else zapnute.add(k);
