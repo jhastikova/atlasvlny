@@ -737,13 +737,15 @@
   const elEshopy = document.getElementById('seznam-eshopu');
   const seznamZ = (s) => String(s || '').split(',').map((x) => x.trim()).filter(Boolean);
   /* Jedna řada filtrů: Vše, materiál a pomůcky. Vše zruší výběr v obou skupinách. */
+  const tlOblibene = document.getElementById('eshop-oblibene');
   function eshopChipy() {
     const el = document.getElementById('eshop-sortiment'); if (!el) return;
     const chip = (sk, k, n, on) => `<button type="button" class="chip chip-vse" data-sk="${sk}" data-k="${k}" aria-pressed="${on}"><span>${n}</span></button>`;
     el.innerHTML = chip('', 'vse', 'Vše', !eFiltr.sortiment.size && !eFiltr.pomucky.size)
       + Object.entries(SORTIMENT).map(([k, n]) => chip('sortiment', k, n, eFiltr.sortiment.has(k))).join('')
       + Object.entries(POMUCKY).map(([k, n]) => chip('pomucky', k, n, eFiltr.pomucky.has(k))).join('');
-    el.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+    if (tlOblibene) el.firstElementChild.after(tlOblibene); /* Oblíbené hned vedle Vše */
+    el.querySelectorAll('button[data-k]').forEach((b) => b.addEventListener('click', () => {
       if (!b.dataset.sk) { eFiltr.sortiment.clear(); eFiltr.pomucky.clear(); }
       else { const m = eFiltr[b.dataset.sk], k = b.dataset.k; m.has(k) ? m.delete(k) : m.add(k); }
       eshopChipy(); vykresliEshopy();
