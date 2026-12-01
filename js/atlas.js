@@ -295,6 +295,7 @@
   const PLEMENA = {};
   const fotoPlemene = (jmeno) => { const p = PLEMENA[jmeno]; const u = p && bezpecnyOdkaz(p.foto);
     return u ? `<img class="vyber-foto" src="${esc(u)}" alt="" loading="lazy">` : '<i class="vyber-foto"></i>'; };
+  const SCHOK_NAZVY = { 'Jákobova ovce': 'jacob', 'Romney Marsh': 'romney' };
   function kartaPlemene(jmeno) {
     const p = PLEMENA[jmeno] || {};
     const foto = bezpecnyOdkaz(p.foto), zdroj = bezpecnyOdkaz(p.foto_zdroj), odkaz = bezpecnyOdkaz(p.odkaz);
@@ -302,7 +303,10 @@
     return `<div class="plemeno${vybrane ? ' plemeno-vybrane' : ''}">
       ${foto ? `<img src="${esc(foto)}" alt="${esc(jmeno)}" loading="lazy">` : ''}
       <div><strong>${esc(jmeno)}</strong>${p.popis ? `<p>${esc(p.popis)}</p>` : ''}
-      <small>${odkaz ? `<a href="${esc(odkaz)}" target="_blank" rel="noopener">O plemeni${/schok\.cz/.test(odkaz) ? ' (SCHOK)' : ''}</a>` : ''}${foto ? `${odkaz ? ' · ' : ''}Foto: ${zdroj ? `<a href="${esc(zdroj)}" target="_blank" rel="noopener">${esc(p.foto_autor || 'Wikimedia Commons')}</a>` : esc(p.foto_autor || '')}${p.foto_licence ? ', ' + esc(p.foto_licence) : ''}` : ''}</small></div></div>`;
+      <small>${odkaz ? (/schok\.cz/.test(odkaz)
+        /* SCHOK otevře detail plemene jen po kliknutí na svém webu, odkaz zvenku skončí na seznamu. Proto vedeme na seznam a radíme, co vybrat. */
+        ? `<a href="https://schok.cz/ovce/plemena/" target="_blank" rel="noopener" title="Na stránce SCHOK klikněte na plemeno ${esc(jmeno)}">Plemena na SCHOK</a> (v seznamu vyberte ${esc(SCHOK_NAZVY[jmeno] || jmeno.toLowerCase())})`
+        : `<a href="${esc(odkaz)}" target="_blank" rel="noopener">O plemeni</a>`) : ''}${foto ? `${odkaz ? ' · ' : ''}Foto: ${zdroj ? `<a href="${esc(zdroj)}" target="_blank" rel="noopener">${esc(p.foto_autor || 'Wikimedia Commons')}</a>` : esc(p.foto_autor || '')}${p.foto_licence ? ', ' + esc(p.foto_licence) : ''}` : ''}</small></div></div>`;
   }
 
   /* ---------- načtení dat ---------- */
