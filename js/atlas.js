@@ -23,7 +23,7 @@
     berani: '<svg viewBox="0 0 24 24"><path d="M7.6 14.6a2.1 2.1 0 0 1-.4-4 2.3 2.3 0 0 1 3.3-2.3 2.5 2.5 0 0 1 4.3-.1 2.3 2.3 0 0 1 3.5 2 2.1 2.1 0 0 1-.4 4.2 2.2 2.2 0 0 1-3.2.9 2.4 2.4 0 0 1-3.9-.1 2.2 2.2 0 0 1-3.2-.6z"/><ellipse cx="5.6" cy="11.6" rx="1.7" ry="2.3" transform="rotate(-20 5.6 11.6)"/><path d="M4.6 9.8l-1.3-.6"/><path d="M10 15.6v3M15 15.6v3"/></svg>',
     akce: '<svg viewBox="0 0 24 24"><rect x="4.5" y="6" width="15" height="13.5" rx="2.5"/><path d="M4.5 10.5h15M9 4v3.5M15 4v3.5"/><circle cx="12" cy="15" r="1.3"/></svg>'
   };
-  const PORADI = ['chov', 'predeni', 'pradelna', 'barveni', 'tkani', 'obchod', 'akce', 'ravelry', 'berani'];
+  const PORADI = ['chov', 'predeni', 'pradelna', 'barveni', 'tkani', 'obchod', 'akce', 'berani', 'ravelry'];
   /* Vrstva beranů je navíc: na začátku vypnutá a zapíná se nezávisle na ostatních. */
   const NAVIC = new Set(['ravelry', 'berani']);
   const ZAKLADNI = PORADI.filter((k) => !NAVIC.has(k));
@@ -407,7 +407,7 @@
     const vse = vseZakladni();
     elFiltry.innerHTML = `<button type="button" class="chip chip-vse" data-k="vse" aria-pressed="${vse}"><span>Vše</span></button>` + PORADI.map((k) => {
       const n = zaznamy.filter((z) => z.kategorie.includes(k) && naMape(z)).length;
-      return `${k === [...NAVIC][0] ? '<span class="filtry-zlom"></span>' : ''}<button type="button" class="chip" data-k="${k}" aria-pressed="${NAVIC.has(k) ? zapnute.has(k) : !vse && zapnute.has(k)}"${NAVIC.has(k) ? ' title="Vrstva navíc, zapíná se zvlášť"' : ''}>${ikona(k)}<span>${KATEGORIE[k].nazev}</span><span class="pocet">${n}</span></button>`;
+      return `${k === PORADI.find((x) => NAVIC.has(x)) ? '<span class="filtry-zlom"></span>' : ''}<button type="button" class="chip" data-k="${k}" aria-pressed="${NAVIC.has(k) ? zapnute.has(k) : !vse && zapnute.has(k)}"${NAVIC.has(k) ? ' title="Vrstva navíc, zapíná se zvlášť"' : ''}>${ikona(k)}<span>${KATEGORIE[k].nazev}</span><span class="pocet">${n}</span></button>`;
     }).join('');
     elFiltry.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => {
       const k = b.dataset.k;
