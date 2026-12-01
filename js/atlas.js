@@ -704,7 +704,7 @@
   /* ---------- e-shopy (data/eshopy.csv), samostatný seznam mimo mapu ---------- */
   let ESHOPY = [];
   const SORTIMENT = { rouno: 'Rouno', cesanec: 'Česanec', prize: 'Příze' };
-  const POMUCKY = { jehlice: 'Jehlice', vretanka: 'Vřetánka', kolovratky: 'Kolovrátky', cesani: 'Pomůcky na česání', plsteni: 'Pomůcky na plstění' };
+  const POMUCKY = { jehlice: 'Jehlice', vretanka: 'Vřetánka', kolovratky: 'Kolovrátky', cesani: 'Pomůcky na česání', plsteni: 'Pomůcky na plstění', stavy: 'Tkalcovské stavy' };
   const KOLOVRATKY = new Set(['Ashford', 'Kromski', 'Louët', 'Schacht', 'Lendrum', 'Majacraft', 'Spinolution', 'Electric Eel']);
   const TYP_JEDEN = { chov: 'Chovatel', tvurce: 'Malý tvůrce', obchod: 'Obchod' };
   const ZEME = { CZ: 'Česko', SK: 'Slovensko' };
