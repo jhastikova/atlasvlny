@@ -12,7 +12,6 @@ Nápady a úkoly, které ještě čekají na data nebo na rozhodnutí.
   - Česká asociace střihačů ovcí (FB skupina) – kdo kde stříhá a co se děje s vlnou,
   - Slovensko: OZ Naša vlna (nasavlna.sk, Zvolen), adresář textilnakniznica.sk/sk/organizacie (např. Vlna pod Tatrami), fórum ZCHOK „Predám ovčiu vlnu“,
   - neověřené tipy: bio-jehneci.cz (rubrika ovčí rouno), Ovce vřesová – včelařství (webnode, ceník z r. 2018), Klub chovatelů shetlandských ovcí.
-- **Ravelry za Slovensko** – výhledově doplnit počty profilů i za SK (pak přejmenovat vrstvu „Ravelry (CZ)“). Zadala Jana 1. 12. 2026.
 - **Chovy beranů za SK** – najít slovenskou obdobu registru plemeníků a doplnit vrstvu Chovy beranů i za SK, jen podle obce. Zadala Jana 1. 12. 2026.
 
 ## Barvy, které už web používá

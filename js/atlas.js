@@ -8,7 +8,7 @@
     pradelna: { nazev: 'Přádelny', jeden: 'Přádelna' },
     tkani:   { nazev: 'Tkaní', jeden: 'Tkaní' },
     obchod:  { nazev: 'Obchody s vlnou', jeden: 'Obchod s vlnou' },
-    ravelry: { nazev: 'Ravelry (CZ)', jeden: 'Pletaři na Ravelry (CZ)' },
+    ravelry: { nazev: 'Ravelry', jeden: 'Pletaři na Ravelry' },
     berani:  { nazev: 'Chovy beranů (CZ)', jeden: 'Chov plemenných beranů (CZ)' },
     akce:    { nazev: 'Akce', jeden: 'Akce' }
   };
@@ -501,7 +501,7 @@
       return `${zpet}<div class="kat">${kat}</div>
         <h3>${esc(z.obec)} · ${z.pocet} ${profily(z.pocet)} na Ravelry</h3>
         <p>Tolik profilů na Ravelry uvádí tuto obec jako svou lokalitu. Jména ani odkazy na profily neukazujeme.</p>
-        <p class="overeno">Na Ravelry má Česko uvedeno asi 2 700 profilů, ale obec jen zhruba 1 500 z nich. Na mapě jsou všechny obce, které jdou jednoznačně dohledat (asi 1 490 profilů). Bez obce zůstaly jen názvy, které se v Česku opakují, třeba Nová Ves.</p>
+        <p class="overeno">Na Ravelry má Česko uvedeno asi 2 700 profilů, ale obec jen zhruba 1 500 z nich. Slovensko má asi 650 profilů, obec u zhruba 410 z nich. Na mapě jsou všechny obce, které jdou jednoznačně dohledat (v Česku asi 1 490 profilů, na Slovensku asi 400). Bez obce zůstaly jen názvy, které se opakují, třeba Nová Ves.</p>
         ${z.overeno ? `<p class="overeno">Stav k ${fDatum(z.overeno)}</p>` : ''}`;
     }
     if (z.typ === 'berani') {
