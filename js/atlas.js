@@ -7,7 +7,7 @@
     barveni: { nazev: 'Barvíři', jeden: 'Barvení' },
     obchod:  { nazev: 'Obchody s vlnou', jeden: 'Obchod s vlnou' },
     ravelry: { nazev: 'Ravelry', jeden: 'Pletaři na Ravelry' },
-    berani:  { nazev: 'Chovy beranů', jeden: 'Chov plemenných beranů' },
+    berani:  { nazev: 'Chovy beranů (CZ)', jeden: 'Chov plemenných beranů (CZ)' },
     akce:    { nazev: 'Akce', jeden: 'Akce' }
   };
   const IKONY = {
@@ -816,7 +816,7 @@
     const mista = zaznamy.filter((z) => z.typ === 'misto').length;
     const akce = zaznamy.filter((z) => z.typ === 'akce').length;
     const tvar = (n, a, b, c) => n === 1 ? a : (n >= 2 && n <= 4 ? b : c);
-    el.textContent = `V atlasu je teď ${mista} ${tvar(mista, 'místo', 'místa', 'míst')}, ${akce} ${tvar(akce, 'akce', 'akce', 'akcí')} a ${ESHOPY.length} ${tvar(ESHOPY.length, 'e-shop', 'e-shopy', 'e-shopů')}.` + (ravelryDatum ? ` Vrstva Ravelry je aktuální k ${fDatum(ravelryDatum)}.` : ' Vrstva Ravelry zatím čeká na první sčítání.') + (beraniDatum ? ` Vrstva Chovy beranů vychází z registru plemeníků SCHOK k ${fDatum(beraniDatum)}.` : '');
+    el.textContent = `V atlasu je teď ${mista} ${tvar(mista, 'místo', 'místa', 'míst')}, ${akce} ${tvar(akce, 'akce', 'akce', 'akcí')} a ${ESHOPY.length} ${tvar(ESHOPY.length, 'e-shop', 'e-shopy', 'e-shopů')}.` + (ravelryDatum ? ` Vrstva Ravelry je aktuální k ${fDatum(ravelryDatum)}.` : ' Vrstva Ravelry zatím čeká na první sčítání.') + (beraniDatum ? ` Vrstva Chovy beranů (CZ) vychází z registru plemeníků SCHOK k ${fDatum(beraniDatum)}.` : '');
   }
 
   if (vlozeni) {
