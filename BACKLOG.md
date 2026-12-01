@@ -2,12 +2,12 @@
 
 Nápady a úkoly, které ještě čekají na data nebo na rozhodnutí.
 
-- **Tkaní** – nová kategorie (tkadleny, tkalcovské dílny, kurzy tkaní). Barva vyhrazená: světle hnědá, např. `#d9c2a3`. Data ještě dodá Jana.
+- **Tkaní** – kategorie na mapě je hotová (světle hnědá `#d9c2a3`), zatím jen Šumavská dílna. Další tkadleny a dílny dodá Jana.
 - **Plemena ovcí u e-shopů** – u přízí, česanců a rouna uvádět plemeno (např. valaška, shetlandská ovce) a filtrovat podle něj, stejně jako u chovatelů na mapě.
 - **Hana Tomanová** – chovatelka shetlandských ovcí, okres Prostějov (je v e-shopech). Na mapu chovatelů, až budeme znát obec.
 - **Další chovatelé shetlandů** (seznam na shetlandskaovce.cz/chovatele-so/), bez webu nebo bez nabídky vlny: Farma Mrákotice (Sedlec-Prčice), Spolek Krásná Světlá (Lhota pod Hořičkami, svetlaovecka.org nejde), Farma Lysá nad Labem, Toušeňská zahrada (Lázně Toušeň, jen med). Ověřit, jestli prodávají rouno.
   - **Přehled plemenných beranů SCHOK k 31. 12. 2025** (zdroj: https://schok.cz/ovce/registr-plemeniku/ ; stažený soubor uložený mimo repozitář v projektových souborech, protože obsahuje jména, adresy a telefony soukromých chovatelů – do Atlasu z něj nic osobního bez souhlasu nedávat). 6 130 beranů, 2 141 hospodářství. Počet chovů u vlnařsky zajímavých plemen: shetlandská 16, valašská 77, šedá vřesová 82, šumavská 45, romney 96, zwartbles 160, jacob 8, ouessantská 85, romanovská 86, kerry hill 34, merinolandschaf 33. Využití: oslovit chovatele vlnařských plemen, jestli prodávají rouno, a se souhlasem je dát na mapu (jen obec).
-- **Na mapu?** Šumavská dílna (kurzy, hodí se i k Tkaní), KlbkoVlny.sk (sklad v Žilině, ale prodává i akryl) – čeká na rozhodnutí.
+- **Na mapu?** KlbkoVlny.sk (sklad v Žilině, ale prodává i akryl) – čeká na rozhodnutí.
 - **Prodejci rouna (do mapy chovatelů)** – surového rouna k předení a plstění je málo, hledat dál:
   - zeptat se chovatelů, kteří už jsou na mapě, jestli rouno prodají (často ho mají, jen ne na webu),
   - výzva v Atlasu „Prodáváte rouno? Ozvěte se.“,
@@ -17,4 +17,4 @@ Nápady a úkoly, které ještě čekají na data nebo na rozhodnutí.
 
 ## Barvy, které už web používá
 
-Chov `#b9dcc0`, předení `#d4cbf1`, barvení `#a3d6d8`, obchody `#eec3d3`, Ravelry `#f9c290`, akce `#bcd6ee`, e-shopy `#f3df8c`.
+Chov `#b9dcc0`, předení `#d4cbf1`, barvení `#a3d6d8`, tkaní `#d9c2a3`, obchody `#eec3d3`, Ravelry `#f9c290`, akce `#bcd6ee`, e-shopy `#f3df8c`, chovy beranů `#d3d3d0`.

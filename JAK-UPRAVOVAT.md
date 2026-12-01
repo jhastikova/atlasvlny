@@ -5,7 +5,7 @@ Kód webu kvůli tomu nikdy měnit nemusíš.
 
 | Soubor | Co v něm je |
 |---|---|
-| `data/mista.csv` | chovatelé, přadlenky, barvíři, obchody |
+| `data/mista.csv` | chovatelé, přadlenky, barvíři, tkaní, obchody |
 | `data/akce.csv` | kalendář akcí |
 | `data/eshopy.csv` | seznam e-shopů (není na mapě) |
 | `data/ravelry.csv` | počty profilů na Ravelry podle obcí |
@@ -31,7 +31,7 @@ ve tvaru `49.21122;16.58471` a tlačítkem Zkopírovat. Vlož je do řádku na m
 ## mista.csv – sloupce
 
 - `id` – krátký jedinečný název bez mezer a diakritiky, např. `farma-u-ovecek`
-- `kategorie` – `chov`, `predeni`, `barveni`, `obchod`; víc najednou odděl čárkou: `predeni,barveni`
+- `kategorie` – `chov`, `predeni`, `barveni`, `tkani`, `obchod`; víc najednou odděl čárkou: `predeni,barveni`
 - `nazev`, `obec`, `adresa` (adresu vyplň jen u veřejných provozoven)
 - `lat`, `lon` – souřadnice
 - `popis` – pár vět
