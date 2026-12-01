@@ -723,7 +723,17 @@
   const KOLOVRATKY = new Set(['Ashford', 'Kromski', 'Louët', 'Schacht', 'Lendrum', 'Majacraft', 'Spinolution', 'Electric Eel']);
   const TYP_JEDEN = { chov: 'Chovatel', tvurce: 'Malý tvůrce', obchod: 'Obchod' };
   const ZEME = { CZ: 'Česko', SK: 'Slovensko' };
-  const eFiltr = { sortiment: new Set(), pomucky: new Set(), zeme: '', hledany: '' };
+  const eFiltr = { sortiment: new Set(), pomucky: new Set(), zeme: '', hledany: '', oblibene: false };
+  /* Oblíbené e-shopy: ukládají se jen v prohlížeči návštěvníka (localStorage), nic se neodesílá. */
+  const KLIC_OBLIBENE = 'atlasvlny-oblibene-eshopy';
+  const OBLIBENE = new Set((() => { try { return JSON.parse(localStorage.getItem(KLIC_OBLIBENE) || '[]'); } catch (e) { return []; } })());
+  const ulozOblibene = () => { try { localStorage.setItem(KLIC_OBLIBENE, JSON.stringify([...OBLIBENE])); } catch (e) { /* prohlížeč ukládání nedovolí */ } };
+  const SRDCE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>';
+  function obnovTlacitkoOblibenych() {
+    const b = document.getElementById('eshop-oblibene'); if (!b) return;
+    b.setAttribute('aria-pressed', eFiltr.oblibene);
+    b.querySelector('.pocet').textContent = OBLIBENE.size ? OBLIBENE.size : '';
+  }
   const elEshopy = document.getElementById('seznam-eshopu');
   const seznamZ = (s) => String(s || '').split(',').map((x) => x.trim()).filter(Boolean);
   /* Jedna řada filtrů: Vše, materiál a pomůcky. Vše zruší výběr v obou skupinách. */
@@ -778,6 +788,7 @@
   function vykresliEshopy() {
     if (!elEshopy) return;
     const vid = ESHOPY.filter((e) => {
+      if (eFiltr.oblibene && !OBLIBENE.has(e.id)) return false;
       if (eFiltr.zeme && e.zeme !== eFiltr.zeme) return false;
       if (eFiltr.sortiment.size && !seznamZ(e.sortiment).some((k) => eFiltr.sortiment.has(k))) return false;
       if (eFiltr.pomucky.size && !seznamZ(e.pomucky).some((k) => eFiltr.pomucky.has(k))) return false;
@@ -787,14 +798,17 @@
     }).sort((a, b) => a.nazev.localeCompare(b.nazev, 'cs'));
     const n = vid.length, tvar = n === 1 ? 'e-shop' : (n >= 2 && n <= 4 ? 'e-shopy' : 'e-shopů');
     const elPocet = document.getElementById('eshop-pocet'); if (elPocet) elPocet.textContent = `${n} ${tvar}`;
-    if (!n) { elEshopy.innerHTML = '<p class="prazdne">Tomuhle výběru nic neodpovídá.</p>'; return; }
+    obnovTlacitkoOblibenych();
+    if (!n) { elEshopy.innerHTML = `<p class="prazdne">${eFiltr.oblibene && !OBLIBENE.size ? 'Zatím nemáte žádné oblíbené e-shopy. Označíte je srdíčkem u e-shopu.' : 'Tomuhle výběru nic neodpovídá.'}</p>`; return; }
     elEshopy.innerHTML = vid.map((e) => {
       const web = bezpecnyOdkaz(e.web);
       const naMapu = e.misto_id && zaznamy.some((z) => z.id === 'm-' + e.misto_id);
       const stitky = [...seznamZ(e.sortiment).map((k) => SORTIMENT[k]), ...seznamZ(e.pomucky).map((k) => POMUCKY[k])].filter(Boolean);
       const zn = seznamZ(e.znacky), znp = seznamZ(e.znacky_pomucek);
       const kde = [e.odkud, ZEME[e.zeme]].filter(Boolean).join(', ');
+      const obl = OBLIBENE.has(e.id);
       return `<article class="eshop">
+        <button type="button" class="srdce" data-oblibeny="${esc(e.id)}" aria-pressed="${obl}" aria-label="${obl ? 'Odebrat z oblíbených' : 'Přidat do oblíbených'}: ${esc(e.nazev)}" title="${obl ? 'Odebrat z oblíbených' : 'Přidat do oblíbených'}">${SRDCE}</button>
         <h3><a href="${esc(web)}" target="_blank" rel="noopener">${esc(e.nazev)}</a></h3>
         <p class="kde">${esc([TYP_JEDEN[e.typ], kde].filter(Boolean).join(' · '))}</p>
         ${e.popis ? `<p>${esc(e.popis)}</p>` : ''}
@@ -804,6 +818,15 @@
         ${naMapu ? `<div class="odkazy"><button type="button" data-misto="${esc(e.misto_id)}">Ukázat na mapě</button></div>` : ''}
       </article>`;
     }).join('');
+    elEshopy.querySelectorAll('[data-oblibeny]').forEach((b) => b.addEventListener('click', () => {
+      const id = b.dataset.oblibeny;
+      if (OBLIBENE.has(id)) OBLIBENE.delete(id); else OBLIBENE.add(id);
+      ulozOblibene();
+      if (eFiltr.oblibene) { vykresliEshopy(); return; }
+      const obl = OBLIBENE.has(id), t = obl ? 'Odebrat z oblíbených' : 'Přidat do oblíbených';
+      b.setAttribute('aria-pressed', obl); b.title = t; b.setAttribute('aria-label', t + ': ' + (ESHOPY.find((e) => e.id === id) || {}).nazev);
+      obnovTlacitkoOblibenych();
+    }));
     elEshopy.querySelectorAll('[data-misto]').forEach((b) => b.addEventListener('click', () => {
       const z = zaznamy.find((x) => x.id === 'm-' + b.dataset.misto); if (!z) return;
       z.kategorie.forEach((k) => zapnute.add(k)); pripravFiltry();
@@ -812,6 +835,7 @@
     }));
   }
   eshopChipy();
+  document.getElementById('eshop-oblibene')?.addEventListener('click', () => { eFiltr.oblibene = !eFiltr.oblibene; vykresliEshopy(); });
   document.getElementById('eshop-hledat')?.addEventListener('input', (e) => { eFiltr.hledany = bezDiakritiky(e.target.value.trim()); vykresliEshopy(); });
   document.querySelectorAll('#eshopy [data-zeme]').forEach((b) => b.addEventListener('click', () => {
     eFiltr.zeme = b.dataset.zeme;
