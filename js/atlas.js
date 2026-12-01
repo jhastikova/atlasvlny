@@ -8,7 +8,7 @@
     pradelna: { nazev: 'Přádelny', jeden: 'Přádelna' },
     tkani:   { nazev: 'Tkaní', jeden: 'Tkaní' },
     obchod:  { nazev: 'Obchody s vlnou', jeden: 'Obchod s vlnou' },
-    ravelry: { nazev: 'Ravelry', jeden: 'Pletaři na Ravelry' },
+    ravelry: { nazev: 'Ravelry (CZ a SK)', jeden: 'Pletaři na Ravelry' },
     berani:  { nazev: 'Chovy beranů (CZ)', jeden: 'Chov plemenných beranů (CZ)' },
     akce:    { nazev: 'Akce', jeden: 'Akce' }
   };
