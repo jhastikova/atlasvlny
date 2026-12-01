@@ -234,8 +234,8 @@ table.doba tr.dnes th,table.doba tr.dnes td{font-weight:600;color:var(--inkoust)
 .eshop-ovladani{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:8px}
 .prepinac button[aria-pressed=true]{background:var(--inkoust);color:#fff}
 .seznam-eshopu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:10px}
-.eshop{background:var(--k-eshop2);border:1.5px solid #efe3b4;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.eshop h3{font-size:19px;margin:0;overflow-wrap:anywhere}
+.eshop{position:relative;background:var(--k-eshop2);border:1.5px solid #efe3b4;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.eshop h3{font-size:19px;margin:0;padding-right:40px;overflow-wrap:anywhere}
 .eshop h3 a{color:var(--inkoust)}
 .eshop .kde{color:var(--sedy);font-size:14px;margin:0 0 6px}
 .eshop p{margin:0 0 8px;font-size:15px}
@@ -263,3 +263,12 @@ table.doba tr.dnes th,table.doba tr.dnes td{font-weight:600;color:var(--inkoust)
 .plemena-pocty{list-style:none;padding:0;margin:8px 0 12px}
 .plemena-pocty li{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px solid rgba(0,0,0,.08)}
 .plemena-pocty span{color:var(--sedy,#666);white-space:nowrap}
+
+/* oblíbené e-shopy (srdíčko) */
+.srdce{position:absolute;top:10px;right:10px;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;cursor:pointer;color:var(--inkoust)}
+.srdce:hover{background:rgba(0,0,0,.06)}
+.srdce svg,.chip-oblibene svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.srdce[aria-pressed="true"]{color:#c8475f}
+.srdce[aria-pressed="true"] svg,.chip-oblibene[aria-pressed="true"] svg{fill:currentColor}
+.chip-oblibene{padding-left:12px}
+.chip-oblibene[aria-pressed="true"] svg{color:#ff8fa3}
