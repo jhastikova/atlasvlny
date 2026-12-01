@@ -495,6 +495,7 @@
       return `${zpet}<div class="kat">${kat}</div>
         <h3>${esc(z.obec)} · ${chovy(z.pocet)} s plemennými berany</h3>
         <ul class="plemena-pocty">${z.chovyPlemen.map((p) => `<li>${esc(p.plemeno)}<span>${chovy(p.n)}</span></li>`).join('')}</ul>
+        <p class="mezinadpis">${z.chovyPlemen.length > 1 ? 'O plemenech' : 'O plemeni'}</p><div class="plemena">${z.chovyPlemen.map((p) => kartaPlemene(p.plemeno)).join('')}</div>
         <p>Podle registru plemeníků Svazu chovatelů ovcí a koz tu mají plemenné berany vlnařských plemen. Neznamená to, že chovatelé prodávají vlnu nebo rouno, a jména ani adresy chovů neukazujeme.</p>
         <p><a class="odkaz" href="https://schok.cz/ovce/registr-plemeniku/" target="_blank" rel="noopener">Registr plemeníků SCHOK</a></p>
         ${z.overeno ? `<p class="overeno">Stav k ${fDatum(z.overeno)}</p>` : ''}`;
