@@ -1,18 +1,11 @@
-# Backlog
+# Atlas vlny – co uděláme později
 
-Nápady a úkoly, které ještě čekají na data nebo na rozhodnutí.
-
-- **Tkaní** – kategorie na mapě je hotová (světle hnědá `#d9c2a3`), zatím jen Šumavská dílna. Další tkadleny a dílny dodá Jana.
-- **Plemena ovcí u e-shopů** – u přízí, česanců a rouna uvádět plemeno (např. valaška, shetlandská ovce) a filtrovat podle něj, stejně jako u chovatelů na mapě.
-- **Další chovatelé shetlandů** (seznam na shetlandskaovce.cz/chovatele-so/), bez webu nebo bez nabídky vlny: Farma Mrákotice (Sedlec-Prčice), Spolek Krásná Světlá (Lhota pod Hořičkami, svetlaovecka.org nejde), Farma Lysá nad Labem, Toušeňská zahrada (Lázně Toušeň, jen med). Ověřit, jestli prodávají rouno.
-  - **Přehled plemenných beranů SCHOK k 31. 12. 2025** (zdroj: https://schok.cz/ovce/registr-plemeniku/ ; stažený soubor uložený mimo repozitář v projektových souborech, protože obsahuje jména, adresy a telefony soukromých chovatelů – do Atlasu z něj nic osobního bez souhlasu nedávat). 6 130 beranů, 2 141 hospodářství. Počet chovů u vlnařsky zajímavých plemen: shetlandská 16, valašská 77, šedá vřesová 82, šumavská 45, romney 96, zwartbles 160, jacob 8, ouessantská 85, romanovská 86, kerry hill 34, merinolandschaf 33. Využití: oslovit chovatele vlnařských plemen, jestli prodávají rouno, a se souhlasem je dát na mapu (jen obec).
-- **Prodejci rouna (do mapy chovatelů)** – surového rouna k předení a plstění je málo, hledat dál:
-  - zeptat se chovatelů, kteří už jsou na mapě, jestli rouno prodají (často ho mají, jen ne na webu),
-  - výzva v Atlasu „Prodáváte rouno? Ozvěte se.“,
-  - Česká asociace střihačů ovcí (FB skupina) – kdo kde stříhá a co se děje s vlnou,
-  - Slovensko: OZ Naša vlna (nasavlna.sk, Zvolen), adresář textilnakniznica.sk/sk/organizacie (např. Vlna pod Tatrami), fórum ZCHOK „Predám ovčiu vlnu“,
-  - neověřené tipy: bio-jehneci.cz (rubrika ovčí rouno), Ovce vřesová – včelařství (webnode, ceník z r. 2018), Klub chovatelů shetlandských ovcí.
-
-## Barvy, které už web používá
-
-Chov `#b9dcc0`, předení `#d4cbf1`, barvení `#a3d6d8`, tkaní `#d9c2a3`, obchody `#eec3d3`, Ravelry `#f9c290`, akce `#bcd6ee`, e-shopy `#f3df8c`, chovy beranů `#d3d3d0`.
+- **Chovy bez prodeje vlny** – i stáda, která vlnu nenabízejí, aby šlo zjistit, že je v okolí stádo, a oslovit chovatele. Jen veřejně dohledatelné chovy (firma, farma s webem nebo veřejným profilem), na mapě jen podle obce. Kandidáti z prvního hledání: Farma Ing. Jana Vejčíka (Dlouhá Stropnice, původní valaška), Ovčí farma Jasení (Návsí, suffolk).
+- **Prodejci rouna a česanců online** – e-shopy s rounem a česanci (nejspíš nová kategorie nebo seznam bez mapy, protože nemají kamennou prodejnu). Tipy z hledání k ověření: Strakatá ovce, Vlna Linda Havrlíková, Ovečkárna.
+- **„Čí je tahle pastvina?“** – tlačítko na mapě, které otevře veřejný registr půdy LPIS (eAGRI) na poloze uživatele. LPIS ukáže hranice pozemku, kulturu (např. trvalý travní porost) a kdo ho obhospodařuje, ale ne jaká zvířata se tam pasou. Je to stopa, ne jistota (pastvinu může mít v nájmu nebo spásat někdo jiný). Jména soukromých osob do Atlasu nekopírovat, jen odkazovat na LPIS. Pokud uživatel pozemku už v Atlasu je, ukázat jeho profil. Ověřit: jestli jde pLPIS otevřít odkazem na souřadnice. LPIS má i bezplatné WMS/WFS (příručka MZe), ale podle ní nepodporuje dotaz podle místa. Probráno 30. 11. 2026.
+- **Určovací klíč plemen** – z plemena.csv udělat poznávání ovce v terénu: barva hlavy a nohou, rohy, typ vlny, ocas, velikost, s fotkami. Případně určování z vyfocené ovce.
+- **Další přadlenky, barvíři a akce.**
+- **Ravelry** – počty profilů podle obcí. Výhledově doplnit i Slovensko (pak přejmenovat vrstvu z „Ravelry (CZ)“).
+- **Chovy beranů za SK** – najít slovenskou obdobu registru plemeníků (např. plemenná kniha / chovatelský zväz na Slovensku) a doplnit vrstvu Chovy beranů i za SK, jen podle obce. Zadala Jana 1. 12. 2026.
+- **Týdenní aktualizace** – viz TYDENNI-AKTUALIZACE.md (otevírací doba, mimořádnosti, akce). Nastaveno 28. 11. 2026: každé pondělí v 11:58, změny se zveřejňují až po schválení Janou.
+- **Spuštění pro vyhledávače** – odstranit noindex, až Jana řekne.
