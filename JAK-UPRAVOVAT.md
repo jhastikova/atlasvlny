@@ -113,4 +113,4 @@ Jména soukromých osob se do událostí neposílají: část názvu, která za�
 
 ## Vyhledávače (Google Search Console)
 
-Web má `robots.txt` (povoluje procházení a odkazuje na sitemapu) a `sitemap.xml` (atlas je jedna stránka, takže obsahuje jen https://atlasvlny.cz/). Sitemapu odešlete v Search Console v sekci Sitemapy jako `sitemap.xml`. Dokud je v `index.html` řádek `<meta name="robots" content="noindex, nofollow">`, Google web do výsledků nezařadí. Až bude Atlas připravený, ten řádek smažte.
+Web má `robots.txt` (povoluje procházení a odkazuje na sitemapu) a `sitemap.xml` (atlas je jedna stránka, takže obsahuje jen https://atlasvlny.cz/). Sitemapu odešlete v Search Console v sekci Sitemapy jako `sitemap.xml`. Web je otevřený vyhledávačům (v `index.html` není žádný `noindex`). Po větší změně můžete v Search Console přes Kontrolu URL požádat o novou indexaci https://atlasvlny.cz/.
