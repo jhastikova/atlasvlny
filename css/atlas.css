@@ -115,9 +115,6 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 /* špendlíky */
 .spendlik{background:none;border:0}
 .filtry-prepinac{display:none}
-.shluk{background:none;border:0}
-.shluk span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;color:var(--inkoust);font-weight:700;font-size:14px;border:2px solid #fff;box-shadow:0 0 0 2px var(--inkoust),0 2px 8px rgba(29,29,27,.3)}
-.shluk:hover span{box-shadow:0 0 0 3px var(--inkoust),0 2px 8px rgba(29,29,27,.3)}
 .spendlik .ikona{width:32px;height:32px;box-shadow:0 1px 5px rgba(29,29,27,.25);border:2px solid #fff}
 .spendlik.vybrany .ikona{transform:scale(1.25);box-shadow:0 0 0 2px #1d1d1b,0 2px 8px rgba(29,29,27,.3)}
 .spendlik .cislo{position:absolute;right:-6px;top:-6px;background:var(--inkoust);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 5px;border:1.5px solid #fffaf1}
