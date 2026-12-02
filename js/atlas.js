@@ -3,8 +3,8 @@
 {
   const KATEGORIE = {
     chov:    { nazev: 'Farmy s vlnou', jeden: 'Farma s vlnou' },
-    predeni: { nazev: 'Přadlenky', jeden: 'Předení' },
-    barveni: { nazev: 'Barvíři', jeden: 'Barvení' },
+    predeni: { nazev: 'Předení', jeden: 'Předení' },
+    barveni: { nazev: 'Barvení', jeden: 'Barvení' },
     pradelna: { nazev: 'Přádelny', jeden: 'Přádelna' },
     tkani:   { nazev: 'Tkaní', jeden: 'Tkaní' },
     obchod:  { nazev: 'Obchody s vlnou', jeden: 'Obchod s vlnou' },
@@ -534,7 +534,7 @@
         <h3>${esc(z.obec)} · ${chovy(z.pocet)} s plemennými berany</h3>
         <ul class="plemena-pocty">${z.chovyPlemen.map((p) => `<li>${esc(p.plemeno)}<span>${chovy(p.n)}</span></li>`).join('')}</ul>
         <p class="mezinadpis">${z.chovyPlemen.length > 1 ? 'O plemenech' : 'O plemeni'}</p><div class="plemena">${z.chovyPlemen.map((p) => kartaPlemene(p.plemeno)).join('')}</div>
-        <p>Podle registru plemeníků Svazu chovatelů ovcí a koz tu mají plemenné berany vlnařských plemen. Neznamená to, že chovatelé prodávají vlnu nebo rouno, a jména ani adresy chovů neukazujeme.</p>
+        <p>Podle registru plemeníků Svazu chovatelů ovcí a koz tu mají plemenné berany vlnařských plemen. Neznamená to, že se tam prodává vlna nebo rouno, a jména ani adresy chovů neukazujeme.</p>
         <p><a class="odkaz" href="https://schok.cz/ovce/registr-plemeniku/" target="_blank" rel="noopener">Registr plemeníků SCHOK</a></p>
         ${z.overeno ? `<p class="overeno">Stav k ${fDatum(z.overeno)}</p>` : ''}`;
     }
@@ -747,7 +747,7 @@
   const SORTIMENT = { rouno: 'Rouno', cesanec: 'Česanec', prize: 'Příze' };
   const POMUCKY = { jehlice: 'Jehlice', vretanka: 'Vřetánka', kolovratky: 'Kolovrátky', cesani: 'Pomůcky na česání', plsteni: 'Pomůcky na plstění', stavy: 'Tkalcovské stavy' };
   const KOLOVRATKY = new Set(['Ashford', 'Kromski', 'Louët', 'Schacht', 'Lendrum', 'Majacraft', 'Spinolution', 'Electric Eel']);
-  const TYP_JEDEN = { chov: 'Chovatel', tvurce: 'Malý tvůrce', obchod: 'Obchod' };
+  const TYP_JEDEN = { chov: 'Z farmy', tvurce: 'Ruční výroba', obchod: 'Obchod' };
   const ZEME = { CZ: 'Česko', SK: 'Slovensko' };
   const eFiltr = { sortiment: new Set(), pomucky: new Set(), zeme: '', hledany: '', oblibene: false };
   /* Oblíbené e-shopy: ukládají se jen v prohlížeči návštěvníka (localStorage), nic se neodesílá. */
