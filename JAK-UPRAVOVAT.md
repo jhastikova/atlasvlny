@@ -110,3 +110,7 @@ Web počítá i kliknutí, jako události bez cookies. V GoatCounteru jsou v sez
 - `odkaz: doména` – jiný odkaz ven.
 
 Jména soukromých osob se do událostí neposílají: část názvu, která začíná křestním jménem (např. „– Jana Nováková“ nebo „(Iva)“), se vynechá. Seznam jmen je v `js/atlas.js` (KRESTNI). Když přibude záznam s jménem, které tam chybí, doplň ho.
+
+## Vyhledávače (Google Search Console)
+
+Web má `robots.txt` (povoluje procházení a odkazuje na sitemapu) a `sitemap.xml` (atlas je jedna stránka, takže obsahuje jen https://atlasvlny.cz/). Sitemapu odešlete v Search Console v sekci Sitemapy jako `sitemap.xml`. Dokud je v `index.html` řádek `<meta name="robots" content="noindex, nofollow">`, Google web do výsledků nezařadí. Až bude Atlas připravený, ten řádek smažte.
