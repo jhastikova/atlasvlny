@@ -14,6 +14,7 @@ Nápady a úkoly, které ještě čekají na data nebo na rozhodnutí.
   - neověřené tipy: bio-jehneci.cz (rubrika ovčí rouno), Ovce vřesová – včelařství (webnode, ceník z r. 2018), Klub chovatelů shetlandských ovcí.
 - **Chovy beranů za SK** – najít slovenskou obdobu registru plemeníků a doplnit vrstvu Chovy beranů i za SK, jen podle obce. Zadala Jana 1. 12. 2026.
 - **Kontakt na webu** – zatím nepřidávat, Jana chce počkat. Až bude, hodí se i krátká stránka „O webu“ se zdroji dat a možností požádat o opravu nebo odebrání záznamu.
+- **Vložit na web** – záložka s kódem pro vložení mapy (iframe) je od 2. 12. 2026 skrytá, Jana ji zatím nechce veřejně. Kód zůstal: pro vrácení v `index.html` smazat atribut `hidden` u sekce `#vlozit` a odkomentovat odkaz v menu. Režim `?vlozeni` dál funguje.
 
 ## Barvy, které už web používá
 
