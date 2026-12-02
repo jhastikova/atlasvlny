@@ -6,7 +6,8 @@
 <title>Atlas vlny</title>
 <meta name="description" content="Mapa lidí, míst a akcí kolem vlny v Česku a na Slovensku: farmy s vlnou, předení, barvení, tkaní, přádelny, obchody s vlnou a kalendář vlněných akcí.">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="css/atlas.css?v=51">
+<link rel="stylesheet" href="vendor/leaflet/MarkerCluster.css">
+<link rel="stylesheet" href="css/atlas.css?v=52">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23bcd6ee'/%3E%3Cpath d='M6 14c6-5 14-5 20 2M5 19c7-4 15-3 21 3M9 8c5 1 11 6 13 18' stroke='%231d1d1b' stroke-width='2' fill='none'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -34,7 +35,8 @@
   <section id="mapa" class="mapa-sekce" aria-label="Mapa">
     <div class="ovladani">
       <div class="filtry" id="filtry" role="group" aria-label="Co ukázat na mapě – klikněte na kategorii"></div>
-      <div class="hledani">
+      <button type="button" class="filtry-prepinac" id="filtry-prepinac" aria-expanded="false" aria-controls="hledani">Hledat a filtrovat</button>
+      <div class="hledani" id="hledani">
         <label class="pole">
           <span class="sr">Hledat</span>
           <input id="hledat" type="search" placeholder="Hledat obec nebo název" autocomplete="off">
@@ -159,7 +161,8 @@
 </footer>
 
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="js/atlas.js?v=53"></script>
+<script src="vendor/leaflet/leaflet.markercluster.js"></script>
+<script src="js/atlas.js?v=54"></script>
 <!-- Měření návštěvnosti GoatCounter (bez cookies). Kód účtu: atlasvlny. Statistiky: https://atlasvlny.goatcounter.com -->
 <script data-goatcounter="https://atlasvlny.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
