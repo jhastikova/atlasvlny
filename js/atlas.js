@@ -33,6 +33,30 @@
   const vlozeni = parametry.has('vlozeni');
   if (vlozeni) document.body.classList.add('vlozeni');
 
+  /* ---------- měření kliknutí (GoatCounter, bez cookies) ----------
+     Události vidí Jana v GoatCounteru mezi stránkami. Jména soukromých osob do nich nedáváme:
+     části názvu, které začínají křestním jménem (např. „– Jana Nováková“, „(Iva)“), se vynechají. */
+  const KRESTNI = new Set(('Adam Alena Alžběta Ana Andrea Anežka Anna Barbora Blanka Božena Dagmar Dana Daniela Denisa Dominika Eliška Ema Emílie Erika Eva Gabriela Hana Helena Irena Iva Ivana Jana Jarmila Jaroslava Jiřina Jitka Johana Kamila Karolína Kateřina Klára Kristýna Lada Lenka Libuše Lucie Ludmila Ľubica Magdaléna Marcela Marie Mária Markéta Marta Martina Michaela Milena Miroslava Monika Naděžda Natálie Nikola Olga Pavla Pavlína Petra Radka Renata Romana Simona Sylvia Silvia Soňa Stanislava Šárka Tereza Vendula Veronika Viera Vladimíra Vlasta Zdeňka Zuzana Žaneta Linda ' +
+    'Aleš Antonín David Filip František Ivan Jakub Jan Ján Jaroslav Jindřich Jiří Josef Jozef Karel Ladislav Lukáš Marek Martin Matěj Matyáš Michal Milan Miroslav Ondřej Pavel Peter Petr Radek Roman Stanislav Štefan Tomáš Václav Vladimír Vojtěch Zdeněk').split(' '));
+  function bezOsob(nazev) {
+    return String(nazev || '').replace(/\([^)]*\)/g, (m) => KRESTNI.has(m.slice(1).split(/[\s)]/)[0]) ? '' : m)
+      .split(/\s[–-]\s/).map((cast) => {
+        const slova = cast.trim().split(/\s+/);
+        const i = slova.findIndex((w) => KRESTNI.has(w));
+        return i < 0 ? cast.trim() : slova.slice(0, i).join(' ');
+      }).filter(Boolean).join(' – ').replace(/\s+/g, ' ').trim();
+  }
+  function jmenoUdalosti(z) {
+    if (!z) return '';
+    if (z.typ === 'ravelry' || z.typ === 'berani') return `${KATEGORIE[z.typ].jeden} – ${z.obec}`;
+    if (z.typ === 'akce') return bezOsob(z.nazev) || 'Akce';
+    const j = bezOsob(z.nazev);
+    return j && !KRESTNI.has(String(z.nazev).trim().split(/\s+/)[0]) ? j : [z.kategorie ? KATEGORIE[z.kategorie[0]]?.jeden : 'E-shop', z.obec || z.odkud].filter(Boolean).join(' – ');
+  }
+  function zmer(nazev) {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: nazev.slice(0, 200), title: nazev.slice(0, 200), event: true }); } catch (e) { /* měření nesmí rozbít web */ }
+  }
+
   /* ---------- pomocné funkce ---------- */
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const bezpecnyOdkaz = (u) => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
@@ -428,6 +452,7 @@
       else if (vseZapnuto) { ZAKLADNI.forEach((x) => zapnute.delete(x)); zapnute.add(k); }
       else if (zapnute.has(k)) { zapnute.delete(k); if (!ZAKLADNI.some((x) => zapnute.has(x))) ZAKLADNI.forEach((x) => zapnute.add(x)); }
       else zapnute.add(k);
+      zmer(k === 'vse' ? 'vrstva: Vše' : `vrstva: ${KATEGORIE[k].nazev} – ${zapnute.has(k) ? 'zapnuto' : 'vypnuto'}`);
       pripravFiltry();
       vykresli();
     }));
@@ -552,6 +577,7 @@
   function vyber(z, priblizit) {
     if (!z) return;
     vybrany = z;
+    zmer('bod: ' + jmenoUdalosti(z));
     vykresli();
     if (priblizit && z.lat != null) mapa.flyTo([z.lat, z.lon], Math.max(mapa.getZoom(), 10), { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 0.8 });
     if (!vlozeni) {
@@ -867,6 +893,19 @@
     a.className = 'vlastni-odkaz'; a.href = './'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Atlas vlny ↗';
     document.querySelector('.mapa-mrizka').appendChild(a);
   }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || !/^https?:/i.test(a.href) || a.hostname === location.hostname) return;
+    const eshop = a.closest('article.eshop');
+    if (eshop) {
+      const es = ESHOPY.find((x) => x.id === eshop.querySelector('[data-oblibeny]')?.dataset.oblibeny);
+      if (es) { zmer('eshop: ' + jmenoUdalosti({ typ: 'eshop', nazev: es.nazev, odkud: es.odkud })); return; }
+    }
+    const karta = a.closest('article.akce');
+    const z = karta ? zaznamy.find((x) => 'karta-' + x.id === karta.id) : (elPanel.contains(a) ? vybrany : null);
+    const text = a.textContent.trim().toLowerCase().slice(0, 40);
+    zmer(z ? `${text}: ${jmenoUdalosti(z)}` : `odkaz: ${a.hostname.replace(/^www\./, '')}`);
+  });
   window.addEventListener('hashchange', otevriZHashe);
   document.addEventListener('click', (e) => {
     document.querySelectorAll('details.dokal[open], details.vyber-znacek[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; });

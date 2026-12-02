@@ -100,3 +100,13 @@ Když plemeno v plemena.csv chybí, ukáže se jen jeho název bez fotky.
 ## Návštěvnost (GoatCounter)
 
 Web měří návštěvnost přes GoatCounter (bez cookies, bez osobních údajů, takže není potřeba lišta se souhlasem). Skript je na konci `index.html` a kód účtu je `atlasvlny`. Statistiky jsou na https://atlasvlny.goatcounter.com po přihlášení.
+
+Web počítá i kliknutí, jako události bez cookies. V GoatCounteru jsou v seznamu stránek a poznáš je podle začátku názvu:
+
+- `bod: …` – někdo otevřel bod na mapě (nebo e-shop přes „Ukázat na mapě“),
+- `vrstva: … – zapnuto / vypnuto` – přepnutí vrstvy nad mapou,
+- `eshop: …` – proklik na web e-shopu,
+- `web: …`, `zdroj: …`, `pozvánka u pořadatele: …`, `další zdroj: …` – proklik z detailu bodu nebo z kalendáře akcí,
+- `odkaz: doména` – jiný odkaz ven.
+
+Jména soukromých osob se do událostí neposílají: část názvu, která začíná křestním jménem (např. „– Jana Nováková“ nebo „(Iva)“), se vynechá. Seznam jmen je v `js/atlas.js` (KRESTNI). Když přibude záznam s jménem, které tam chybí, doplň ho.
