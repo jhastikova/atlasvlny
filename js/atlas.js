@@ -204,20 +204,7 @@
     kraje.bringToBack();
   }).catch(() => {});
 
-  /* blízké špendlíky se při oddálení slučují do shluku s počtem; od přiblížení 10 jsou vidět všechny */
-  const vrstva = (L.markerClusterGroup ? L.markerClusterGroup({
-    maxClusterRadius: 34, disableClusteringAtZoom: 10, showCoverageOnHover: false, spiderfyOnMaxZoom: false, chunkedLoading: true,
-    iconCreateFunction: (c) => {
-      const n = c.getChildCount();
-      const v = n < 10 ? 30 : n < 100 ? 36 : 42;
-      const pocty = {};
-      c.getAllChildMarkers().forEach((m) => { pocty[m.options.kat] = (pocty[m.options.kat] || 0) + 1; });
-      const hlavni = Object.keys(pocty).sort((a, b) => pocty[b] - pocty[a])[0];
-      return L.divIcon({ className: 'shluk', html: `<span class="k-${hlavni}">${n}</span>`, iconSize: [v, v] });
-    }
-  }) : L.layerGroup()).addTo(mapa);
-  /* chovy beranů a Ravelry jsou souhrny za obec, ty se neslučují */
-  const vrstvaSouhrnu = L.layerGroup().addTo(mapa);
+  const vrstva = L.layerGroup().addTo(mapa);
 
   mapa.on('contextmenu', (e) => {
     const t = `${e.latlng.lat.toFixed(5)};${e.latlng.lng.toFixed(5)}`;
@@ -503,21 +490,18 @@
       v.obal.hidden = ![].concat(v.kategorie).some((k) => zapnute.has(k)) || !v.seznam.children.length;
       if (v.obal.hidden && v.vybrane.size) v.zrus();
     });
-    vrstva.clearLayers(); vrstvaSouhrnu.clearLayers(); znacky.clear();
+    vrstva.clearLayers(); znacky.clear();
     const vid = viditelne();
-    const nove = [];
     vid.forEach((z) => {
       const k = z.kategorie[0];
       const html = `${ikona(k)}${z.typ === 'ravelry' ? `<span class="cislo">${z.pocet}</span>` : ''}`;
       const beran = z.typ === 'berani';
       const m = L.marker([z.lat, z.lon], {
-        title: z.nazev, alt: z.nazev, riseOnHover: true, kat: k, zIndexOffset: beran ? -1000 : 0,
+        title: z.nazev, alt: z.nazev, riseOnHover: true, zIndexOffset: beran ? -1000 : 0,
         icon: L.divIcon({ className: 'spendlik' + (beran ? ' spendlik-maly' : '') + (vybrany === z ? ' vybrany' : ''), html, iconSize: beran ? [24, 24] : [32, 32], iconAnchor: beran ? [12, 12] : [16, 16] })
       }).on('click', () => vyber(z, false));
-      if (beran || z.typ === 'ravelry') m.addTo(vrstvaSouhrnu); else nove.push(m);
-      znacky.set(z, m);
+      m.addTo(vrstva); znacky.set(z, m);
     });
-    if (vrstva.addLayers) vrstva.addLayers(nove); else nove.forEach((m) => m.addTo(vrstva));
     oznacFiltry();
     if (vybrany && !vid.includes(vybrany)) vybrany = null;
     vykresliPanel(vid);
