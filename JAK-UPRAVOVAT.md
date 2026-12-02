@@ -96,3 +96,7 @@ Každé plemeno ze sloupce `plemena` v mista.csv může mít v plemena.csv svůj
 
 Když plemeno v plemena.csv chybí, ukáže se jen jeho název bez fotky.
 
+
+## Návštěvnost (GoatCounter)
+
+Web měří návštěvnost přes GoatCounter (bez cookies, bez osobních údajů, takže není potřeba lišta se souhlasem). Skript je na konci `index.html` a kód účtu je `atlasvlny`. Statistiky jsou na https://atlasvlny.goatcounter.com po přihlášení.
