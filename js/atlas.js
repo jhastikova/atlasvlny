@@ -365,6 +365,14 @@
       const d = datum(r.aktualizovano); if (d && (!ravelryDatum || d > ravelryDatum)) ravelryDatum = d;
       zaznamy.push({ typ: 'ravelry', id: 'r-' + i, kategorie: ['ravelry'], nazev: r.obec, obec: r.obec, lat: cislo(r.lat), lon: cislo(r.lon), pocet: n, overeno: d });
     });
+    /* Obchod na mapě, který má i e-shop: doplníme značky přízí a pomůcek z e-shopů, aby se ukazovaly všechny. */
+    ESHOPY.forEach((e) => {
+      const z = e.misto_id && zaznamy.find((x) => x.id === 'm-' + e.misto_id); if (!z) return;
+      const pridej = (cil, co) => String(co || '').split(',').map((x) => x.trim()).filter(Boolean).forEach((x) => { if (!cil.some((y) => y.toLowerCase() === x.toLowerCase())) cil.push(x); });
+      pridej(z.znacky, e.znacky);
+      z.znackyPomucek = z.znackyPomucek || []; pridej(z.znackyPomucek, e.znacky_pomucek);
+    });
+    zaznamy.forEach((z) => { if (z.znacky) z.znacky.sort((a, b) => a.localeCompare(b, 'cs')); if (z.znackyPomucek) z.znackyPomucek.sort((a, b) => a.localeCompare(b, 'cs')); });
     berani.forEach((r, i) => {
       const n = parseInt(r.chovu, 10); if (!n) return;
       const d = datum(r.aktualizovano); if (d && (!beraniDatum || d > beraniDatum)) beraniDatum = d;
