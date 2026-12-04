@@ -12,7 +12,7 @@ Nápady a úkoly, které ještě čekají na data nebo na rozhodnutí.
   - Česká asociace střihačů ovcí (FB skupina) – kdo kde stříhá a co se děje s vlnou,
   - Slovensko: OZ Naša vlna (nasavlna.sk, Zvolen), adresář textilnakniznica.sk/sk/organizacie (např. Vlna pod Tatrami), fórum ZCHOK „Predám ovčiu vlnu“,
   - neověřené tipy: bio-jehneci.cz (rubrika ovčí rouno), Ovce vřesová – včelařství (webnode, ceník z r. 2018), Klub chovatelů shetlandských ovcí.
-- **Chovy beranů za SK** – najít slovenskou obdobu registru plemeníků a doplnit vrstvu Chovy beranů i za SK, jen podle obce. Zadala Jana 1. 12. 2026.
+- **Chovy beranů za SK** – najít slovenskou obdobu registru plemeníků a doplnit vrstvu Chovy beranů i za SK, jen podle obce. Zadala Jana 1. 12. 2026. Prověřeno 1. 12.: katalogy nákupních trhů ZCHOK (zchok.sk/nakupne-trhy, 5 trhů 2026) mají plemeno a název chovu, ale ne obec, a obsahují osobní údaje – nepoužitelné. Klub chovateľov pôvodnej valašky má seznam členů z 2020 (xls, zastaralý). Plemenné knihy ZCHOK veřejně nejsou. Další krok: napsat ZCHOK, jestli by dali seznam chovů s obcemi (jako SCHOK v ČR) – e-mail připraví Claude, až Jana řekne.
 - **Kontakt na webu** – zatím nepřidávat, Jana chce počkat. Až bude, hodí se i krátká stránka „O webu“ se zdroji dat a možností požádat o opravu nebo odebrání záznamu.
 - **Vložit na web** – záložka s kódem pro vložení mapy (iframe) je od 2. 12. 2026 skrytá, Jana ji zatím nechce veřejně. Kód zůstal: pro vrácení v `index.html` smazat atribut `hidden` u sekce `#vlozit` a odkomentovat odkaz v menu. Režim `?vlozeni` dál funguje.
 
