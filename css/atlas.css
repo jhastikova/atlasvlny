@@ -146,6 +146,7 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .akce p{margin:0 0 8px;max-width:70ch}
 .odkazy{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:15px}
 .odkazy button{background:none;border:0;padding:0;font:inherit;color:var(--zelena);text-decoration:underline;cursor:pointer}
+.nove{display:inline-block;background:var(--inkoust);color:#fff;font-size:12px;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 .probiha{display:inline-block;background:var(--k-akce);color:var(--inkoust);font-size:12px;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 
 /* vložení */
