@@ -108,6 +108,7 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .seznam button:hover{background:var(--krem)}
 .seznam .ikona{width:28px;height:28px}
 .seznam small{display:block;color:var(--sedy);font-size:13px}
+.seznam .nove{margin:3px 0 0}
 .prazdne{color:var(--sedy);font-size:15px;background:var(--krem);border-radius:10px;padding:10px 12px}
 .overeno{font-size:13px;color:var(--sedy)}
 .panel-hlava{font-size:15px;color:var(--sedy);margin:0}
