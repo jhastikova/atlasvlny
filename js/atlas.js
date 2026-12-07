@@ -357,7 +357,7 @@
       const d = datum(a.datum_do) || od;
       zaznamy.push({
         typ: 'akce', id: 'a-' + (a.id || i), kategorie: ['akce'], nazev: a.nazev, obec: a.obec, misto: a.misto, cas: a.cas,
-        od, do: d, lat: cislo(a.lat), lon: cislo(a.lon), popis: a.popis, odkaz: a.odkaz, dalsi: a.dalsi_zdroj, overeno: datum(a.overeno), druh: (a.typ || '').trim()
+        od, do: d, lat: cislo(a.lat), lon: cislo(a.lon), popis: a.popis, odkaz: a.odkaz, dalsi: a.dalsi_zdroj, overeno: datum(a.overeno), druh: (a.typ || '').trim(), pridano: datum(a.pridano)
       });
     });
     ravelry.forEach((r, i) => {
@@ -562,7 +562,7 @@
     }
     if (z.typ === 'akce') {
       const probiha = z.od <= dnes && z.do >= dnes;
-      return `${zpet}<div class="kat">${kat}${stitekDruhu(z)}${probiha ? '<span class="probiha">Probíhá</span>' : ''}</div>
+      return `${zpet}<div class="kat">${kat}${stitekDruhu(z)}${probiha ? '<span class="probiha">Probíhá</span>' : ''}${stitekNove(z)}</div>
         <h3>${esc(z.nazev)}</h3>
         <dl><dt>Kdy</dt><dd>${esc(fRozsah(z))}${z.cas ? ', ' + esc(z.cas) : ''}</dd>
         <dt>Kde</dt><dd>${esc([z.misto, z.obec].filter(Boolean).join(', '))}</dd></dl>
@@ -718,6 +718,9 @@
   let druhFiltr = '';
   const elDruhy = document.getElementById('filtr-druhu');
   if (elDruhy) elDruhy.addEventListener('click', (e) => { const b = e.target.closest('[data-druh]'); if (!b) return; druhFiltr = b.dataset.druh; vykresliAkce(); });
+  /* Štítek „Nové“: akce přidaná do kalendáře v posledních 14 dnech (sloupec pridano v akce.csv). */
+  const DNY_NOVE = 14;
+  const stitekNove = (a) => a.pridano && (dnes - a.pridano) / 864e5 < DNY_NOVE && a.do >= dnes ? '<span class="nove">Nové</span>' : '';
   function vykresliAkce() {
     if (elDruhy) elDruhy.innerHTML = DRUHY_FILTR.map(([k, n]) => `<button type="button" data-druh="${k}" aria-pressed="${druhFiltr === k}">${n}</button>`).join('');
     tabB.setAttribute('aria-selected', !archiv); tabA.setAttribute('aria-selected', archiv);
@@ -742,7 +745,7 @@
       html += `<article class="akce" id="karta-${esc(a.id)}">
         <div class="datum"><b>${den}</b><span>${dny}</span></div>
         <div>
-          ${stitekDruhu(a)}<h3>${esc(a.nazev)}${probiha ? '<span class="probiha">Probíhá</span>' : ''}</h3>
+          ${stitekDruhu(a)}<h3>${esc(a.nazev)}${probiha ? '<span class="probiha">Probíhá</span>' : ''}${stitekNove(a)}</h3>
           <p class="kde">${esc(fRozsah(a))}${a.cas ? ', ' + esc(a.cas) : ''} · ${esc([a.misto, a.obec].filter(Boolean).join(', '))}</p>
           ${a.popis ? `<p>${esc(a.popis)}</p>` : ''}
           <div class="odkazy">

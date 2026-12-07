@@ -56,6 +56,7 @@ ve tvaru `49.21122;16.58471` a tlačítkem Zkopírovat. Vlož je do řádku na m
 - `popis` – co se tam s vlnou děje
 - `odkaz` – pozvánka pořadatele; `dalsi_zdroj` – nepovinný druhý zdroj
 - `overeno` – datum ověření
+- `pridano` – datum, kdy akce přibyla do kalendáře. Akce pak 14 dní nese štítek „Nové“. U starších akcí může zůstat prázdné.
 - `typ` – druh akce, vyplnit vždy: `kurz` (kurz nebo dílna, obvykle s přihláškou), `setkani` (neformální setkání, přástky, promítání, přednáška), `vystava` (výstava s rozsahem od–do), `trh` (festival, jarmark, trhy). Na webu se ukáže jako štítek a dá se podle něj filtrovat.
 
 Akce se po skončení samy přesunou do Archivu.

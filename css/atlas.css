@@ -146,6 +146,7 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .akce p{margin:0 0 8px;max-width:70ch}
 .odkazy{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:15px}
 .odkazy button{background:none;border:0;padding:0;font:inherit;color:var(--zelena);text-decoration:underline;cursor:pointer}
+.nove{display:inline-block;background:#2e7d4f;color:#fff;font-weight:600;font-size:12px;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 .probiha{display:inline-block;background:var(--k-akce);color:var(--inkoust);font-size:12px;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 
 /* vložení */
@@ -266,7 +267,7 @@ table.doba tr.dnes th,table.doba tr.dnes td{font-weight:600;color:var(--inkoust)
 .druh-kurz{background:#f6d6cf}
 .druh-vystava{background:#e6dcf3}
 .druh-trh{background:#f6dfb8}
-.druh-setkani{background:#d6ead8}
+.druh-setkani{background:#d3e4f7}
 .filtr-druhu{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .filtr-druhu button{font:inherit;font-size:14px;border:1.5px solid var(--linka);background:var(--papir);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;color:var(--inkoust)}
 .filtr-druhu button[aria-pressed=true]{background:var(--inkoust);color:#fff;border-color:var(--inkoust)}
