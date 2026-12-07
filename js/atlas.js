@@ -500,12 +500,17 @@
     });
     vrstva.clearLayers(); znacky.clear();
     const vid = viditelne();
+    /* Víc akcí na stejném místě: nahoře je špendlík nejbližšího termínu. */
+    const naMiste = new Map();
+    vid.filter((z) => z.typ === 'akce').sort((a, b) => b.od - a.od).forEach((z) => {
+      const kl = z.lat + ',' + z.lon; const n = naMiste.get(kl) || 0; naMiste.set(kl, n + 1); z.poradiNaMiste = n;
+    });
     vid.forEach((z) => {
       const k = z.kategorie[0];
       const html = `${ikona(k)}${z.typ === 'ravelry' ? `<span class="cislo">${z.pocet}</span>` : ''}`;
       const beran = z.typ === 'berani';
       const m = L.marker([z.lat, z.lon], {
-        title: z.nazev, alt: z.nazev, riseOnHover: true, zIndexOffset: beran ? -1000 : 0,
+        title: z.nazev, alt: z.nazev, riseOnHover: true, zIndexOffset: beran ? -1000 : z.typ === 'akce' ? z.poradiNaMiste : 0,
         icon: L.divIcon({ className: 'spendlik' + (beran ? ' spendlik-maly' : '') + (vybrany === z ? ' vybrany' : ''), html, iconSize: beran ? [24, 24] : [32, 32], iconAnchor: beran ? [12, 12] : [16, 16] })
       }).on('click', () => vyber(z, false));
       m.addTo(vrstva); znacky.set(z, m);
