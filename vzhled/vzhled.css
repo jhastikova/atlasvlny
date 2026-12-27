@@ -67,3 +67,5 @@
   .v-pismo>div{grid-template-columns:1fr;gap:4px}
   .v-mood{gap:8px}
 }
+@media (max-width:600px){.hlavicka .kopecek{display:none}}
+.vzhled .m-kopce .kopecek{display:block;position:static;width:88%;margin:0;align-self:center}

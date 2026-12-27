@@ -341,14 +341,20 @@ h2{font-size:clamp(30px,3vw,40px)}
 }
 @media (max-width:900px){.znacka{align-items:flex-start}.znacka svg{width:36px;height:36px}.znacka strong{font-size:34px}}
 
-/* ---------- kopeček s ovečkami vedle názvu, stojí na stejné lince jako písmo ---------- */
+/* ---------- kopeček s ovečkami vyrůstá ze spodní linky hlavičky, v bílém místě mezi názvem a menu ---------- */
 .hlavicka{background:#fff;backdrop-filter:none;border-bottom:1px solid var(--linka)}
-.znacka .kopecek{width:128px;height:34px;overflow:visible;align-self:baseline;transform:translateY(2px)}
-.znacka>span{gap:3px 18px}
-.znacka small{flex-basis:100%}
-.znacka .kopecek path,.znacka .kopecek ellipse{fill:#fff;stroke:var(--inkoust);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.znacka .kopecek>path{fill:none}
-.znacka .kopecek g:last-child :is(path,ellipse){stroke-width:1.6}
+.znacka>span{display:block}
+.znacka small{margin-top:3px}
+.hlavicka-in{position:relative}
+.kopecek{display:block;flex:none;width:min(360px,calc(100vw - 900px));aspect-ratio:360/64;align-self:flex-end;margin:0 0 -11px;overflow:visible;pointer-events:none}
+.kopecek path,.kopecek ellipse{fill:#fff;stroke:var(--inkoust);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.kopecek .ovce-velka :is(path,ellipse){stroke-width:.85}
+.kopecek .ovce-mala :is(path,ellipse){stroke-width:1.15}
+@media (max-width:1100px){.kopecek{display:none}}
+@media (max-width:768px){.kopecek{display:block;position:absolute;right:0;bottom:0;margin:0 0 -1px;width:min(230px,calc(100vw - 225px))}
+  .kopecek path,.kopecek ellipse{stroke-width:2}
+  .kopecek .ovce-velka :is(path,ellipse){stroke-width:1.5}
+  .kopecek .ovce-mala :is(path,ellipse){stroke-width:2}}
 .mapa-sekce{padding-top:24px}
 html{scroll-padding-top:84px}
 .filtr-druhu button{min-height:40px}
@@ -358,7 +364,6 @@ html{scroll-padding-top:84px}
 }
 @media (max-width:600px){
   .mapa-sekce{padding-top:16px}
-  .znacka .kopecek{width:104px;height:28px}
   html{scroll-padding-top:12px}
 }
 
@@ -450,3 +455,10 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
   body:not(.vlozeni) #filtry .chip[data-k=berani]{border-left-color:#b4babc}
 }
 @media (max-width:600px){.mapa-zdalky .spendlik:not(.spendlik-maly) .ikona{width:20px;height:20px;margin:6px}}
+
+/* ---------- vybraný prvek: světlá modrá z loga s tmavým obrysem ---------- */
+:root{--vyber:#d5e8ef}
+.chip[aria-pressed=true],body:not(.vlozeni) #filtry .chip[aria-pressed=true],body:not(.vlozeni) #filtry .chip[aria-pressed=true]:hover,#eshop-sortiment .chip[aria-pressed=true],.filtr-druhu button[aria-pressed=true],.prepinac button[aria-pressed=true],.prepinac button[aria-selected=true]{background:var(--vyber);color:var(--inkoust);border-color:var(--inkoust);box-shadow:inset 0 0 0 1.5px var(--inkoust)}
+.chip[aria-pressed=true] .pocet{color:var(--inkoust)}
+@media (min-width:901px){body:not(.vlozeni) #filtry .chip-vse[aria-pressed=true]::before{filter:none}}
+.chip[aria-pressed=true],#eshop-sortiment .chip[aria-pressed=true],.filtr-druhu button[aria-pressed=true]{box-shadow:inset 0 0 0 .5px var(--inkoust)}
