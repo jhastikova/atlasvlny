@@ -843,6 +843,13 @@
   const E_VYBERY = [eshopVyber('eznacka', 'znacky', 'Všechny značky příze', (x) => RADY[x]),
     eshopVyber('epomucka', 'znacky_pomucek', 'Všechny značky pomůcek', (x) => KOLOVRATKY.has(x) ? 'kolovrátky' : 'jehlice a pomůcky')].filter(Boolean);
   const kratkySeznam = (x, n) => x.length <= n ? x.join(', ') : `${x.slice(0, n).join(', ')} a ${x.length - n} dalších`;
+  /* Písmeno pro abecední seznam: háčkovaná písmena a Ch jsou v české abecedě samostatná. */
+  function pismenoAbecedy(nazev) {
+    const n = nazev.trim().toLocaleUpperCase('cs');
+    if (n.startsWith('CH')) return 'Ch';
+    const p = /[ČŘŠŽ]/.test(n[0]) ? n[0] : bezDiakritiky(n[0]).toUpperCase();
+    return p;
+  }
   function vykresliEshopy() {
     if (!elEshopy) return;
     const vid = ESHOPY.filter((e) => {
@@ -858,6 +865,7 @@
     const elPocet = document.getElementById('eshop-pocet'); if (elPocet) elPocet.textContent = `${n} ${tvar}`;
     obnovTlacitkoOblibenych();
     if (!n) { elEshopy.innerHTML = `<p class="prazdne">${eFiltr.oblibene && !OBLIBENE.size ? 'Zatím nemáte žádné oblíbené e-shopy. Označíte je srdíčkem u e-shopu.' : 'Tomuhle výběru nic neodpovídá.'}</p>`; return; }
+    let predchozi = '';
     elEshopy.innerHTML = vid.map((e) => {
       const web = bezpecnyOdkaz(e.web);
       const naMapu = e.misto_id && zaznamy.some((z) => z.id === 'm-' + e.misto_id);
@@ -865,15 +873,24 @@
       const zn = seznamZ(e.znacky), znp = seznamZ(e.znacky_pomucek);
       const kde = [e.odkud, ZEME[e.zeme]].filter(Boolean).join(', ');
       const obl = OBLIBENE.has(e.id);
-      return `<article class="eshop">
+      const pismeno = pismenoAbecedy(e.nazev), nove = pismeno !== predchozi; predchozi = pismeno;
+      const prodava = stitky.map((x, i) => i ? x.charAt(0).toLowerCase() + x.slice(1) : x).join(', ');
+      return `<article class="eshop${nove ? ' eshop-prvni' : ''}">
+        <div class="eshop-pismeno" aria-hidden="true">${nove ? esc(pismeno) : ''}</div>
+        <div class="eshop-kdo">
+          <h3><a href="${esc(web)}" target="_blank" rel="noopener">${esc(e.nazev)}</a></h3>
+          <p class="kde">${esc([TYP_JEDEN[e.typ], kde].filter(Boolean).join(' · '))}</p>
+          ${naMapu ? `<div class="odkazy"><button type="button" data-misto="${esc(e.misto_id)}">Ukázat na mapě</button></div>` : ''}
+        </div>
+        <div class="eshop-co">
+          ${prodava ? `<p class="prodava">${esc(prodava)}</p>` : ''}
+          ${e.popis ? `<p>${esc(e.popis)}</p>` : ''}
+        </div>
+        <div class="eshop-znacky">
+          ${zn.length ? `<p class="znacky-eshopu"><strong>Příze:</strong> ${esc(kratkySeznam(zn, 8))}</p>` : ''}
+          ${znp.length ? `<p class="znacky-eshopu"><strong>Pomůcky:</strong> ${esc(znp.join(', '))}</p>` : ''}
+        </div>
         <button type="button" class="srdce" data-oblibeny="${esc(e.id)}" aria-pressed="${obl}" aria-label="${obl ? 'Odebrat z oblíbených' : 'Přidat do oblíbených'}: ${esc(e.nazev)}" title="${obl ? 'Odebrat z oblíbených' : 'Přidat do oblíbených'}">${SRDCE}</button>
-        <h3><a href="${esc(web)}" target="_blank" rel="noopener">${esc(e.nazev)}</a></h3>
-        <p class="kde">${esc([TYP_JEDEN[e.typ], kde].filter(Boolean).join(' · '))}</p>
-        ${e.popis ? `<p>${esc(e.popis)}</p>` : ''}
-        ${stitky.length ? `<p class="stitky">${stitky.map((s) => `<span>${esc(s)}</span>`).join('')}</p>` : ''}
-        ${zn.length ? `<p class="znacky-eshopu"><strong>Příze:</strong> ${esc(kratkySeznam(zn, 8))}</p>` : ''}
-        ${znp.length ? `<p class="znacky-eshopu"><strong>Pomůcky:</strong> ${esc(znp.join(', '))}</p>` : ''}
-        ${naMapu ? `<div class="odkazy"><button type="button" data-misto="${esc(e.misto_id)}">Ukázat na mapě</button></div>` : ''}
       </article>`;
     }).join('');
     elEshopy.querySelectorAll('[data-oblibeny]').forEach((b) => b.addEventListener('click', () => {
