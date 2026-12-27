@@ -3,7 +3,7 @@
 .vzhled section{padding:56px 0}
 .vzhled img{display:block;width:100%;height:auto;border:1px solid var(--linka)}
 .vzhled h1{font-size:clamp(34px,5vw,68px);font-weight:600;letter-spacing:-.045em;line-height:1.02;max-width:17ch;margin:0 0 .45em}
-.vzhled h2{margin:0 0 .5em}
+.vzhled h2{font-size:32px;margin:0 0 .5em}
 .vzhled h3{font-size:17px;font-weight:600;margin:0 0 6px}
 .vzhled ul,.vzhled ol{list-style:none;margin:0;padding:0}
 .vzhled .v-uvod{padding-top:56px}
@@ -29,6 +29,25 @@
 .m-klubko circle{fill:var(--akcent)}
 .m-klubko path{stroke:var(--inkoust);stroke-width:1.2;fill:none;stroke-linecap:round}
 .m-slova{grid-column:span 3;place-items:end start!important;font-weight:600;font-size:clamp(20px,2.7vw,38px);letter-spacing:-.035em;line-height:1.1}
+
+.v-nalada{display:grid;grid-template-columns:repeat(2,1fr);gap:32px 24px;margin-bottom:20px}
+.v-nalada figure{margin:0}
+.n-siroky{grid-column:1/-1}
+.n-obraz{border:1px solid var(--linka);display:grid;place-items:center;margin-bottom:12px;padding:16px}
+.n-obraz svg{display:block;width:100%;max-width:460px;height:auto;overflow:visible;fill:none;stroke:var(--inkoust);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.n-obraz svg *{vector-effect:non-scaling-stroke}
+.n-obraz g :is(path:first-child,ellipse){fill:#fff}
+.n-obraz .n-planeta{fill:var(--akcent);stroke:none}
+.n-noc{background:var(--inkoust);border-color:var(--inkoust)}
+.n-noc svg{stroke:#fff}
+.n-okno{fill:var(--k-tkani);stroke:none}
+.n-obraz.n-dva{grid-template-columns:1fr 1fr;gap:48px;padding:40px;align-items:end}
+.n-dva .m-kopce{grid-column:auto;width:100%;display:grid;place-items:center}
+.n-dva .konec{position:static;margin:0;max-width:440px}
+.n-obraz.n-dva .m-kopce .kopecek{width:100%;max-width:440px}
+.v-nalada figcaption{color:var(--sedy);max-width:64ch}
+.v-nalada figcaption strong{display:block;color:var(--inkoust);font-weight:600}
+@media (max-width:600px){.v-nalada{grid-template-columns:1fr}.n-obraz.n-dva{grid-template-columns:1fr;padding:24px 16px;gap:32px}.v-nalada .kopecek{display:block!important}}
 
 .v-barvy{display:grid;grid-template-columns:repeat(9,1fr);gap:16px}
 .v-barvy li{display:grid;gap:1px;font-size:14px;align-content:start}
