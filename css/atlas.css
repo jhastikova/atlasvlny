@@ -669,6 +669,8 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
 .aktualita .zdroj b{font-weight:400;color:var(--inkoust)}
 .aktualita .zdroj a{color:var(--sedy);text-underline-offset:3px}
 .aktualita .zdroj a:hover{color:var(--cihla)}
+.aktualita .do-atlasu{display:inline-block;color:var(--sedy);text-underline-offset:3px}
+.aktualita .do-atlasu:hover{color:var(--cihla)}
 .dalsi-aktuality{display:block;min-height:44px;margin-top:12px;padding:0 20px;border:1px solid #848d90;border-radius:2px;background:var(--papir);color:var(--inkoust);font:inherit;font-size:15px;cursor:pointer}
 .dalsi-aktuality:hover{border-color:var(--inkoust)}
 .dalsi-aktuality[hidden]{display:none}
@@ -683,6 +685,7 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
   .aktualita h3{font-size:17px}
   .aktualita h3 a{display:block;padding:4px 0}
   .aktualita .zdroj a{padding:6px 0;margin:-6px 0}
+  .aktualita .do-atlasu{padding:6px 0;margin:-6px 0}
   .dalsi-aktuality{width:100%;margin-top:6px}
 }
 

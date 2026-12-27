@@ -479,7 +479,6 @@
   const nacti = (soubor) => fetch(soubor, { cache: 'no-cache' }).then((r) => r.ok ? r.text() : '').then(nactiCSV).catch(() => []);
 
   Promise.all([nacti('data/mista.csv'), nacti('data/akce.csv'), nacti('data/ravelry.csv'), nacti('data/plemena.csv'), nacti('data/eshopy.csv'), nacti('data/berani.csv'), nacti('data/aktuality.csv')]).then(([mista, akce, ravelry, plemena, eshopy, berani, aktuality]) => {
-    vykresliAktuality(aktuality);
     ESHOPY = eshopy.filter((e) => e.nazev && bezpecnyOdkaz(e.web));
     plemena.forEach((p) => { if (p.plemeno) PLEMENA[p.plemeno.trim()] = p; });
     mista.forEach((m) => {
@@ -529,6 +528,7 @@
     E_VYBERY.forEach((v) => v.napln());
     vykresliEshopy();
     stavDat();
+    vykresliAktuality(aktuality);
     otevriZHashe();
   });
 
@@ -668,7 +668,7 @@
   const elPanel = document.getElementById('panel');
   // Na telefonu je seznam zkrácený, aby se v něm nemuselo posouvat zvlášť.
   const telefon = matchMedia('(max-width:900px)').matches && !vlozeni;
-  const LIMIT_SEZNAMU = telefon ? 6 : 15, REZERVA_SEZNAMU = telefon ? 2 : 5;
+  const LIMIT_SEZNAMU = telefon ? 4 : 15, REZERVA_SEZNAMU = telefon ? 2 : 5;
   let rozbalenySeznam = false, posledniVyber = '';
   // Z dálky jsou značky menší, aby se v hustých místech méně překrývaly.
   const velikostZnacek = () => mapa.getContainer().classList.toggle('mapa-zdalky', mapa.getZoom() < 9);
@@ -938,11 +938,29 @@
     if (!sekce) return;
     const zpravy = radky.filter((z) => z.nadpis && bezpecnyOdkaz(z.odkaz) && !(datum(z.plati_do) < dnes && z.plati_do))
       .map((z, i) => ({ ...z, i, kdy: datum(z.datum) })).sort((a, b) => b.kdy - a.kdy || a.i - b.i);
+    /* Zpráva o místě nebo akci, kterou Atlas zná, vede i na její záznam (sloupec v_atlasu). */
+    const zaznamZpravy = (id) => zaznamy.find((x) => x.id === id && (x.typ === 'misto' || (x.typ === 'akce' && x.do >= dnes)));
+    const doAtlasu = (z) => {
+      const x = zaznamZpravy(z.v_atlasu);
+      return x ? ` <a class="do-atlasu" href="#${x.typ === 'akce' ? 'karta-' : ''}${esc(x.id)}" data-zaznam="${esc(x.id)}">${x.typ === 'akce' ? 'Ukázat v&nbsp;kalendáři' : 'Ukázat na&nbsp;mapě'}</a>` : '';
+    };
     document.getElementById('seznam-aktualit').innerHTML = zpravy.map((z) => `<article class="aktualita">
         <p class="zdroj"><b>${esc(z.rubrika)}</b><span>${esc(z.zdroj)}</span>${bezpecnyOdkaz(z.odkaz2) ? `<a href="${esc(bezpecnyOdkaz(z.odkaz2))}" target="_blank" rel="noopener">${esc(z.zdroj2)}</a>` : ''}</p>
         <h3><a href="${esc(bezpecnyOdkaz(z.odkaz))}" target="_blank" rel="noopener">${nezlom(z.nadpis)}</a></h3>
-        <p>${nezlom(z.text)}</p>
+        <p>${nezlom(z.text)}${doAtlasu(z)}</p>
       </article>`).join('');
+    sekce.querySelectorAll('[data-zaznam]').forEach((a) => a.addEventListener('click', (e) => {
+      const x = zaznamZpravy(a.dataset.zaznam); if (!x) return;
+      e.preventDefault();
+      if (x.typ === 'akce') {
+        archiv = false; druhFiltr = ''; vykresliAkce();
+        document.getElementById('karta-' + x.id).scrollIntoView();
+        return;
+      }
+      x.kategorie.forEach((k) => zapnute.add(k)); pripravFiltry();
+      document.getElementById('mapa').scrollIntoView();
+      vyber(x, true);
+    }));
     dalsi.hidden = zpravy.length <= 3;
     dalsi.classList.toggle('jen-mobil', zpravy.length <= 6);
     dalsi.addEventListener('click', () => {
