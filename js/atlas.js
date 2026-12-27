@@ -939,17 +939,33 @@
     const zpravy = radky.filter((z) => z.nadpis && bezpecnyOdkaz(z.odkaz) && !(datum(z.plati_do) < dnes && z.plati_do))
       .map((z, i) => ({ ...z, i, kdy: datum(z.datum) })).sort((a, b) => b.kdy - a.kdy || a.i - b.i);
     const zdroj = (odkaz, nazev) => bezpecnyOdkaz(odkaz) ? `<a href="${esc(bezpecnyOdkaz(odkaz))}" target="_blank" rel="noopener">${esc(nazev)}</a>` : '';
-    document.getElementById('seznam-aktualit').innerHTML = zpravy.map((z) => `<details class="aktualita" id="z-${esc(z.id)}">
-        <summary><span class="rubrika">${esc(z.rubrika)}</span><h3>${nezlom(z.nadpis)}</h3></summary>
-        <p>${nezlom(z.text)}</p>
-        <p class="zdroj">${[zdroj(z.odkaz, z.zdroj), zdroj(z.odkaz2, z.zdroj2)].filter(Boolean).join('')}<span>${fDatum(z.kdy)}</span></p>
-      </details>`).join('');
+    /* Text je v kódu hned za svým titulkem; pořadí na stránce řídí css: na počítači pod celou řadou, na mobilu pod titulkem. */
+    const elSeznam = document.getElementById('seznam-aktualit');
+    elSeznam.innerHTML = zpravy.map((z, i) => {
+      const trida = `${i > 2 ? ' po-treti' : ''}${i > 5 ? ' po-seste' : ''}`, poradi = `--i:${i * 2};--rada:${Math.floor(i / 3) * 6 + 5}`;
+      return `<h3 class="aktualita sloupec-${i % 3}${i ? '' : ' prvni'}${trida}" style="${poradi}"><button type="button" aria-expanded="false" aria-controls="z-${esc(z.id)}">
+          <span class="rubrika">${esc(z.rubrika)}</span><span class="titulek">${nezlom(z.nadpis)}</span></button></h3>
+        <div class="aktualita-text${trida}" id="z-${esc(z.id)}" style="${poradi}" hidden>
+          <p>${nezlom(z.text)}</p>
+          <p class="zdroj">${[zdroj(z.odkaz, z.zdroj), zdroj(z.odkaz2, z.zdroj2)].filter(Boolean).join('')}<span>${fDatum(z.kdy)}</span></p>
+        </div>`;
+    }).join('');
+    elSeznam.addEventListener('click', (e) => {
+      const b = e.target.closest('.aktualita button');
+      if (!b) return;
+      const otevrit = b.getAttribute('aria-expanded') !== 'true', drive = b.getBoundingClientRect().top;
+      elSeznam.querySelectorAll('.aktualita button').forEach((x) => {
+        const ano = x === b && otevrit;
+        x.setAttribute('aria-expanded', ano); document.getElementById(x.getAttribute('aria-controls')).hidden = !ano;
+      });
+      scrollBy({ top: b.getBoundingClientRect().top - drive, behavior: 'instant' }); // zavřený text výš neposune titulek pod prstem
+    });
     dalsi.hidden = zpravy.length <= 3;
     dalsi.classList.toggle('jen-mobil', zpravy.length <= 6);
     dalsi.addEventListener('click', () => {
       const prvni = [...sekce.querySelectorAll('.aktualita')].find((x) => !x.offsetParent);
       sekce.classList.add('vse'); dalsi.hidden = true;
-      if (prvni) prvni.querySelector('summary').focus({ preventScroll: true });
+      if (prvni) prvni.querySelector('button').focus({ preventScroll: true });
     });
     sekce.classList.toggle('prazdna', !zpravy.length);
   }
