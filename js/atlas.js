@@ -932,7 +932,7 @@
   }
 
   /* ---------- aktuality (data/aktuality.csv): nejnovějších šest, na mobilu tři, zbytek po klepnutí ---------- */
-  const nezlom = (s) => esc(s).replace(/(^|\s)([ksvzouai])\s/gi, '$1$2&nbsp;');nbsp;').replace(/(\d\.) (?=[a-zá-ž])/g, '$1&nbsp;');
+  const nezlom = (s) => esc(s).replace(/(^|\s)([ksvzouai])\s/gi, '$1$2&nbsp;').replace(/(\d\.) (?=[a-zá-ž])/g, '$1&nbsp;');
   function vykresliAktuality(radky) {
     const sekce = document.getElementById('aktuality'), dalsi = document.getElementById('dalsi-aktuality');
     if (!sekce) return;
