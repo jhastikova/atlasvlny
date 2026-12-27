@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vzhled Atlasu vlny</title>
+<meta name="description" content="Jak vypadá Atlas vlny a proč: moodboard, barvy, písmo, ikony, ovládací prvky a cesta k výslednému vzhledu.">
+<link rel="stylesheet" href="../css/atlas.css?v=62">
+<link rel="stylesheet" href="vzhled.css?v=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2386b4c9'/%3E%3Cpath d='M6 14c6-5 14-5 20 2M5 19c7-4 15-3 21 3M9 8c5 1 11 6 13 18' stroke='%231d1d1b' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+</head>
+<body class="vzhled">
+<header class="hlavicka">
+  <div class="hlavicka-in">
+    <a class="znacka" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M6 14c6-5 14-5 20 2M5 19c7-4 15-3 21 3M9 8c5 1 11 6 13 18"/></svg><span><strong>Atlas vlny</strong><svg class="kopecek" viewBox="0 0 150 40" aria-hidden="true"><path d="M1 38.5C24 38.5 36 22 60 22S92 33 108 33 132 38.5 149 38.5"/><g transform="translate(43 6) scale(.88)"><path d="M7.6 14.6a2.1 2.1 0 0 1-.4-4 2.3 2.3 0 0 1 3.3-2.3 2.5 2.5 0 0 1 4.3-.1 2.3 2.3 0 0 1 3.5 2 2.1 2.1 0 0 1-.4 4.2 2.2 2.2 0 0 1-3.2.9 2.4 2.4 0 0 1-3.9-.1 2.2 2.2 0 0 1-3.2-.6z"/><ellipse cx="5.6" cy="11.6" rx="1.7" ry="2.3" transform="rotate(-20 5.6 11.6)"/><path d="M4.6 9.8l-1.3-.6"/><path d="M10 15.6v3M15 15.6v3"/></g><g transform="translate(76 13.2) scale(.66)"><path d="M7.6 14.6a2.1 2.1 0 0 1-.4-4 2.3 2.3 0 0 1 3.3-2.3 2.5 2.5 0 0 1 4.3-.1 2.3 2.3 0 0 1 3.5 2 2.1 2.1 0 0 1-.4 4.2 2.2 2.2 0 0 1-3.2.9 2.4 2.4 0 0 1-3.9-.1 2.2 2.2 0 0 1-3.2-.6z"/><ellipse cx="5.6" cy="11.6" rx="1.7" ry="2.3" transform="rotate(-20 5.6 11.6)"/><path d="M4.6 9.8l-1.3-.6"/><path d="M10 15.6v3M15 15.6v3"/></g></svg><small>Vzhled a styly</small></span></a>
+    <nav class="menu" aria-label="Na stránce"><a href="#moodboard">Moodboard</a><a href="#styly">Styly</a><a href="#cesta">Cesta</a><a href="../">Otevřít Atlas</a></nav>
+  </div>
+</header>
+<main>
+  <section class="v-uvod">
+    <h1>Mapa, která má vlastní tvář a pořád je hlavně mapou</h1>
+    <p>Atlas vlny ukazuje lidi, místa a akce kolem vlny v Česku a na Slovensku. Fungoval dobře, ale vypadal jako kterýkoli jiný web. Nový vzhled z prosince 2026 mu dal charakter a rozložení ani funkce mapy při tom neměnil.</p>
+    <img src="obrazky/po.webp" alt="Nový vzhled Atlasu vlny: mapa s barevnými značkami, řada kategorií a seznam míst" width="1440" height="1000">
+  </section>
+
+  <section>
+    <h2>Zadání</h2>
+    <ul class="v-zasady">
+      <li><strong>Současné a čisté</strong>Klid japonského a severského designu. Žádná imitace papíru, látky ani řemeslné retro.</li>
+      <li><strong>Skutečná mapa</strong>Dá se v ní hledat a zorientovat, není to ilustrace.</li>
+      <li><strong>Jasné ovládání</strong>Na první pohled je vidět, co je tlačítko a co jen vzhled.</li>
+      <li><strong>Nic se neztratí</strong>Hledání, filtry, kalendář i oblíbené zůstávají, jak je lidé znají.</li>
+    </ul>
+  </section>
+
+  <section id="moodboard">
+    <h2>Moodboard</h2>
+    <div class="v-mood">
+      <div class="m-vzornik" role="img" aria-label="Vzorník barev podle přírodních barviv"><i class="k-chov"></i><i class="k-predeni"></i><i class="k-pradelna"></i><i class="k-barveni"></i><i class="k-tkani"></i><i class="k-obchod"></i><i class="k-akce"></i><i class="k-berani"></i><i class="k-ravelry"></i></div>
+      <div class="m-pismo" aria-hidden="true">Žř</div>
+      <div class="m-mapa" role="img" aria-label="Výřez mapy s ikonami ovcí a kolovrátků"></div>
+      <div class="m-kopce"><svg class="kopecek" viewBox="0 0 150 40" aria-hidden="true"><path d="M1 38.5C24 38.5 36 22 60 22S92 33 108 33 132 38.5 149 38.5"/><g transform="translate(43 6) scale(.88)"><path d="M7.6 14.6a2.1 2.1 0 0 1-.4-4 2.3 2.3 0 0 1 3.3-2.3 2.5 2.5 0 0 1 4.3-.1 2.3 2.3 0 0 1 3.5 2 2.1 2.1 0 0 1-.4 4.2 2.2 2.2 0 0 1-3.2.9 2.4 2.4 0 0 1-3.9-.1 2.2 2.2 0 0 1-3.2-.6z"/><ellipse cx="5.6" cy="11.6" rx="1.7" ry="2.3" transform="rotate(-20 5.6 11.6)"/><path d="M4.6 9.8l-1.3-.6"/><path d="M10 15.6v3M15 15.6v3"/></g><g transform="translate(76 13.2) scale(.66)"><path d="M7.6 14.6a2.1 2.1 0 0 1-.4-4 2.3 2.3 0 0 1 3.3-2.3 2.5 2.5 0 0 1 4.3-.1 2.3 2.3 0 0 1 3.5 2 2.1 2.1 0 0 1-.4 4.2 2.2 2.2 0 0 1-3.2.9 2.4 2.4 0 0 1-3.9-.1 2.2 2.2 0 0 1-3.2-.6z"/><ellipse cx="5.6" cy="11.6" rx="1.7" ry="2.3" transform="rotate(-20 5.6 11.6)"/><path d="M4.6 9.8l-1.3-.6"/><path d="M10 15.6v3M15 15.6v3"/></g></svg></div>
+      <div class="m-ovce" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.6 14.6a2.1 2.1 0 0 1-.4-4 2.3 2.3 0 0 1 3.3-2.3 2.5 2.5 0 0 1 4.3-.1 2.3 2.3 0 0 1 3.5 2 2.1 2.1 0 0 1-.4 4.2 2.2 2.2 0 0 1-3.2.9 2.4 2.4 0 0 1-3.9-.1 2.2 2.2 0 0 1-3.2-.6z"/><ellipse cx="5.6" cy="11.6" rx="1.7" ry="2.3" transform="rotate(-20 5.6 11.6)"/><path d="M4.6 9.8l-1.3-.6"/><path d="M10 15.6v3M15 15.6v3"/></svg></div>
+      <div class="m-kolo" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><circle cx="12" cy="10" r="1"/><path d="M12 4v12M6.8 7l10.4 6M17.2 7L6.8 13"/><path d="M9 15.3L7 20.5M15 15.3l2 5.2M6 20.5h12"/></svg></div>
+      <div class="m-klubko" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M6 14c6-5 14-5 20 2M5 19c7-4 15-3 21 3M9 8c5 1 11 6 13 18"/></svg></div>
+      <p class="m-slova">Bílá plocha, přesná mřížka, jeden kopeček</p>
+    </div>
+    <p class="v-text">Barvy vycházejí z japonských vzorníků, kde je každý odstín malý čtverec na bílém listu. Klubíčko z loga připomíná i kopce, na kterých se pasou ovce. Z toho vznikl jediný ozdobný prvek webu: kopeček s ovečkami, který stojí na stejné lince jako název.</p>
+  </section>
+
+  <section id="styly">
+    <h2>Barvy</h2>
+    <p class="v-text">Odstíny jsou inspirované přírodními barvivy. Na webu jsou jen malými vzorky, které vždy označují druh místa nebo akce. Plochy zůstávají bílé.</p>
+    <ul class="v-barvy"><li><span class="vz-barva k-chov"></span><strong>Kručinka a boryt</strong><span>Farmy s vlnou</span><code>#879c66</code></li><li><span class="vz-barva k-predeni"></span><strong>Kampeška</strong><span>Předení</span><code>#957fa8</code></li><li><span class="vz-barva k-pradelna"></span><strong>Ořech</strong><span>Přádelny</span><code>#9c8266</code></li><li><span class="vz-barva k-barveni"></span><strong>Indigo</strong><span>Barvení</span><code>#5c86ad</code></li><li><span class="vz-barva k-tkani"></span><strong>Rezeda</strong><span>Tkaní</span><code>#d6b84c</code></li><li><span class="vz-barva k-obchod"></span><strong>Mořena</strong><span>Obchody s vlnou</span><code>#c56e60</code></li><li><span class="vz-barva k-akce"></span><strong>Boryt</strong><span>Akce</span><code>#8dbacb</code></li><li><span class="vz-barva k-berani"></span><strong>Nebarvená vlna</strong><span>Chovy beranů</span><code>#bdbbb5</code></li><li><span class="vz-barva k-ravelry"></span><strong>Cibule</strong><span>Ravelry</span><code>#d99560</code></li></ul>
+    <ul class="v-barvy v-zaklad"><li><span class="vz-barva" style="background:#1b1d1e"></span><strong>Inkoust</strong><span>Text a vybrané prvky</span><code>#1b1d1e</code></li><li><span class="vz-barva" style="background:#5c6265"></span><strong>Šedá</strong><span>Doplňkový text</span><code>#5c6265</code></li><li><span class="vz-barva" style="background:#848d90"></span><strong>Obrys</strong><span>Tlačítka a pole</span><code>#848d90</code></li><li><span class="vz-barva" style="background:#fff;border:1px solid #848d90"></span><strong>Bílá</strong><span>Pozadí</span><code>#ffffff</code></li></ul>
+  </section>
+
+  <section>
+    <h2>Písmo</h2>
+    <p class="v-text">Schibsted Grotesk, otevřené písmo norského mediálního domu Schibsted. Celý web používá jen tuhle rodinu.</p>
+    <div class="v-pismo">
+      <div><small>Nadpis, 46 px, řez 600</small><p style="font-size:clamp(32px,3.4vw,46px);font-weight:600;letter-spacing:-.04em;line-height:1.1">Kalendář vlněných akcí</p></div>
+      <div><small>Název místa, 26 px, řez 600</small><p style="font-size:26px;font-weight:600;letter-spacing:-.03em">Příze, česance a kolovrátky</p></div>
+      <div><small>Text, 16 px, řez 400</small><p>Od ovcí a stříhání přes předení a barvení po pletení a opravy.</p></div>
+      <div><small>Popisek, 13 px, řez 400</small><p style="font-size:13px;color:var(--sedy)">Zavřeno, otevře zítra v 10:00</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ikony</h2>
+    <p class="v-text">Jednoduchá kresba tenkou linkou. Na mapě mají zesvětlený podklad v barvě kategorie, takže je ovce nebo kolovrátek vidět i z dálky.</p>
+    <ul class="v-ikony"><li><svg viewBox="0 0 24 24"><path d="M7.6 14.6a2.1 2.1 0 0 1-.4-4 2.3 2.3 0 0 1 3.3-2.3 2.5 2.5 0 0 1 4.3-.1 2.3 2.3 0 0 1 3.5 2 2.1 2.1 0 0 1-.4 4.2 2.2 2.2 0 0 1-3.2.9 2.4 2.4 0 0 1-3.9-.1 2.2 2.2 0 0 1-3.2-.6z"/><ellipse cx="5.6" cy="11.6" rx="1.7" ry="2.3" transform="rotate(-20 5.6 11.6)"/><path d="M4.6 9.8l-1.3-.6"/><path d="M10 15.6v3M15 15.6v3"/></svg><span>Farmy s vlnou</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><circle cx="12" cy="10" r="1"/><path d="M12 4v12M6.8 7l10.4 6M17.2 7L6.8 13"/><path d="M9 15.3L7 20.5M15 15.3l2 5.2M6 20.5h12"/></svg><span>Předení</span></li><li><svg viewBox="0 0 24 24"><path d="M12 3.5c3.2 4 5.5 7 5.5 9.9a5.5 5.5 0 0 1-11 0c0-2.9 2.3-5.9 5.5-9.9z"/><path d="M8.5 13.5c1.2-.8 2.3-.8 3.5 0s2.3.8 3.5 0"/></svg><span>Barvení</span></li><li><svg viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="15" rx="1.5"/><path d="M8.5 4.5v15M12 4.5v15M15.5 4.5v15"/><path d="M5 8.5h3.5M12 8.5h3.5M8.5 12h3.5M15.5 12H19M5 15.5h3.5M12 15.5h3.5"/></svg><span>Tkaní</span></li><li><svg viewBox="0 0 24 24"><path d="M5 10h14l-1.1 9.2a1 1 0 0 1-1 .8H7.1a1 1 0 0 1-1-.8z"/><path d="M9 10V8a3 3 0 0 1 6 0v2"/><circle cx="12" cy="15" r="2.2"/><path d="M10.2 14.2c1 .3 2.4 1 3.4 2"/></svg><span>Obchody s vlnou</span></li><li><svg viewBox="0 0 24 24"><rect x="4.5" y="6" width="15" height="13.5" rx="2.5"/><path d="M4.5 10.5h15M9 4v3.5M15 4v3.5"/><circle cx="12" cy="15" r="1.3"/></svg><span>Akce</span></li><li><svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="6.3"/><path d="M4.2 11.8c3.2-.4 7.3 1 10.3 4.3M4 15.3c2.9-.6 6.5.4 8.4 3.6M7.3 8.4c2.9 1.5 5.3 4.8 6 9.6"/><path d="M13.2 9.2L20 3.5"/><circle cx="20.3" cy="3.3" r=".9"/></svg><span>Ravelry</span></li></ul>
+    <div class="v-znacky spendlik" aria-hidden="true"><span class="ikona k-chov"><svg viewBox="0 0 24 24"><path d="M7.6 14.6a2.1 2.1 0 0 1-.4-4 2.3 2.3 0 0 1 3.3-2.3 2.5 2.5 0 0 1 4.3-.1 2.3 2.3 0 0 1 3.5 2 2.1 2.1 0 0 1-.4 4.2 2.2 2.2 0 0 1-3.2.9 2.4 2.4 0 0 1-3.9-.1 2.2 2.2 0 0 1-3.2-.6z"/><ellipse cx="5.6" cy="11.6" rx="1.7" ry="2.3" transform="rotate(-20 5.6 11.6)"/><path d="M4.6 9.8l-1.3-.6"/><path d="M10 15.6v3M15 15.6v3"/></svg></span><span class="ikona k-predeni"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><circle cx="12" cy="10" r="1"/><path d="M12 4v12M6.8 7l10.4 6M17.2 7L6.8 13"/><path d="M9 15.3L7 20.5M15 15.3l2 5.2M6 20.5h12"/></svg></span><span class="ikona k-pradelna"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><circle cx="12" cy="10" r="1"/><path d="M12 4v12M6.8 7l10.4 6M17.2 7L6.8 13"/><path d="M9 15.3L7 20.5M15 15.3l2 5.2M6 20.5h12"/></svg></span><span class="ikona k-barveni"><svg viewBox="0 0 24 24"><path d="M12 3.5c3.2 4 5.5 7 5.5 9.9a5.5 5.5 0 0 1-11 0c0-2.9 2.3-5.9 5.5-9.9z"/><path d="M8.5 13.5c1.2-.8 2.3-.8 3.5 0s2.3.8 3.5 0"/></svg></span><span class="ikona k-tkani"><svg viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="15" rx="1.5"/><path d="M8.5 4.5v15M12 4.5v15M15.5 4.5v15"/><path d="M5 8.5h3.5M12 8.5h3.5M8.5 12h3.5M15.5 12H19M5 15.5h3.5M12 15.5h3.5"/></svg></span><span class="ikona k-obchod"><svg viewBox="0 0 24 24"><path d="M5 10h14l-1.1 9.2a1 1 0 0 1-1 .8H7.1a1 1 0 0 1-1-.8z"/><path d="M9 10V8a3 3 0 0 1 6 0v2"/><circle cx="12" cy="15" r="2.2"/><path d="M10.2 14.2c1 .3 2.4 1 3.4 2"/></svg></span><span class="ikona k-akce"><svg viewBox="0 0 24 24"><rect x="4.5" y="6" width="15" height="13.5" rx="2.5"/><path d="M4.5 10.5h15M9 4v3.5M15 4v3.5"/><circle cx="12" cy="15" r="1.3"/></svg></span><span class="ikona k-berani"><svg viewBox="0 0 24 24"><path d="M7.6 14.6a2.1 2.1 0 0 1-.4-4 2.3 2.3 0 0 1 3.3-2.3 2.5 2.5 0 0 1 4.3-.1 2.3 2.3 0 0 1 3.5 2 2.1 2.1 0 0 1-.4 4.2 2.2 2.2 0 0 1-3.2.9 2.4 2.4 0 0 1-3.9-.1 2.2 2.2 0 0 1-3.2-.6z"/><ellipse cx="5.6" cy="11.6" rx="1.7" ry="2.3" transform="rotate(-20 5.6 11.6)"/><path d="M4.6 9.8l-1.3-.6"/><path d="M10 15.6v3M15 15.6v3"/></svg></span><span class="ikona k-ravelry"><svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="6.3"/><path d="M4.2 11.8c3.2-.4 7.3 1 10.3 4.3M4 15.3c2.9-.6 6.5.4 8.4 3.6M7.3 8.4c2.9 1.5 5.3 4.8 6 9.6"/><path d="M13.2 9.2L20 3.5"/><circle cx="20.3" cy="3.3" r=".9"/></svg></span></div>
+  </section>
+
+  <section>
+    <h2>Ovládání</h2>
+    <p class="v-text">Tři pravidla platí na celém webu. Prvky si můžete vyzkoušet.</p>
+    <div class="v-prvky">
+      <div><h3>Tlačítko má obrys, vybrané je černé</h3><div class="v-rada" id="v-chipy"><button type="button" class="chip" aria-pressed="true"><span class="ikona k-chov"><svg viewBox="0 0 24 24"><path d="M7.6 14.6a2.1 2.1 0 0 1-.4-4 2.3 2.3 0 0 1 3.3-2.3 2.5 2.5 0 0 1 4.3-.1 2.3 2.3 0 0 1 3.5 2 2.1 2.1 0 0 1-.4 4.2 2.2 2.2 0 0 1-3.2.9 2.4 2.4 0 0 1-3.9-.1 2.2 2.2 0 0 1-3.2-.6z"/><ellipse cx="5.6" cy="11.6" rx="1.7" ry="2.3" transform="rotate(-20 5.6 11.6)"/><path d="M4.6 9.8l-1.3-.6"/><path d="M10 15.6v3M15 15.6v3"/></svg></span><span>Farmy s vlnou</span></button><button type="button" class="chip" aria-pressed="false"><span class="ikona k-predeni"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><circle cx="12" cy="10" r="1"/><path d="M12 4v12M6.8 7l10.4 6M17.2 7L6.8 13"/><path d="M9 15.3L7 20.5M15 15.3l2 5.2M6 20.5h12"/></svg></span><span>Předení</span></button><button type="button" class="chip" aria-pressed="false"><span class="ikona k-barveni"><svg viewBox="0 0 24 24"><path d="M12 3.5c3.2 4 5.5 7 5.5 9.9a5.5 5.5 0 0 1-11 0c0-2.9 2.3-5.9 5.5-9.9z"/><path d="M8.5 13.5c1.2-.8 2.3-.8 3.5 0s2.3.8 3.5 0"/></svg></span><span>Barvení</span></button></div></div>
+      <div><h3>Odkaz je podtržený</h3><p><a href="../#akce">Zobrazit kalendář akcí</a></p></div>
+      <div><h3>Barevný čtverec označuje druh</h3><p class="v-rada"><span class="druh druh-kurz">Kurz</span><span class="druh druh-setkani">Setkání</span><span class="druh druh-vystava">Výstava</span><span class="druh druh-trh">Festival nebo trh</span></p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Seznam místo boxů</h2>
+    <p class="v-text">E-shopy byly dřív v kartách, kde zůstávala prázdná místa. Teď je z nich abecední adresář se zarovnanými sloupci, takže se sortiment a značky dají porovnat pod sebou.</p>
+    <img src="obrazky/eshopy.webp" alt="E-shopy jako abecední adresář se sloupci: název, sortiment, značky" width="1440" height="950" loading=lazy>
+  </section>
+
+  <section id="cesta">
+    <h2>Cesta k výsledku</h2>
+    <p class="v-text">Každá verze něco vyřešila a něco pokazila. Rozhodovalo, jestli se s ní dá dobře hledat.</p>
+    <ol class="v-cesta">
+      <li><img src="obrazky/pred.webp" alt="Původní vzhled s oblými tlačítky a pastelovými kruhy" width="1440" height="1000" loading=lazy><h3>Původní web</h3><p>Dobře postavený a funkční, ale vzhledem zaměnitelný.</p></li>
+      <li><img src="obrazky/cesta-1-pruhy.webp" alt="Verze s jemnými pruhy v barevných plochách" width="960" height="633" loading=lazy><h3>Barviva s pruhy</h3><p>Sytější barvy podle barviv. Pruhy napodobující tkaninu ale rušily.</p></li>
+      <li><img src="obrazky/cesta-2-plochy.webp" alt="Verze s plnými barevnými plochami" width="960" height="633" loading=lazy><h3>Plné plochy</h3><p>Klidnější, barvy ale stále přebíjely obsah.</p></li>
+      <li><img src="obrazky/cesta-3-bila.webp" alt="Bílá verze s malými čtverečky na mapě" width="960" height="667" loading=lazy><h3>Barva jen jako vzorek</h3><p>Čistá bílá. Bez ikon na mapě se ale ztratilo, co kde je.</p></li>
+      <li><img src="obrazky/cesta-4-nit.webp" alt="Verze s nití, ovečkami a patkovým písmem" width="960" height="667" loading=lazy><h3>Nit a ikony</h3><p>Ikony se vrátily a z loga vyrostla krajina. Nit přes celou šířku ale při posouvání zakrývala mapu a patkové písmo působilo knižně.</p></li>
+      <li><img src="obrazky/po.webp" alt="Výsledný vzhled" width="1440" height="1000" loading=lazy><h3>Výsledek</h3><p>Z niti zbyl malý kopeček u názvu. K tomu současné písmo, světlejší mapa a jednotné ovládání.</p></li>
+    </ol>
+  </section>
+
+  <section class="v-mobil">
+    <div><h2>Na telefonu</h2><p class="v-text">Kategorie se posouvají do strany, hledání se rozbalí jedním klepnutím a sloupce se skládají pod sebe.</p><p><a href="../">Otevřít Atlas vlny</a></p></div>
+    <img src="obrazky/mobil.webp" alt="Atlas vlny na telefonu" width="780" height="1688" loading=lazy>
+  </section>
+</main>
+<footer class="paticka"><p>Atlas vlny, prosinec 2026</p><p>Mapový podklad © <a href="https://www.openstreetmap.org/copyright">přispěvatelé OpenStreetMap</a>. Písmo Schibsted Grotesk, licence <a href="../vendor/pisma/LICENSE-schibsted-grotesk">SIL OFL 1.1</a>.</p></footer>
+<script>
+document.getElementById('v-chipy').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (b) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+});
+</script>
+</body>
+</html>
