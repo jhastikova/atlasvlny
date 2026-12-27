@@ -126,28 +126,68 @@
     document.documentElement.style.setProperty('--lista-top', `${elHlavicka.offsetHeight - (podNazvem ? menu.offsetTop - 8 : 0) - 1}px`);
   };
   /* ---------- lišta dlouhého seznamu: v kalendáři ukazuje měsíc, u e-shopů písmeno ---------- */
+  const VYSKA_LISTY = 42;
+  const vybranyDruh = () => document.querySelector('#filtr-druhu [aria-pressed=true]')?.textContent.trim() || '';
   const LISTY = [
-    { id: 'akce', seznam: 'seznam-akci', znacky: '.mesic', vyber: () => [
-      document.querySelector('#tab-archiv[aria-selected=true]') ? 'Archiv' : '',
-      document.querySelector('#filtr-druhu [aria-pressed=true]')?.textContent.trim() || ''].filter((t) => t && t !== 'Vše').join(', ') },
-    { id: 'eshopy', seznam: 'seznam-eshopu', znacky: '.eshop-pismeno:not(:empty)', vyber: () => document.getElementById('eshop-pocet').textContent },
-  ];
+    { id: 'akce', seznam: 'seznam-akci', znacky: '.mesic', filtry: ['filtr-druhu'], vRadku: matchMedia('(min-width:901px)'),
+      vyber: (vRadku) => [document.querySelector('#tab-archiv[aria-selected=true]') ? 'Archiv' : '', vRadku ? '' : vybranyDruh()].filter((t) => t && t !== 'Vše').join(', ') },
+    { id: 'eshopy', seznam: 'seznam-eshopu', znacky: '.eshop-pismeno:not(:empty)', filtry: ['eshop-zeme', 'eshop-radek-1', 'eshop-radek-2'],
+      vyber: () => document.getElementById('eshop-pocet').textContent },
+  ].map((l) => ({ ...l, el: document.getElementById(`lista-${l.id}`), elSeznam: document.getElementById(l.seznam), mista: null, dotyk: 0 }));
+  // Filtry se do lišty přesouvají celé, takže si drží výběr. Na původním místě drží výšku prázdný prvek.
+  const vezmiFiltry = (l) => {
+    if (l.mista) return;
+    const cil = l.el.querySelector('.lista-filtry');
+    l.mista = l.filtry.map((id) => {
+      const f = document.getElementById(id), misto = document.createElement('div'), st = getComputedStyle(f);
+      misto.style.cssText = `width:${f.offsetWidth}px;height:${f.getBoundingClientRect().height}px;margin:${st.margin}`;
+      f.replaceWith(misto); cil.append(f);
+      return [f, misto];
+    });
+  };
+  const vratFiltry = (l) => {
+    l.el.classList.remove('otevrena', 'v-radku');
+    l.el.querySelector('.lista-tlacitko').setAttribute('aria-expanded', 'false');
+    if (!l.mista) return;
+    l.mista.forEach(([f, misto]) => misto.replaceWith(f));
+    l.mista = null;
+  };
   const obnovListy = () => {
     const okraj = elHlavicka.getBoundingClientRect().bottom;
     LISTY.forEach((l) => {
-      const lista = document.getElementById(`lista-${l.id}`), seznam = document.getElementById(l.seznam);
-      const r = seznam.getBoundingClientRect();
-      const je = r.top < okraj && r.bottom > okraj + 90;
-      lista.classList.toggle('je', je);
-      if (!je) return;
+      const r = l.elSeznam.getBoundingClientRect();
+      const je = r.top < okraj + VYSKA_LISTY + (l.mista ? 30 : 8) && r.bottom > okraj + VYSKA_LISTY + 40;
+      l.el.classList.toggle('je', je);
+      if (!je) { vratFiltry(l); return; }
+      const vRadku = !!l.vRadku?.matches;
+      if (vRadku !== l.el.classList.contains('v-radku')) {
+        vratFiltry(l);
+        if (vRadku) { vezmiFiltry(l); l.el.classList.add('v-radku'); }
+      }
       let kde = '';
-      for (const el of seznam.querySelectorAll(l.znacky)) { if (el.getBoundingClientRect().top > okraj + 60) break; kde = el.textContent; }
-      const [elKde, elVyber] = [lista.querySelector('.lista-kde'), lista.querySelector('.lista-vyber')];
-      const vyber = l.vyber();
+      for (const el of l.elSeznam.querySelectorAll(l.znacky)) { if (el.getBoundingClientRect().top > okraj + 60) break; kde = el.textContent; }
+      const [elKde, elVyber] = [l.el.querySelector('.lista-kde'), l.el.querySelector('.lista-vyber')];
+      const vyber = l.vyber(vRadku);
       if (elKde.textContent !== kde) elKde.textContent = kde;
       if (elVyber.textContent !== vyber) elVyber.textContent = vyber;
     });
   };
+  if (elHlavicka && !vlozeni) LISTY.forEach((l) => {
+    const tlacitko = l.el.querySelector('.lista-tlacitko');
+    tlacitko.addEventListener('click', () => {
+      if (l.el.classList.contains('otevrena')) { vratFiltry(l); return; }
+      vezmiFiltry(l); l.el.classList.add('otevrena'); tlacitko.setAttribute('aria-expanded', 'true');
+    });
+    ['click', 'input', 'change'].forEach((u) => l.el.querySelector('.lista-filtry').addEventListener(u, () => { l.dotyk = Date.now(); }, true));
+    document.addEventListener('click', (e) => { if (l.el.classList.contains('otevrena') && !e.composedPath().includes(l.el)) vratFiltry(l); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && l.el.classList.contains('otevrena')) { vratFiltry(l); tlacitko.focus(); } });
+    // Po změně filtru v liště začne nový výsledek hned pod ní.
+    new MutationObserver(() => {
+      if (l.mista && Date.now() - l.dotyk < 800) scrollBy({ top: l.elSeznam.getBoundingClientRect().top - elHlavicka.getBoundingClientRect().bottom - VYSKA_LISTY, behavior: 'instant' });
+      if (l.id === 'akce' && l.el.classList.contains('otevrena')) vratFiltry(l); // vybírá se jediný druh, panel už by jen zakrýval výsledek
+      obnovListy();
+    }).observe(l.elSeznam, { childList: true });
+  });
   if (elHlavicka && !vlozeni) {
     new ResizeObserver(() => { prilepHlavicku(); obnovListy(); }).observe(elHlavicka);
     let ceka = false;
