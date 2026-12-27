@@ -4,23 +4,21 @@
   COLOUR  bílá a inkoust; kategorie nesou barvy přírodních barviv
   LAYOUT  mapa + panel vedle (počítač), pod sebou (mobil); kalendář pod mapou
 */
-@font-face{font-family:'Newsreader';font-style:normal;font-weight:400;font-display:swap;src:url(../vendor/pisma/newsreader-latin-ext.woff2) format('woff2');unicode-range:U+20,U+A0,U+100-130,U+134-148,U+14A-151,U+154-17E,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1C4-1CC,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+2B9-2BA,U+2BC,U+2C7,U+2DD,U+300-301,U+303-304,U+308-309,U+323,U+1E80-1E85,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6-20A7,U+20A9,U+20AB,U+20AD,U+20B1-20B2,U+20B5,U+20B9-20BA,U+20BC-20BD}
-@font-face{font-family:'Newsreader';font-style:normal;font-weight:400;font-display:swap;src:url(../vendor/pisma/newsreader-latin.woff2) format('woff2');unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+1FA-1FB,U+22A-22D,U+2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
-@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:200 900;font-display:swap;src:url(../vendor/pisma/source-sans-3-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+20,U+A0,U+100-130,U+132-151,U+154-181,U+186,U+18A,U+18D-190,U+192-194,U+196-197,U+19A-19B,U+19E,U+1A0-1A1,U+1AF-1B1,U+1B7,U+1BF-1C3,U+1CD-1DD,U+1E2-1E7,U+1EA-1EB,U+1EE-1F0,U+1F4-1F5,U+1F7-201,U+204-205,U+208-209,U+20C-20D,U+218-220,U+222-223,U+226-227,U+237,U+23A-23E,U+241-245,U+248-249,U+250-27B,U+27D-285,U+287-292,U+294-295,U+298-299,U+29B-29F,U+2A1-2A8,U+2B0-2B4,U+2B7-2B9,U+2BC-2C1,U+2C7-2CC,U+2D0-2D7,U+2DD-2DE,U+2E0-2E4,U+2ED,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1D25,U+1D2C,U+1D2E,U+1D30-1D31,U+1D33-1D3A,U+1D3C,U+1D3E-1D43,U+1D47-1D4B,U+1D4D,U+1D4F-1D52,U+1D56-1D58,U+1D5B,U+1D6F-1D70,U+1D79,U+1D7B,U+1D7F,U+1D9C,U+1DA0,U+1DAC,U+1DAE,U+1DB0,U+1DBB,U+1DBF,U+1E02-1E03,U+1E06-1E07,U+1E0A-1E11,U+1E16-1E17,U+1E1E-1E2B,U+1E32-1E3B,U+1E3E-1E49,U+1E52-1E53,U+1E56-1E63,U+1E66-1E67,U+1E6A-1E6F,U+1E72-1E73,U+1E7E-1E85,U+1E8E-1E97,U+1E9E-1E9F,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6-20A7,U+20A9,U+20AB,U+20AE,U+20B1-20B2,U+20B4-20B5,U+20B8-20BA,U+20BD,U+2113,U+2C60-2C62,U+2C65-2C66,U+2C71,U+2C7D,U+A722-A725,U+A74E-A74F,U+A75A-A75B,U+A764-A765,U+A779-A787,U+A789,U+A7AD-A7AE,U+A7B3,U+A7B5,U+A7F2-A7F4}
-@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:200 900;font-display:swap;src:url(../vendor/pisma/source-sans-3-latin-wght-normal.woff2) format('woff2');unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+1D5-1D8,U+1DB-1DC,U+1FA-1FB,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+329,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url(../vendor/pisma/schibsted-grotesk-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+D,U+20,U+A0,U+100-130,U+132-151,U+154-17E,U+18F,U+192,U+19D,U+1CD-1CE,U+1E6-1E7,U+1EA-1EB,U+1FA-1FF,U+218-21B,U+232-233,U+237,U+259,U+272,U+2BC,U+2C7,U+2DD,U+300-301,U+303-304,U+308,U+323,U+1E80-1E85,U+1E9E,U+1EF2-1EF3,U+1EF8-1EF9,U+2020,U+20A9,U+20B9-20BA,U+20BD,U+20BF,U+2113}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url(../vendor/pisma/schibsted-grotesk-latin-wght-normal.woff2) format('woff2');unicode-range:U+D,U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+1FA-1FB,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+30A,U+323,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
 :root{
   --krem:#ffffff; --krem2:#f1f4f4; --papir:#ffffff;
   --zelena:#1b1d1e; --zelena2:#1b1d1e; --cihla:#b8443a; --akcent:#86b4c9;
   --inkoust:#1b1d1e; --sedy:#5c6265; --linka:#d9dedf;
   /* barvy podle přírodních barviv: kručinka s borytem, kampeška, indigo, mořena, cibule, boryt, rezeda, ořech; berani = nebarvená šedá vlna */
   --k-chov:#879c66; --k-predeni:#957fa8; --k-barveni:#5c86ad; --k-obchod:#c56e60; --k-ravelry:#d99560; --k-akce:#8dbacb; --k-eshop:#e0cc7c; --k-eshop2:#ffffff; --k-berani:#bdbbb5; --k-tkani:#d6b84c; --k-pradelna:#9c8266;
-  --nadpis:'Newsreader',Georgia,'Times New Roman',serif;
+  --nadpis:'Schibsted Grotesk',system-ui,sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:66px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--krem);color:var(--inkoust);font:17px/1.5 'Source Sans 3',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--krem);color:var(--inkoust);font:16px/1.5 'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 h1,h2,h3,.znacka strong{font-family:inherit;font-weight:600;letter-spacing:-.005em;line-height:1.1;text-wrap:balance}
 h2{font-family:var(--nadpis);font-weight:400;letter-spacing:-.02em;font-size:clamp(32px,3.6vw,46px);margin:0 0 .4em;color:var(--zelena)}
 a{color:var(--zelena)}
@@ -126,7 +124,7 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .spendlik.vybrany .ikona{transform:scale(1.25);box-shadow:0 0 0 2px #1d1d1b,0 2px 8px rgba(29,29,27,.3)}
 .spendlik .cislo{position:absolute;right:-6px;top:-6px;background:var(--inkoust);color:#fff;font-size:11px;font-weight:700;border-radius:2px;padding:1px 5px;border:1.5px solid #fffaf1}
 .leaflet-container{font:inherit;background:var(--krem2)}
-.leaflet-tile-pane{filter:saturate(.18) brightness(1.08) contrast(.88)}
+.leaflet-tile-pane{filter:saturate(.14) contrast(.78) brightness(1.17)}
 .leaflet-popup-content-wrapper{border-radius:2px}
 .souradnice button{margin-top:6px}
 
@@ -415,3 +413,42 @@ html{scroll-padding-top:90px}
   .eshop-co,.eshop-znacky{grid-column:2/4}
   .eshop-co:has(p),.eshop-znacky:has(p){margin-top:6px!important}
 }
+
+/* ---------- současná střídmá sazba: jedno písmo, méně linek, klidné plochy ---------- */
+.znacka strong{font-weight:600;font-size:32px;letter-spacing:-.04em}
+.znacka small{font-size:15px;color:var(--sedy)}
+h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
+.panel h3{font-weight:600;font-size:26px;letter-spacing:-.03em;line-height:1.15}
+.datum b{font-weight:500;font-size:24px;letter-spacing:-.03em}
+#akce .mesic{font-weight:600;font-size:22px;letter-spacing:-.025em}
+.eshop-pismeno{font-weight:600;font-size:22px}
+.eshop h3{font-size:17px}
+.akce h3{letter-spacing:-.015em}
+.eshop .prodava{font-weight:400}
+.eshop .prodava+p{color:var(--sedy)}
+.znacky-eshopu strong{font-weight:500}
+#eshop-sortiment .chip,.filtr-druhu button{background:var(--krem2);border-color:transparent}
+#eshop-sortiment .chip:hover,.filtr-druhu button:hover{border-color:var(--inkoust)}
+#eshop-sortiment .chip[aria-pressed=true],.filtr-druhu button[aria-pressed=true]{background:var(--inkoust);color:#fff;box-shadow:none}
+.prepinac{border:0!important;background:var(--krem2);padding:3px}
+.prepinac button[aria-pressed=true],.prepinac button[aria-selected=true]{background:#fff;box-shadow:none}
+.nit-cara{stroke-width:1.25}
+@media (min-width:901px){
+  .sekce{padding-top:88px}
+  body:not(.vlozeni) #filtry .chip>span:not(.ikona):not(.pocet){font-weight:500;letter-spacing:-.01em}
+}
+@media (max-width:900px){.znacka strong{font-size:29px}.znacka small{font-size:14px}}
+@media (max-width:600px){.eshop-pismeno{font-size:20px}}
+
+/* ---------- jasné ovládání: tlačítko má obrys, vybrané je černé, odkaz je podtržený ---------- */
+#eshop-sortiment .chip,.filtr-druhu button{background:#fff;border-color:#848d90}
+.chip[aria-pressed=true],body:not(.vlozeni) #filtry .chip[aria-pressed=true]:hover,#eshop-sortiment .chip[aria-pressed=true],.filtr-druhu button[aria-pressed=true]{background:var(--inkoust);color:#fff;border-color:var(--inkoust);box-shadow:none}
+.chip[aria-pressed=true] .pocet{color:rgba(255,255,255,.8)}
+.prepinac{background:#fff;border:1px solid #848d90!important;padding:0;overflow:hidden}
+.prepinac button{border-radius:0}
+.prepinac button[aria-pressed=true],.prepinac button[aria-selected=true]{background:var(--inkoust);color:#fff}
+@media (min-width:901px){
+  body:not(.vlozeni) #filtry,body:not(.vlozeni) .hledani{border-color:#848d90}
+  body:not(.vlozeni) #filtry .chip-vse[aria-pressed=true]::before{filter:invert(1)}
+}
+@media (max-width:600px){.prepinac{margin-bottom:14px}}
