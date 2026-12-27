@@ -1020,7 +1020,12 @@
     const n = vid.length, tvar = n === 1 ? 'e-shop' : (n >= 2 && n <= 4 ? 'e-shopy' : 'e-shopů');
     const elPocet = document.getElementById('eshop-pocet'); if (elPocet) elPocet.textContent = `${n} ${tvar}`;
     obnovTlacitkoOblibenych();
-    if (!n) { elEshopy.innerHTML = `<p class="prazdne">${eFiltr.oblibene && !OBLIBENE.size ? 'Zatím nemáte žádné oblíbené e-shopy. Označíte je srdíčkem u e-shopu.' : 'Tomuhle výběru nic neodpovídá.'}</p>`; return; }
+    if (!n) {
+      elEshopy.innerHTML = eFiltr.oblibene && !OBLIBENE.size
+        ? '<div class="prazdne-oblibene"><img src="ikony/planeta.svg" width="240" height="167" alt=""><p>Zatím nemáte žádné oblíbené e-shopy.<br>Označíte je srdíčkem u e-shopu.</p></div>'
+        : '<p class="prazdne">Tomuhle výběru nic neodpovídá.</p>';
+      return;
+    }
     let predchozi = '';
     elEshopy.innerHTML = vid.map((e) => {
       const web = bezpecnyOdkaz(e.web);
