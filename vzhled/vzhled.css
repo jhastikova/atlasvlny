@@ -69,3 +69,4 @@
 }
 @media (max-width:600px){.hlavicka .kopecek{display:none}}
 .vzhled .m-kopce .kopecek{background:none;box-shadow:none;display:block;position:static;width:88%;margin:0;align-self:center}
+@media (max-width:768px){.hlavicka{position:static}}

@@ -117,6 +117,15 @@
   if (pozadovane.length) { zapnute.clear(); pozadovane.forEach((x) => zapnute.add(x)); }
   let vybrany = null, hledany = '', archiv = false, ravelryDatum = null, beraniDatum = null;
 
+  /* ---------- hlavička: když je menu pod názvem, přilepí se jen řádek s menu ---------- */
+  const elHlavicka = document.querySelector('.hlavicka');
+  const prilepHlavicku = () => {
+    const menu = elHlavicka.querySelector('.menu'), znacka = elHlavicka.querySelector('.znacka');
+    const podNazvem = menu.offsetTop >= znacka.offsetTop + znacka.offsetHeight;
+    elHlavicka.style.setProperty('--hlavicka-top', podNazvem ? `${8 - menu.offsetTop}px` : '0px');
+  };
+  if (elHlavicka && !vlozeni) new ResizeObserver(prilepHlavicku).observe(elHlavicka);
+
   /* ---------- mapa ---------- */
   const CESKO = L.latLngBounds([48.55, 12.09], [51.06, 18.86]);
   const CESKO_SLOVENSKO = L.latLngBounds([47.73, 12.09], [51.06, 22.57]);
