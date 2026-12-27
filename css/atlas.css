@@ -554,13 +554,11 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
 @media (min-width:1301px){.lista-filtry::before{display:none}}
 @media (max-width:1300px){#lista-eshopy .lista-vyber{display:none}}
 @media (max-width:1240px){
-  #lista-eshopy .lista-radek{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
   #lista-eshopy .lista-radek>*{margin-left:0;padding-right:28px}}
 @media (max-width:900px){.lista .lista-nazev,.lista .lista-vyber,.lista-siroko{display:none}
   .lista .lista-kde::before{display:none}
   .lista-uzko{display:inline}
   .lista.otevrena .lista-filtry{display:flex;flex-direction:column}.lista-filtry .prepinac{order:1;align-self:flex-start}
-  .lista-radek{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
   .lista-radek>*{margin-left:0;padding-right:28px}
   /* na mobilu větší písmo a tlačítka, ať se dobře čtou a trefují prstem */
   .lista-in{height:54px;font-size:15px}#seznam-akci>*,#seznam-eshopu>*{scroll-margin-top:54px}
@@ -590,3 +588,15 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
 @media (max-width:768px){.akce h3 a{padding:8px 0}}
 @media (min-width:901px){.akce-obsah .druh~.popis{padding-top:1px}}
 .eshop h3{line-height:1.3;margin-top:-1.7px}
+
+/* ---------- řádek tlačítek, který jde posunout: šipka na kraji a zeslabení na obou stranách ---------- */
+.lista-radek,#eshop-sortiment{-webkit-mask-image:none;mask-image:none}
+.ma-dalsi,.ma-predchozi,#eshop-sortiment.ma-dalsi,#eshop-sortiment.ma-predchozi{-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--zleva,0px),#000 var(--zprava,100%),transparent var(--konec,100%));mask-image:linear-gradient(90deg,transparent,#000 var(--zleva,0px),#000 var(--zprava,100%),transparent var(--konec,100%))}
+.ma-dalsi{--zprava:calc(100% - 56px);--konec:calc(100% - 28px)}
+.ma-predchozi{--zleva:24px}
+.lista-radek>*{padding-right:0!important}
+.posun-dal{flex:none;width:32px;height:42px;margin-left:-38px;padding:0;border:0;background:none;color:var(--inkoust);cursor:pointer;position:relative;z-index:1;display:grid;place-items:center}
+.posun-dal[hidden],.lista-radek .posun-dal{display:none}
+.posun-dal::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:translateX(-2px) rotate(45deg)}
+@media (max-width:900px){#eshop-radek-1{position:relative}#eshop-radek-1>.posun-dal{position:absolute;right:-6px;top:2px;margin:0}}
+@media (max-width:900px){#eshop-sortiment.ma-dalsi{--zprava:calc(100% - 72px);--konec:calc(100% - 44px)}}
