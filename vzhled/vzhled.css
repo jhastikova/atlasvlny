@@ -27,7 +27,7 @@
 .m-kolo{border:1px solid var(--linka)}
 .m-klubko svg{width:78%;height:78%}
 .m-klubko circle{fill:var(--akcent)}
-.m-klubko path{stroke:var(--inkoust);stroke-width:1.6;fill:none;stroke-linecap:round}
+.m-klubko path{stroke:var(--inkoust);stroke-width:1.2;fill:none;stroke-linecap:round}
 .m-slova{grid-column:span 3;place-items:end start!important;font-weight:600;font-size:clamp(20px,2.7vw,38px);letter-spacing:-.035em;line-height:1.1}
 
 .v-barvy{display:grid;grid-template-columns:repeat(9,1fr);gap:16px}
