@@ -506,3 +506,16 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
 /* ---------- na úzkém displeji zůstává při posouvání nahoře jen řádek s menu (výšku počítá js) ---------- */
 .hlavicka{top:var(--hlavicka-top,0px)}
 @media (max-width:768px){html{scroll-padding-top:64px}}
+
+/* ---------- dlouhé seznamy: nízká lišta sekce pod hlavičkou, ukazuje se až po odjetí filtrů ---------- */
+.lista{position:sticky;top:var(--lista-top,78px);height:0;z-index:900}
+.lista-in{position:absolute;inset:0 calc(-1*max(3vw,14px)) auto;height:42px;padding:0 max(3vw,14px);display:flex;align-items:center;gap:8px 14px;background:#fff;font-size:15px;white-space:nowrap;visibility:hidden}
+.lista-in::after{content:"";position:absolute;inset:auto max(3vw,14px) 0;height:1px;background:var(--inkoust)}
+.lista.je .lista-in{visibility:visible}
+.lista strong{font-weight:600}
+.lista-kde{font-weight:600}
+.lista-kde:not(:empty)::before{content:"";display:inline-block;width:1px;height:16px;background:#b4babc;margin-right:14px;vertical-align:-2px}
+.lista-vyber{color:var(--sedy);overflow:hidden;text-overflow:ellipsis}
+.lista a{margin-left:auto;color:var(--inkoust);padding:10px 0}
+#seznam-akci>*,#seznam-eshopu>*{scroll-margin-top:42px}
+@media (max-width:600px){.lista-in{font-size:14px;gap:10px}.lista-kde:not(:empty)::before{margin-right:10px}}

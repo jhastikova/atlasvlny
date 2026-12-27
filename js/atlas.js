@@ -123,8 +123,37 @@
     const menu = elHlavicka.querySelector('.menu'), znacka = elHlavicka.querySelector('.znacka');
     const podNazvem = menu.offsetTop >= znacka.offsetTop + znacka.offsetHeight;
     elHlavicka.style.setProperty('--hlavicka-top', podNazvem ? `${8 - menu.offsetTop}px` : '0px');
+    document.documentElement.style.setProperty('--lista-top', `${elHlavicka.offsetHeight - (podNazvem ? menu.offsetTop - 8 : 0) - 1}px`);
   };
-  if (elHlavicka && !vlozeni) new ResizeObserver(prilepHlavicku).observe(elHlavicka);
+  /* ---------- lišta dlouhého seznamu: v kalendáři ukazuje měsíc, u e-shopů písmeno ---------- */
+  const LISTY = [
+    { id: 'akce', seznam: 'seznam-akci', znacky: '.mesic', vyber: () => [
+      document.querySelector('#tab-archiv[aria-selected=true]') ? 'Archiv' : '',
+      document.querySelector('#filtr-druhu [aria-pressed=true]')?.textContent.trim() || ''].filter((t) => t && t !== 'Vše').join(', ') },
+    { id: 'eshopy', seznam: 'seznam-eshopu', znacky: '.eshop-pismeno:not(:empty)', vyber: () => document.getElementById('eshop-pocet').textContent },
+  ];
+  const obnovListy = () => {
+    const okraj = elHlavicka.getBoundingClientRect().bottom;
+    LISTY.forEach((l) => {
+      const lista = document.getElementById(`lista-${l.id}`), seznam = document.getElementById(l.seznam);
+      const r = seznam.getBoundingClientRect();
+      const je = r.top < okraj && r.bottom > okraj + 90;
+      lista.classList.toggle('je', je);
+      if (!je) return;
+      let kde = '';
+      for (const el of seznam.querySelectorAll(l.znacky)) { if (el.getBoundingClientRect().top > okraj + 60) break; kde = el.textContent; }
+      const [elKde, elVyber] = [lista.querySelector('.lista-kde'), lista.querySelector('.lista-vyber')];
+      const vyber = l.vyber();
+      if (elKde.textContent !== kde) elKde.textContent = kde;
+      if (elVyber.textContent !== vyber) elVyber.textContent = vyber;
+    });
+  };
+  if (elHlavicka && !vlozeni) {
+    new ResizeObserver(() => { prilepHlavicku(); obnovListy(); }).observe(elHlavicka);
+    let ceka = false;
+    addEventListener('scroll', () => { if (!ceka) { ceka = true; requestAnimationFrame(() => { ceka = false; obnovListy(); }); } }, { passive: true });
+    new ResizeObserver(obnovListy).observe(document.querySelector('main'));
+  }
 
   /* ---------- mapa ---------- */
   const CESKO = L.latLngBounds([48.55, 12.09], [51.06, 18.86]);
