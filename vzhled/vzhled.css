@@ -40,7 +40,7 @@
 .v-pismo>div{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:baseline;border-top:1px solid var(--linka);padding:16px 0}
 .v-pismo small{color:var(--sedy);font-size:14px}
 .v-pismo p{margin:0}
-.v-ikony{display:grid;grid-template-columns:repeat(7,1fr);gap:16px}
+.v-ikony{display:grid;grid-template-columns:repeat(9,1fr);gap:16px}
 .v-ikony svg{display:block;width:72px;height:72px;margin-left:-8px;fill:none;stroke:var(--inkoust);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
 .v-ikony span{font-size:14px;color:var(--sedy)}
 .v-znacky{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
