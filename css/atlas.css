@@ -702,3 +702,15 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
 @media (min-width:769px) and (max-width:1170px){.kopecek{display:none}}
 /* Pojistka: od 851 px se hlavička nikdy nezalomí, v úzkém místě ustoupí kopeček */
 @media (min-width:851px){.hlavicka-in{flex-wrap:nowrap}.znacka,.menu{flex:none}.kopecek{flex:0 1 auto;min-width:0}}
+
+/* O atlasu: kdo ho dělá a kontakt */
+.kdo{display:grid;grid-template-columns:128px minmax(0,1fr);gap:0 28px;align-items:start;max-width:760px;margin:32px 0 28px}
+.kdo img{width:128px;height:128px;border-radius:50%;object-fit:cover}
+.kdo h3{font-size:20px;margin:0 0 4px}
+.kdo p{margin:0 0 18px}
+.kdo p:last-child{margin:0}
+.kdo a{overflow-wrap:anywhere}
+@media (max-width:600px){.kdo{grid-template-columns:80px minmax(0,1fr);gap:0 16px}.kdo img{width:80px;height:80px}}
+.tipy{max-width:760px;margin:0 0 32px}
+.tipy h3{font-size:20px;margin:0 0 4px}
+.tipy p{margin:0 0 14px}
