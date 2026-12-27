@@ -7,6 +7,7 @@ Kód webu kvůli tomu nikdy měnit nemusíš.
 |---|---|
 | `data/mista.csv` | chovatelé, přadlenky, přádelny, barvíři, tkaní, obchody |
 | `data/akce.csv` | kalendář akcí |
+| `data/aktuality.csv` | krátké zprávy v sekci Aktuality |
 | `data/eshopy.csv` | seznam e-shopů (není na mapě) |
 | `data/ravelry.csv` | počty profilů na Ravelry podle obcí |
 
@@ -46,6 +47,19 @@ ve tvaru `49.21122;16.58471` a tlačítkem Zkopírovat. Vlož je do řádku na m
 - `web` – odkaz na web nebo Facebook, začíná `https://`
 - `zdroj` – odkud údaj máme
 - `overeno` – datum ověření
+
+## aktuality.csv – sloupce
+
+- `id` – krátký název bez diakritiky, u každé zprávy jiný
+- `datum` – kdy zpráva přibyla, např. `2026-12-27`. Nejnovější je na webu první, při stejném datu rozhoduje pořadí v souboru.
+- `rubrika` – Svět, Lidé, Materiál, Tip nebo Kam
+- `nadpis` – krátký, ať se vejde na dva řádky
+- `text` – dvě až tři věty. Tvrzení výrobce uvést jako „podle výrobce“.
+- `odkaz`, `zdroj` – adresa zdroje (povinná) a jeho název; u cizího článku i jazyk, např. `Garland, anglicky`
+- `odkaz2`, `zdroj2` – nepovinný druhý zdroj
+- `plati_do` – nepovinné; po tomto dni zpráva sama zmizí (třeba pozvánka na festival)
+
+Středník uvnitř textu dát jen tehdy, když je celý text v uvozovkách. Na počítači je vidět šest nejnovějších zpráv, na telefonu tři, starší se ukážou tlačítkem „Další zprávy“.
 
 ## akce.csv – sloupce
 
