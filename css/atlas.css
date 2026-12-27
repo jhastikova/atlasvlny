@@ -8,7 +8,7 @@
 @font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url(../vendor/pisma/schibsted-grotesk-latin-wght-normal.woff2) format('woff2');unicode-range:U+D,U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+1FA-1FB,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+30A,U+323,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
 :root{
   --krem:#ffffff; --krem2:#f1f4f4; --papir:#ffffff;
-  --zelena:#1b1d1e; --zelena2:#1b1d1e; --cihla:#b8443a; --akcent:#86b4c9;
+  --zelena:#1b1d1e; --zelena2:#1b1d1e; --cihla:#b8443a; --akcent:#86b4c9; --odkaz:#2f6580;
   --inkoust:#1b1d1e; --sedy:#5c6265; --linka:#d9dedf;
   /* barvy podle přírodních barviv: kručinka s borytem, kampeška, indigo, mořena, cibule, boryt, rezeda, ořech; berani = nebarvená šedá vlna */
   --k-chov:#879c66; --k-predeni:#957fa8; --k-barveni:#5c86ad; --k-obchod:#c56e60; --k-ravelry:#d99560; --k-akce:#8dbacb; --k-eshop:#e0cc7c; --k-eshop2:#ffffff; --k-berani:#bdbbb5; --k-tkani:#d6b84c; --k-pradelna:#9c8266;
@@ -21,8 +21,8 @@ body{margin:0;background:var(--krem);color:var(--inkoust);font:16px/1.5 'Schibst
 h1,h2,h3,.znacka strong{font-family:inherit;font-weight:600;letter-spacing:-.005em;line-height:1.1;text-wrap:balance}
 h2{font-family:var(--nadpis);font-weight:400;letter-spacing:-.02em;font-size:clamp(32px,3.6vw,46px);margin:0 0 .4em;color:var(--zelena)}
 a{color:var(--zelena)}
-a:hover{color:var(--cihla)}
-:focus-visible{outline:3px solid var(--cihla);outline-offset:2px}
+a:hover{color:var(--odkaz)}
+:focus-visible{outline:3px solid var(--odkaz);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 
@@ -81,7 +81,7 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .panel dt{color:var(--sedy)}
 .panel dd{margin:0}
 .zpet{background:none;border:0;padding:8px 0;font:inherit;font-size:15px;color:var(--zelena);cursor:pointer;min-height:44px}
-.zpet:hover{color:var(--cihla)}
+.zpet:hover{color:var(--odkaz)}
 .stitky{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .stitek{background:var(--krem2);border-radius:2px;padding:3px 10px;font-size:13px}
 .vyber-znacek{position:relative;width:320px;max-width:100%}
@@ -159,7 +159,7 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .kod code{color:inherit}
 .akce-radek{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .tlacitko{font:inherit;background:var(--inkoust);color:#fff;border:0;border-radius:2px;padding:10px 18px;min-height:44px;cursor:pointer}
-.tlacitko:hover{background:var(--cihla)}
+.tlacitko:hover{background:var(--odkaz)}
 .pozn{font-size:14px;color:var(--sedy)}
 .paticka{text-align:center;padding:24px 14px 36px;color:var(--sedy);font-size:14px}
 .paticka p{margin:.3em 0}
@@ -205,7 +205,7 @@ body.vlozeni .mapa-platno{height:100%;min-height:0;border:0;border-radius:0}
 body.vlozeni .panel{position:absolute;z-index:800;left:10px;bottom:10px;width:min(340px,calc(100% - 20px));height:auto;max-height:60%;min-height:0;box-shadow:0 6px 24px rgba(38,48,42,.25)}
 body.vlozeni .panel:empty{display:none}
 .vlastni-odkaz{position:absolute;z-index:800;right:10px;top:10px;background:var(--inkoust);color:#fff;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:2px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.vlastni-odkaz:hover{color:#fff;background:var(--cihla)}
+.vlastni-odkaz:hover{color:#fff;background:var(--odkaz)}
 .leaflet-control-attribution a{color:var(--sedy)}
 #akce{background:var(--papir);border-top:1px solid var(--linka)}
 #akce .uvod{color:var(--sedy)}
@@ -668,9 +668,9 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
 .aktualita .zdroj{display:flex;flex-wrap:wrap;gap:0 12px;margin:0;font-size:15px;color:var(--sedy)}
 .aktualita .zdroj b{font-weight:400;color:var(--inkoust)}
 .aktualita .zdroj a{color:var(--sedy);text-underline-offset:3px}
-.aktualita .zdroj a:hover{color:var(--cihla)}
+.aktualita .zdroj a:hover{color:var(--odkaz)}
 .aktualita .do-atlasu{display:inline-block;color:var(--sedy);text-underline-offset:3px}
-.aktualita .do-atlasu:hover{color:var(--cihla)}
+.aktualita .do-atlasu:hover{color:var(--odkaz)}
 .dalsi-aktuality{display:block;min-height:44px;margin-top:12px;padding:0 20px;border:1px solid #848d90;border-radius:2px;background:var(--papir);color:var(--inkoust);font:inherit;font-size:15px;cursor:pointer}
 .dalsi-aktuality:hover{border-color:var(--inkoust)}
 .dalsi-aktuality[hidden]{display:none}
