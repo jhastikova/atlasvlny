@@ -2,7 +2,7 @@
 
 Nápady a úkoly, které ještě čekají na data nebo na rozhodnutí.
 
-- **Tkaní** – kategorie na mapě je hotová (žlutá `#d9b83f`), zatím jen Šumavská dílna. Další tkadleny a dílny dodá Jana.
+- **Tkaní** – kategorie na mapě je hotová (žlutá `#d6b84c`), zatím jen Šumavská dílna. Další tkadleny a dílny dodá Jana.
 - **Plemena ovcí u e-shopů** – u přízí, česanců a rouna uvádět plemeno (např. valaška, shetlandská ovce) a filtrovat podle něj, stejně jako u chovatelů na mapě.
 - **Další chovatelé shetlandů** (seznam na shetlandskaovce.cz/chovatele-so/), bez webu nebo bez nabídky vlny: Farma Mrákotice (Sedlec-Prčice), Spolek Krásná Světlá (Lhota pod Hořičkami, svetlaovecka.org nejde), Farma Lysá nad Labem, Toušeňská zahrada (Lázně Toušeň, jen med). Ověřit, jestli prodávají rouno.
   - **Přehled plemenných beranů SCHOK k 31. 12. 2025** (zdroj: https://schok.cz/ovce/registr-plemeniku/ ; stažený soubor uložený mimo repozitář v projektových souborech, protože obsahuje jména, adresy a telefony soukromých chovatelů – do Atlasu z něj nic osobního bez souhlasu nedávat). 6 130 beranů, 2 141 hospodářství. Počet chovů u vlnařsky zajímavých plemen: shetlandská 16, valašská 77, šedá vřesová 82, šumavská 45, romney 96, zwartbles 160, jacob 8, ouessantská 85, romanovská 86, kerry hill 34, merinolandschaf 33. Využití: oslovit chovatele vlnařských plemen, jestli prodávají rouno, a se souhlasem je dát na mapu (jen obec).
@@ -18,4 +18,4 @@ Nápady a úkoly, které ještě čekají na data nebo na rozhodnutí.
 
 ## Barvy, které už web používá
 
-Podle přírodních barviv: chov `#6f8a4a`, předení `#7a5f8a`, barvení `#2f5a86`, tkaní `#d9b83f`, obchody `#b8443a`, Ravelry `#d98545`, akce `#86b4c9`, e-shopy `#eedb93`, chovy beranů `#cbc9c4`, přádelny `#80654c`.
+Barvy podle přírodních barviv, jen jako malé vzorky: chov `#879c66`, předení `#957fa8`, barvení `#5c86ad`, tkaní `#d6b84c`, obchody `#c56e60`, Ravelry `#d99560`, akce `#8dbacb`, chovy beranů `#bdbbb5`, přádelny `#9c8266`. Plochy zůstávají bílé.

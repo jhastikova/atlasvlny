@@ -123,7 +123,11 @@
   let POHLED = CESKO;
   const mapa = L.map('mapa-platno', { zoomSnap: 0.25, minZoom: 5, maxZoom: 18, maxBounds: CESKO_SLOVENSKO.pad(0.4), scrollWheelZoom: !vlozeni });
   const elMapa = document.getElementById('mapa-platno');
+  /* Z dálky jsou značky malé barevné vzorky, od přiblížení 8,5 mají ikony. */
+  const velikostZnacek = () => elMapa.classList.toggle('mapa-oddalena', mapa.getZoom() < 8.5);
+  mapa.on('zoomend', velikostZnacek);
   mapa.setView([49.8, 15.47], 7);
+  velikostZnacek();
   const uvodniPohled = () => { mapa.invalidateSize(); mapa.fitBounds(POHLED, { padding: [8, 8], animate: false }); };
   if (elMapa.clientWidth && elMapa.clientHeight) uvodniPohled();
   else {

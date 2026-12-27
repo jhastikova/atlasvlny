@@ -13,8 +13,7 @@
   --zelena:#1b1d1e; --zelena2:#1b1d1e; --cihla:#b8443a; --akcent:#86b4c9;
   --inkoust:#1b1d1e; --sedy:#5c6265; --linka:#d9dedf;
   /* barvy podle přírodních barviv: kručinka s borytem, kampeška, indigo, mořena, cibule, boryt, rezeda, ořech; berani = nebarvená šedá vlna */
-  --k-chov:#6f8a4a; --k-predeni:#7a5f8a; --k-barveni:#2f5a86; --k-obchod:#b8443a; --k-ravelry:#d98545; --k-akce:#86b4c9; --k-eshop:#eedb93; --k-eshop2:#ffffff; --k-berani:#cbc9c4; --k-tkani:#d9b83f; --k-pradelna:#80654c;
-  --nit:repeating-linear-gradient(0deg,rgba(255,255,255,.17) 0 1px,transparent 1px 3px,rgba(0,0,0,.09) 3px 4px);
+  --k-chov:#879c66; --k-predeni:#957fa8; --k-barveni:#5c86ad; --k-obchod:#c56e60; --k-ravelry:#d99560; --k-akce:#8dbacb; --k-eshop:#e0cc7c; --k-eshop2:#ffffff; --k-berani:#bdbbb5; --k-tkani:#d6b84c; --k-pradelna:#9c8266;
   --nadpis:'Newsreader',Georgia,'Times New Roman',serif;
   color-scheme:light;
 }
@@ -62,11 +61,10 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .pole input,.pole select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:2px;border:1px solid #aeb6b8;background:var(--papir);color:var(--inkoust);width:240px;max-width:100%}
 
 /* ikony */
-.ikona{display:inline-grid;place-items:center;border-radius:2px;color:#fff;flex:none}
-.k-tkani,.k-akce,.k-berani,.k-ravelry{color:var(--inkoust)}
+.ikona{display:inline-grid;place-items:center;border-radius:2px;color:var(--inkoust);flex:none}
 .ikona svg{width:66%;height:66%;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
-.k-chov{background:var(--nit) var(--k-chov)}.k-predeni{background:var(--nit) var(--k-predeni)}.k-barveni{background:var(--nit) var(--k-barveni)}.k-tkani{background:var(--nit) var(--k-tkani)}.k-pradelna{background:var(--nit) var(--k-pradelna)}
-.k-obchod{background:var(--nit) var(--k-obchod)}.k-ravelry{background:var(--nit) var(--k-ravelry)}.k-akce{background:var(--nit) var(--k-akce)}.k-berani{background:var(--nit) var(--k-berani)}
+.k-chov{background:var(--k-chov)}.k-predeni{background:var(--k-predeni)}.k-barveni{background:var(--k-barveni)}.k-tkani{background:var(--k-tkani)}.k-pradelna{background:var(--k-pradelna)}
+.k-obchod{background:var(--k-obchod)}.k-ravelry{background:var(--k-ravelry)}.k-akce{background:var(--k-akce)}.k-berani{background:var(--k-berani)}
 
 /* mapa a panel */
 .mapa-mrizka{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:stretch}
@@ -265,12 +263,10 @@ table.doba tr.dnes th,table.doba tr.dnes td{font-weight:600;color:var(--inkoust)
 .eshop h3 a{color:var(--inkoust)}
 .eshop .kde{color:var(--sedy);font-size:14px;margin:0 0 6px}
 .eshop p{margin:0 0 8px;font-size:15px}
-.stitky{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto!important}
-.stitky span{font-size:13px;background:var(--k-eshop);border-radius:2px;padding:2px 10px}
+.stitky{display:flex;flex-wrap:wrap;gap:6px}
+.stitky span{font-size:13px;border:1px solid var(--linka);border-radius:2px;padding:2px 10px}
 .znacky-eshopu{font-size:13px;color:var(--sedy);margin:6px 0 0}
 .znacky-eshopu strong{color:var(--inkoust);font-weight:600}
-#eshopy h2::before{content:"";display:inline-block;width:.62em;height:.62em;background:var(--nit) var(--k-eshop);margin-right:.35em;vertical-align:-.02em}
-.menu a[href="#eshopy"],.menu a[href="#eshopy"]:hover{background:var(--k-eshop)}
 
 .druh{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.02em;border-radius:2px;padding:2px 8px;margin:0 0 4px;background:var(--krem2);color:var(--inkoust)}
 .akce .druh{display:table}
@@ -296,3 +292,59 @@ table.doba tr.dnes th,table.doba tr.dnes td{font-weight:600;color:var(--inkoust)
 .srdce svg,.chip-oblibene svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 .srdce[aria-pressed="true"] svg,.chip-oblibene[aria-pressed="true"] svg{fill:var(--k-obchod);stroke:var(--k-obchod)}
 .chip-oblibene{padding-left:12px;padding-right:12px}
+
+/* ---------- vzorník: karta kategorií, zarovnaná s mapou ---------- */
+@media (min-width:901px){
+  body:not(.vlozeni) .ovladani{display:block;margin-bottom:24px}
+  body:not(.vlozeni) #filtry{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
+  body:not(.vlozeni) #filtry .filtry-zlom{display:none}
+  body:not(.vlozeni) #filtry .chip{display:grid;grid-template-rows:24px 1fr;align-items:start;gap:10px 0;padding:12px;min-height:92px;border-color:var(--linka);line-height:1.2;text-align:left;white-space:normal}
+  body:not(.vlozeni) #filtry .chip .ikona{grid-area:1/1;width:100%;height:24px}
+  body:not(.vlozeni) #filtry .chip>span:not(.ikona):not(.pocet){grid-area:2/1;font-weight:600}
+  body:not(.vlozeni) #filtry .chip .pocet{grid-area:1/1;align-self:center;padding-left:24px;font-size:14px}
+  body:not(.vlozeni) .hledani{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+  body:not(.vlozeni) .hledani .pole input,body:not(.vlozeni) .hledani .vyber-znacek{width:100%}
+  body:not(.vlozeni) .panel{border:0;padding:0 8px 0 0}
+  body:not(.vlozeni) .mapa-mrizka{gap:32px}
+}
+/* z dálky jen malé barevné vzorky, ikony se ukážou po přiblížení */
+.mapa-oddalena .spendlik:not(:has(.k-ravelry)):not(.vybrany){width:28px!important;height:28px!important;margin:-14px 0 0 -14px!important;display:grid!important;place-items:center}
+.mapa-oddalena .spendlik:not(:has(.k-ravelry)):not(.vybrany) .ikona{width:15px;height:15px;margin:0;border:1px solid #fff;border-radius:1px;box-shadow:0 0 0 .5px rgba(27,29,30,.55)}
+.mapa-oddalena .spendlik:not(:has(.k-ravelry)):not(.vybrany) .ikona svg{display:none}
+.mapa-oddalena .spendlik.spendlik-maly:not(.vybrany) .ikona{width:8px;height:8px}
+.mapa-oddalena .spendlik:not(:has(.k-ravelry)):not(.vybrany):hover .ikona{width:20px;height:20px}
+
+/* ---------- barva jen jako akcent: malý vzorek vedle linkové ikony ---------- */
+.chip .ikona,.seznam .ikona,.panel .kat .ikona{background-color:transparent;background-image:linear-gradient(var(--barva),var(--barva));background-size:14px 14px;background-position:0 50%;background-repeat:no-repeat;border-radius:0;justify-items:end;color:inherit}
+.chip .ikona,body.vlozeni .chip .ikona{width:44px;height:24px}
+.chip .ikona svg,.seznam .ikona svg,.panel .kat .ikona svg{width:24px;height:24px}
+.seznam .ikona,.panel .kat .ikona{width:44px!important;height:24px!important}
+.chip:not(.chip-vse):not(.chip-oblibene){padding-left:12px}
+.chip[aria-pressed=true]{background:var(--krem2);color:var(--inkoust);border-color:var(--inkoust);box-shadow:inset 0 0 0 1px var(--inkoust)}
+.chip[aria-pressed=true] .pocet{color:var(--sedy)}
+.k-chov{--barva:var(--k-chov)}.k-predeni{--barva:var(--k-predeni)}.k-barveni{--barva:var(--k-barveni)}.k-obchod{--barva:var(--k-obchod)}.k-ravelry{--barva:var(--k-ravelry)}.k-akce{--barva:var(--k-akce)}.k-berani{--barva:var(--k-berani)}.k-tkani{--barva:var(--k-tkani)}.k-pradelna{--barva:var(--k-pradelna)}
+
+/* ---------- čistá sazba: spojená mřížka, větší písmo, štítky bez výplně ---------- */
+h2{font-size:clamp(30px,3vw,40px)}
+.znacka svg{width:44px;height:44px;flex:none}
+.znacka svg circle{fill:var(--akcent)}
+.znacka svg path{stroke:var(--inkoust);stroke-width:1.8;fill:none;stroke-linecap:round}
+.probiha{background:none;border:1px solid var(--k-akce)}
+.stitek:not(.stitek-vybrany){background:none;border:1px solid var(--linka)}
+.druh,.datum span{background:none;padding:0;font-size:14px;font-weight:400;letter-spacing:0;color:var(--sedy)}
+.datum span:has(br){padding:0}
+.druh::before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;background:var(--barva,var(--linka))}
+.druh-kurz{--barva:var(--k-obchod)}.druh-vystava{--barva:var(--k-predeni)}.druh-trh{--barva:var(--k-tkani)}.druh-setkani{--barva:var(--k-akce)}
+.filtr-druhu button[aria-pressed=true],.prepinac button[aria-pressed=true],.prepinac button[aria-selected=true]{background:var(--krem2);color:var(--inkoust);box-shadow:inset 0 0 0 1px var(--inkoust)}
+@media (min-width:901px){
+  .znacka strong{font-size:40px}
+  body:not(.vlozeni) .ovladani{margin-top:12px}
+  body:not(.vlozeni) #filtry{gap:0;border:1px solid var(--linka)}
+  body:not(.vlozeni) #filtry .chip{border:0;border-radius:0;min-height:88px;font-size:15px}
+  body:not(.vlozeni) #filtry .chip+.chip,body:not(.vlozeni) #filtry .filtry-zlom+.chip{border-left:1px solid var(--linka)}
+  body:not(.vlozeni) #filtry .chip:hover{background:var(--krem2)}
+  body:not(.vlozeni) .hledani{gap:0;margin-top:0;border:1px solid var(--linka);border-top:0}
+  body:not(.vlozeni) .hledani .pole input,body:not(.vlozeni) .hledani .vyber-znacek summary{border:0;border-radius:0;height:48px}
+  body:not(.vlozeni) .hledani .vyber-znacek{border-left:1px solid var(--linka)}
+}
+@media (max-width:900px){.znacka{align-items:flex-start}.znacka svg{width:36px;height:36px}.znacka strong{font-size:34px}}
