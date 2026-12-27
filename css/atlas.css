@@ -469,6 +469,7 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
   .akce-obsah{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:48px;grid-template-rows:auto auto auto 1fr;align-items:start}
   .akce-obsah>*{grid-column:1}
   .akce-obsah .popis{grid-column:2;grid-row:1/span 4;margin:0}
+  .akce-obsah .druh~.popis{grid-row:2/span 3;padding-top:3px}
 }
 
 /* ---------- hlavička je bez linky, kopeček stojí na řádku s popiskem (na telefonu na řádku menu) ---------- */
