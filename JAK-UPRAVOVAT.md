@@ -54,7 +54,7 @@ ve tvaru `49.21122;16.58471` a tlačítkem Zkopírovat. Vlož je do řádku na m
 - `datum` – kdy zpráva přibyla, např. `2026-12-27`. Nejnovější je na webu první, při stejném datu rozhoduje pořadí v souboru.
 - `rubrika` – Svět, Lidé, Materiál, Tip nebo Kam
 - `nadpis` – krátký, ať se vejde na dva řádky
-- `text` – dvě až tři věty. Tvrzení výrobce uvést jako „podle výrobce“.
+- `text` – jedna až dvě krátké věty, nejvýš asi 100 znaků. Je vidět pořád, nadpis vede rovnou na `odkaz`. Tvrzení výrobce uvést jako „podle výrobce“.
 - Zdroj je český, výjimečně anglický, a článek není starší než asi dva měsíce.
 - `odkaz`, `zdroj` – adresa zdroje (povinná) a jeho název; u cizího článku i jazyk, např. `Garland, anglicky`
 - `odkaz2`, `zdroj2` – původní zdroj (muzeum, instituce, pořadatel), pokud `odkaz` vede na článek o něm
