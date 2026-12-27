@@ -165,7 +165,6 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .paticka p{margin:.3em 0}
 
 @media (max-width:600px){
-  .hlavicka{position:static}
   .mapa-platno{height:50vh;min-height:320px}
   .znacka strong{font-size:38px}
   .znacka small{font-size:15px;line-height:1.35}
@@ -364,7 +363,6 @@ html{scroll-padding-top:84px}
 }
 @media (max-width:600px){
   .mapa-sekce{padding-top:16px}
-  html{scroll-padding-top:12px}
 }
 
 /* značky na mapě: ikona je vždy vidět, barva pod ní je zesvětlená, aby byla kresba čitelná */
@@ -504,3 +502,7 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
 }
 @media (max-width:900px){body:not(.vlozeni) .seznam:not(.rozbaleny){max-height:none;overflow:visible}}
 @media (max-width:345px){.kopecek{display:none}}
+
+/* ---------- na úzkém displeji zůstává při posouvání nahoře jen řádek s menu (výšku počítá js) ---------- */
+.hlavicka{top:var(--hlavicka-top,0px)}
+@media (max-width:768px){html{scroll-padding-top:64px}}
