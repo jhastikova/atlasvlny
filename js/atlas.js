@@ -15,12 +15,12 @@
   const IKONY = {
     chov: '<svg viewBox="0 0 24 24"><path d="M7.6 14.6a2.1 2.1 0 0 1-.4-4 2.3 2.3 0 0 1 3.3-2.3 2.5 2.5 0 0 1 4.3-.1 2.3 2.3 0 0 1 3.5 2 2.1 2.1 0 0 1-.4 4.2 2.2 2.2 0 0 1-3.2.9 2.4 2.4 0 0 1-3.9-.1 2.2 2.2 0 0 1-3.2-.6z"/><ellipse cx="5.6" cy="11.6" rx="1.7" ry="2.3" transform="rotate(-20 5.6 11.6)"/><path d="M4.6 9.8l-1.3-.6"/><path d="M10 15.6v3M15 15.6v3"/></svg>',
     predeni: '<svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><circle cx="12" cy="10" r="1"/><path d="M12 4v12M6.8 7l10.4 6M17.2 7L6.8 13"/><path d="M9 15.3L7 20.5M15 15.3l2 5.2M6 20.5h12"/></svg>',
-    pradelna: '<svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><circle cx="12" cy="10" r="1"/><path d="M12 4v12M6.8 7l10.4 6M17.2 7L6.8 13"/><path d="M9 15.3L7 20.5M15 15.3l2 5.2M6 20.5h12"/></svg>',
+    pradelna: '<svg viewBox="0 0 24 24"><rect x="5.5" y="3.8" width="13" height="2.8" rx="1.2"/><rect x="5.5" y="17.4" width="13" height="2.8" rx="1.2"/><path d="M8 6.6v10.8M16 6.6v10.8M8 10.6l8-2M8 13.6l8-2M8 16.4l8-1.9"/></svg>',
     barveni: '<svg viewBox="0 0 24 24"><path d="M12 3.5c3.2 4 5.5 7 5.5 9.9a5.5 5.5 0 0 1-11 0c0-2.9 2.3-5.9 5.5-9.9z"/><path d="M8.5 13.5c1.2-.8 2.3-.8 3.5 0s2.3.8 3.5 0"/></svg>',
     tkani: '<svg viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="15" rx="1.5"/><path d="M8.5 4.5v15M12 4.5v15M15.5 4.5v15"/><path d="M5 8.5h3.5M12 8.5h3.5M8.5 12h3.5M15.5 12H19M5 15.5h3.5M12 15.5h3.5"/></svg>',
     obchod: '<svg viewBox="0 0 24 24"><path d="M5 10h14l-1.1 9.2a1 1 0 0 1-1 .8H7.1a1 1 0 0 1-1-.8z"/><path d="M9 10V8a3 3 0 0 1 6 0v2"/><circle cx="12" cy="15" r="2.2"/><path d="M10.2 14.2c1 .3 2.4 1 3.4 2"/></svg>',
     ravelry: '<svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="6.3"/><path d="M4.2 11.8c3.2-.4 7.3 1 10.3 4.3M4 15.3c2.9-.6 6.5.4 8.4 3.6M7.3 8.4c2.9 1.5 5.3 4.8 6 9.6"/><path d="M13.2 9.2L20 3.5"/><circle cx="20.3" cy="3.3" r=".9"/></svg>',
-    berani: '<svg viewBox="0 0 24 24"><path d="M7.6 14.6a2.1 2.1 0 0 1-.4-4 2.3 2.3 0 0 1 3.3-2.3 2.5 2.5 0 0 1 4.3-.1 2.3 2.3 0 0 1 3.5 2 2.1 2.1 0 0 1-.4 4.2 2.2 2.2 0 0 1-3.2.9 2.4 2.4 0 0 1-3.9-.1 2.2 2.2 0 0 1-3.2-.6z"/><ellipse cx="5.6" cy="11.6" rx="1.7" ry="2.3" transform="rotate(-20 5.6 11.6)"/><path d="M4.6 9.8l-1.3-.6"/><path d="M10 15.6v3M15 15.6v3"/></svg>',
+    berani: '<svg viewBox="0 0 24 24"><path d="M9 9.6c0 5 1 9 3 10.4 2-1.4 3-5.4 3-10.4-1.7-1.5-4.3-1.5-6 0z"/><path d="M9.2 9.4C8.2 4.8 2.9 5.2 2.8 10c-.1 4 4.8 4.8 5.2 1.8.2-1.5-1.6-2.2-2.4-1.1"/><path d="M14.8 9.4c1-4.6 6.3-4.2 6.4.6.1 4-4.8 4.8-5.2 1.8-.2-1.5 1.6-2.2 2.4-1.1"/></svg>',
     akce: '<svg viewBox="0 0 24 24"><rect x="4.5" y="6" width="15" height="13.5" rx="2.5"/><path d="M4.5 10.5h15M9 4v3.5M15 4v3.5"/><circle cx="12" cy="15" r="1.3"/></svg>'
   };
   const PORADI = ['chov', 'predeni', 'pradelna', 'barveni', 'tkani', 'obchod', 'akce', 'berani', 'ravelry'];
@@ -674,6 +674,8 @@
   mapa.on('zoomend', velikostZnacek);
   velikostZnacek();
   mapa.on('moveend', () => { if (!vybrany && !vlozeni) vykresliPanel(); });
+  /* V seznamu je napřed Česko a Slovensko, místa v zahraničí mají zemi v závorce za obcí. */
+  const jeZahranicni = (z) => /^Vídeň|\((Rakousko|Maďarsko|Chorvatsko|Německo|Polsko|Slovinsko)\)/.test(z.obec || '');
   function vykresliPanel(vid) {
     vid = vid || viditelne();
     const klic = vid.map((z) => z.id).join('|');
@@ -682,7 +684,8 @@
     if (vlozeni) { elPanel.innerHTML = ''; return; }
     let vyrez = vid;
     try { if (mapa.getSize().x < 50 || mapa.getSize().y < 50) throw 0; const b = mapa.getBounds().pad(0.02); vyrez = vid.filter((z) => z.lat == null || b.contains([z.lat, z.lon])); } catch (e) { /* mapa ještě není připravená */ }
-    const serazene = [...vyrez].sort((a, b) => a.typ === 'akce' && b.typ === 'akce' ? a.od - b.od : a.typ === 'ravelry' && b.typ === 'ravelry' ? b.pocet - a.pocet : a.typ === 'berani' && b.typ !== 'berani' ? 1 : b.typ === 'berani' && a.typ !== 'berani' ? -1 : String(a.nazev).localeCompare(String(b.nazev), 'cs'));
+    const jenAkce = vyrez.every((z) => z.typ === 'akce'), podleNazvu = (z) => String(z.nazev).replace(/^[^\p{L}]+(?=\p{L}{3})/u, '');
+    const serazene = [...vyrez].sort((a, b) => jeZahranicni(a) !== jeZahranicni(b) ? jeZahranicni(a) - jeZahranicni(b) : jenAkce ? a.od - b.od : a.typ === 'ravelry' && b.typ === 'ravelry' ? b.pocet - a.pocet : a.typ === 'berani' && b.typ !== 'berani' ? 1 : b.typ === 'berani' && a.typ !== 'berani' ? -1 : podleNazvu(a).localeCompare(podleNazvu(b), 'cs'));
     const prazdneVrstvy = PORADI.filter((k) => zapnute.has(k) && !zaznamy.some((z) => z.kategorie.includes(k) && naMape(z)));
     elPanel.innerHTML = `
       <p class="panel-hlava">${!vid.length ? 'Tomuto výběru zatím nic neodpovídá.' : vyrez.length === vid.length ? `Na mapě: ${vid.length} ${vid.length === 1 ? 'záznam' : vid.length < 5 ? 'záznamy' : 'záznamů'}. Klikněte na špendlík nebo na název.` : vyrez.length ? `V tomto výřezu mapy: ${vyrez.length} z ${vid.length}. Seznam se mění podle toho, kam se na mapě díváte.` : `V tomto výřezu mapy nic není. Oddalte nebo posuňte mapu (celkem ${vid.length}).`}</p>
@@ -883,9 +886,14 @@
       elAkce.innerHTML = `<p class="prazdne">${archiv ? 'Archiv je zatím prázdný. Akce se sem přesunou samy, jakmile proběhnou.' : (druhFiltr ? 'V tomto výběru teď nejsou žádné nadcházející akce.' : 'Teď tu nejsou žádné nadcházející akce.')}</p>`;
       return;
     }
+    /* Co začalo dřív a ještě trvá, má vlastní skupinu až za aktuálním měsícem, ať je nahoře nejbližší akce. */
+    const bezi = archiv ? [] : akce.filter((a) => a.od < dnes).sort((a, b) => a.do - b.do);
+    const tentoMesic = (a) => a.od.getMonth() === dnes.getMonth() && a.od.getFullYear() === dnes.getFullYear();
+    const nove = akce.filter((a) => !bezi.includes(a));
+    const poradi = [...nove.filter((a) => !archiv && tentoMesic(a)), ...bezi, ...nove.filter((a) => archiv || !tentoMesic(a))];
     let mesic = '', html = '';
-    akce.forEach((a) => {
-      const m = `${MESICE[a.od.getMonth()]} ${a.od.getFullYear()}`;
+    poradi.forEach((a) => {
+      const m = bezi.includes(a) ? 'právě probíhá' : `${MESICE[a.od.getMonth()]} ${a.od.getFullYear()}`;
       if (m !== mesic) { html += `<h3 class="mesic">${m.charAt(0).toUpperCase() + m.slice(1)}</h3>`; mesic = m; }
       const vice = +a.do !== +a.od;
       const jinyMesic = vice && (a.od.getMonth() !== a.do.getMonth() || a.od.getFullYear() !== a.do.getFullYear());
@@ -1035,8 +1043,8 @@
           ${e.popis ? `<p>${esc(e.popis)}</p>` : ''}
         </div>
         <div class="eshop-znacky">
-          ${zn.length ? `<p class="znacky-eshopu"><strong>Příze:</strong> ${esc(kratkySeznam(zn, 8))}</p>` : ''}
-          ${znp.length ? `<p class="znacky-eshopu"><strong>Pomůcky:</strong> ${esc(znp.join(', '))}</p>` : ''}
+          ${zn.length ? `<p class="znacky-eshopu"><strong>Značky příze:</strong> ${esc(kratkySeznam(zn, 8))}</p>` : ''}
+          ${znp.length ? `<p class="znacky-eshopu"><strong>Značky pomůcek:</strong> ${esc(znp.join(', '))}</p>` : ''}
         </div>
         <button type="button" class="srdce" data-oblibeny="${esc(e.id)}" aria-pressed="${obl}" aria-label="${obl ? 'Odebrat z oblíbených' : 'Přidat do oblíbených'}: ${esc(e.nazev)}" title="${obl ? 'Odebrat z oblíbených' : 'Přidat do oblíbených'}">${SRDCE}</button>
       </article>`;

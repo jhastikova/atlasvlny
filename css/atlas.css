@@ -600,3 +600,27 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
 .posun-dal::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:translateX(-2px) rotate(45deg)}
 @media (max-width:900px){#eshop-radek-1{position:relative}#eshop-radek-1>.posun-dal{position:absolute;right:-6px;top:2px;margin:0}}
 @media (max-width:900px){#eshop-sortiment.ma-dalsi{--zprava:calc(100% - 72px);--konec:calc(100% - 44px)}}
+
+/* ---------- vše drží levý okraj, i O atlasu a patička ---------- */
+.sekce-in.uzka{max-width:1320px}
+.sekce-in.uzka>p{max-width:760px}
+.paticka{text-align:left;padding:24px max(3vw,14px) 36px}
+.paticka>*{max-width:1320px;margin-inline:auto!important}
+
+/* ---------- e-shopy na mobilu: výběry značek vedle sebe, odkaz na mapu až pod popisem ---------- */
+@media (max-width:900px){
+  .sekce-in>#eshop-radek-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .sekce-in>#eshop-radek-2 .vyber-znacek{width:auto;min-width:0}
+  .sekce-in>#eshop-radek-2 #epomucka-obal .vyber-menu{left:auto;right:0}
+  .sekce-in>#eshop-radek-2 .pole{grid-column:1/-1}
+  .eshop-kdo{display:contents}
+  .eshop h3{grid-area:1/2}
+  .eshop .kde{grid-area:2/2/3/4;margin:0}
+  .eshop .eshop-co{grid-row:3}.eshop .eshop-znacky{grid-row:4}
+  .eshop .odkazy{grid-area:5/2/6/4;margin:0}
+}
+/* úzké telefony: kopeček se vedle menu nevejde, sedí vedle názvu */
+@media (max-width:520px){.kopecek{display:block;top:10px;bottom:auto;width:110px}}
+@media (max-width:900px){.eshop .srdce{grid-area:1/3/3/4}}
+@media (max-width:400px){.sekce-in>#eshop-radek-2 summary{font-size:15px;padding:11px 24px 10px 10px}.sekce-in>#eshop-radek-2 summary::after{right:9px}}
+@media (max-width:339px){.sekce-in>#eshop-radek-2{grid-template-columns:1fr}}

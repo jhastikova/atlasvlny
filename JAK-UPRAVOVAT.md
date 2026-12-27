@@ -32,7 +32,7 @@ ve tvaru `49.21122;16.58471` a tlačítkem Zkopírovat. Vlož je do řádku na m
 
 - `id` – krátký jedinečný název bez mezer a diakritiky, např. `farma-u-ovecek`
 - `kategorie` – `chov`, `predeni`, `pradelna` (přádelna, strojní zpracování vlny), `barveni`, `tkani`, `obchod`; víc najednou odděl čárkou: `predeni,barveni`
-- `nazev`, `obec`, `adresa` (adresu vyplň jen u veřejných provozoven)
+- `nazev`, `obec`, `adresa` (adresu vyplň jen u veřejných provozoven). U míst mimo Česko a Slovensko napiš zemi do závorky za obec, třeba `Graz (Rakousko)`, v seznamu u mapy pak budou až na konci
 - `lat`, `lon` – souřadnice
 - `popis` – pár vět
 - `plemena` – u chovů, oddělená čárkou: `Shetlandská ovce, Valašská ovce`. Z nich se sám sestaví filtr plemen. Stejné plemeno piš vždy stejně, jinak bude ve filtru dvakrát.
