@@ -341,7 +341,7 @@ h2{font-size:clamp(30px,3vw,40px)}
 }
 @media (max-width:900px){.znacka{align-items:flex-start}.znacka svg{width:36px;height:36px}.znacka strong{font-size:34px}}
 
-/* ---------- kopeček s ovečkami vyrůstá ze spodní linky hlavičky, v bílém místě mezi názvem a menu ---------- */
+/* ---------- kopeček s ovečkami v bílém místě mezi názvem a menu ---------- */
 .hlavicka{background:#fff;backdrop-filter:none;border-bottom:1px solid var(--linka)}
 .znacka>span{display:block}
 .znacka small{margin-top:3px}
@@ -471,13 +471,22 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
   .akce-obsah .popis{grid-column:2;grid-row:1/span 4;margin:0}
 }
 
-/* ---------- linka pod hlavičkou a kopeček jsou jedna souvislá čára ---------- */
-.hlavicka{border-bottom-color:var(--inkoust)}
-.kopecek{background:linear-gradient(#fff,#fff) 0 100%/100% 2px no-repeat;box-shadow:0 1px 0 #fff}
-.kopecek>path{stroke-width:1px!important;vector-effect:non-scaling-stroke}
+/* ---------- hlavička je bez linky, kopeček stojí na řádku s popiskem (na telefonu na řádku menu) ---------- */
+.hlavicka{border-bottom:0}
+.kopecek{margin:-20px 0 6px}
+/* logo: čáry stejně jemné jako kopeček */
+.znacka svg path{stroke-width:1.2}
+@media (max-width:768px){
+  .kopecek{right:max(3vw,14px);bottom:26px;margin:0;width:min(190px,calc(100vw - 292px))}
+  .kopecek .ovce-velka{transform:translate(102.5px,-16.4px) scale(2.6)}
+  .kopecek .ovce-mala{transform:translate(208.6px,16px) scale(1.9)}
+  .kopecek>path{stroke-width:1.2px!important;vector-effect:non-scaling-stroke}
+  .kopecek .ovce-velka :is(path,ellipse),.kopecek .ovce-mala :is(path,ellipse){stroke-width:1.2px;vector-effect:non-scaling-stroke}
+}
 
 /* ---------- vybrané kategorie vedle sebe sdílejí jednu linku, rámečky se nezdvojují ---------- */
 @media (min-width:901px){
   body:not(.vlozeni) #filtry .chip[aria-pressed=true],body:not(.vlozeni) #filtry .chip[aria-pressed=true]:hover{position:relative;z-index:1;border-left-color:var(--inkoust);box-shadow:1px 0 0 var(--inkoust),0 -1px 0 var(--inkoust),0 1px 0 var(--inkoust),1px -1px 0 var(--inkoust),1px 1px 0 var(--inkoust)}
   body:not(.vlozeni) #filtry .chip-vse[aria-pressed=true],body:not(.vlozeni) #filtry .chip-vse[aria-pressed=true]:hover{box-shadow:0 0 0 1px var(--inkoust)}
 }
+@media (max-width:600px){.kopecek{bottom:24px}}
