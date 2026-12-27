@@ -475,3 +475,9 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
 .hlavicka{border-bottom-color:var(--inkoust)}
 .kopecek{background:linear-gradient(#fff,#fff) 0 100%/100% 2px no-repeat;box-shadow:0 1px 0 #fff}
 .kopecek>path{stroke-width:1px!important;vector-effect:non-scaling-stroke}
+
+/* ---------- vybrané kategorie vedle sebe sdílejí jednu linku, rámečky se nezdvojují ---------- */
+@media (min-width:901px){
+  body:not(.vlozeni) #filtry .chip[aria-pressed=true],body:not(.vlozeni) #filtry .chip[aria-pressed=true]:hover{position:relative;z-index:1;border-left-color:var(--inkoust);box-shadow:1px 0 0 var(--inkoust),0 -1px 0 var(--inkoust),0 1px 0 var(--inkoust),1px -1px 0 var(--inkoust),1px 1px 0 var(--inkoust)}
+  body:not(.vlozeni) #filtry .chip-vse[aria-pressed=true],body:not(.vlozeni) #filtry .chip-vse[aria-pressed=true]:hover{box-shadow:0 0 0 1px var(--inkoust)}
+}
