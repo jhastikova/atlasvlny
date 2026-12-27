@@ -520,18 +520,49 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
 #seznam-akci>*,#seznam-eshopu>*{scroll-margin-top:42px}
 #seznam-akci,#seznam-eshopu{min-height:140px}
 @media (max-width:600px){.lista-in{font-size:14px;gap:10px}.lista-kde:not(:empty)::before{margin-right:10px}}
-/* filtry se do lišty stěhují: v kalendáři na počítači rovnou do řádku, jinde do rozbaleného panelu */
+/* filtry se do lišty stěhují: hlavní rovnou do řádku, u e-shopů země, značky a hledání do rozbaleného panelu */
 .lista-tlacitko{margin-left:auto;flex:none;font:inherit;color:var(--inkoust);background:#fff;border:1px solid #848d90;border-radius:2px;min-height:32px;padding:0 12px;cursor:pointer}
 .lista-tlacitko::after{content:"▾";margin-left:8px;font-size:12px;color:var(--sedy)}
-.lista-tlacitko[aria-expanded=true]{background:var(--vyber);border-color:var(--inkoust)}
+.lista-tlacitko[aria-expanded=true],.lista-tlacitko.zapnute{background:var(--vyber);border-color:var(--inkoust)}
 .lista-tlacitko[aria-expanded=true]::after{content:"▴"}
 .lista-filtry{display:none;position:absolute;inset:100% 0 auto;padding:14px max(3vw,14px) 10px;background:#fff;border-bottom:1px solid var(--inkoust);box-shadow:0 10px 18px -12px rgba(27,29,30,.35);white-space:normal;visibility:inherit}
 .lista.otevrena .lista-filtry{display:block}
 .lista-filtry .prepinac{margin:0 0 10px}
-.lista-filtry .filtr-druhu{margin:0 0 4px}
-.lista.v-radku .lista-tlacitko{display:none}
-.lista.v-radku .lista-filtry{display:block;position:static;margin-left:auto;padding:0;border:0;box-shadow:none}
-.lista.v-radku .filtr-druhu{margin:0;flex-wrap:nowrap}
-.lista.v-radku .filtr-druhu button{min-height:30px;padding:0 10px}
-@media (max-width:900px){.lista-filtry{max-height:calc(100dvh - var(--lista-top,78px) - 60px);overflow-y:auto}}
-@media (max-width:900px){.lista-filtry .vyber-menu{position:static;width:100%;max-width:none;margin-top:6px;box-shadow:none}}
+.lista-filtry::before{content:attr(data-pocet);display:block;margin:0 0 10px;color:var(--sedy)}
+.lista-radek{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.lista-radek::-webkit-scrollbar{display:none}
+.lista-radek>*{width:max-content;margin:0 0 0 auto}
+.lista-radek .filtry,.lista-radek .filtr-druhu{display:flex;flex-wrap:nowrap;gap:6px;margin:0;padding:0;width:max-content;overflow:visible;-webkit-mask-image:none;mask-image:none}
+.lista-radek .filtr-druhu button,.lista-radek #eshop-sortiment .chip{min-height:32px;padding:0 9px;font-size:14px}
+.lista-radek .filtr-druhu{margin-left:auto}
+#lista-eshopy .lista-nazev,.lista-radek .chip-oblibene>span:not(.pocet),.lista-radek .pocet:empty,#lista-eshopy .lista-kde::before{display:none}
+#lista-eshopy .lista-kde{min-width:20px}
+#lista-eshopy .lista-tlacitko{margin-left:0;font-size:14px}
+@media (min-width:1301px){.lista-filtry::before{display:none}}
+@media (max-width:1300px){#lista-eshopy .lista-vyber{display:none}}
+@media (max-width:1240px){
+  #lista-eshopy .lista-radek{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  #lista-eshopy .lista-radek>*{margin-left:0;padding-right:28px}}
+@media (max-width:900px){.lista .lista-nazev,.lista .lista-vyber,.lista-siroko{display:none}
+  .lista .lista-kde::before{display:none}
+  .lista-radek{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .lista-radek>*{margin-left:0;padding-right:28px}
+  /* na mobilu větší písmo a tlačítka, ať se dobře čtou a trefují prstem */
+  .lista-in{height:54px;font-size:15px}#seznam-akci>*,#seznam-eshopu>*{scroll-margin-top:54px}
+  .lista-radek .filtr-druhu button,.lista-radek #eshop-sortiment .chip{min-height:42px;padding:0 12px;font-size:15px}
+  #lista-eshopy .lista-tlacitko{min-height:42px;font-size:15px;padding:0 10px}
+  .lista-filtry{max-height:calc(100dvh - var(--lista-top,78px) - 72px);overflow-y:auto}
+  .lista-filtry .vyber-menu{position:static;width:100%;max-width:none;margin-top:6px;box-shadow:none}}
+
+/* ---------- mobil: písmo aspoň 15 px a větší cíle pro prst ---------- */
+@media (max-width:768px){
+  .menu a{font-size:15px;padding:11px 7px}
+  .filtr-druhu button{font-size:15px;min-height:44px}
+  .akce-obsah .druh,.eshop .kde,.eshop .znacky-eshopu,.eshop .znacky-eshopu strong,.seznam small,.panel small,#eshop-pocet,.pozn{font-size:15px}
+  .odkazy a,.odkazy button,.odkazy summary{min-height:42px;display:inline-flex;align-items:center;gap:4px}
+  .odkazy{row-gap:0}
+  .eshop h3 a{padding:8px 0}
+  .leaflet-touch .leaflet-bar a,.leaflet-bar a{width:40px;height:40px;line-height:40px}
+  .vyber-zrusit{font-size:15px;min-height:42px}
+}
+@media (min-width:360px) and (max-width:768px){body:not(.vlozeni) #filtry .chip{font-size:13px;letter-spacing:-.01em}}

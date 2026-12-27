@@ -125,66 +125,87 @@
     elHlavicka.style.setProperty('--hlavicka-top', podNazvem ? `${8 - menu.offsetTop}px` : '0px');
     document.documentElement.style.setProperty('--lista-top', `${elHlavicka.offsetHeight - (podNazvem ? menu.offsetTop - 8 : 0) - 1}px`);
   };
-  /* ---------- lišta dlouhého seznamu: v kalendáři ukazuje měsíc, u e-shopů písmeno ---------- */
-  const VYSKA_LISTY = 42;
-  const vybranyDruh = () => document.querySelector('#filtr-druhu [aria-pressed=true]')?.textContent.trim() || '';
+  /* ---------- lišta dlouhého seznamu: v kalendáři ukazuje měsíc, u e-shopů písmeno, a k tomu filtry sekce ---------- */
+  const uzkyDispley = matchMedia('(max-width:900px)'), vyskaListy = () => uzkyDispley.matches ? 54 : 42;
   const LISTY = [
-    { id: 'akce', seznam: 'seznam-akci', znacky: '.mesic', filtry: ['filtr-druhu'], vRadku: matchMedia('(min-width:901px)'),
-      vyber: (vRadku) => [document.querySelector('#tab-archiv[aria-selected=true]') ? 'Archiv' : '', vRadku ? '' : vybranyDruh()].filter((t) => t && t !== 'Vše').join(', ') },
-    { id: 'eshopy', seznam: 'seznam-eshopu', znacky: '.eshop-pismeno:not(:empty)', filtry: ['eshop-zeme', 'eshop-radek-1', 'eshop-radek-2'],
+    { id: 'akce', seznam: 'seznam-akci', znacky: '.mesic', radek: ['filtr-druhu'], dalsi: [],
+      vyber: () => document.querySelector('#tab-archiv[aria-selected=true]') ? 'Archiv' : '' },
+    { id: 'eshopy', seznam: 'seznam-eshopu', znacky: '.eshop-pismeno:not(:empty)', radek: ['eshop-radek-1'], dalsi: ['eshop-zeme', 'eshop-radek-2'],
       vyber: () => document.getElementById('eshop-pocet').textContent },
-  ].map((l) => ({ ...l, el: document.getElementById(`lista-${l.id}`), elSeznam: document.getElementById(l.seznam), mista: null, dotyk: 0 }));
+  ].map((l) => {
+    const el = document.getElementById(`lista-${l.id}`), najdi = (t) => el.querySelector(t);
+    return { ...l, el, elSeznam: document.getElementById(l.seznam), elKde: najdi('.lista-kde'), elVyber: najdi('.lista-vyber'), elRadek: najdi('.lista-radek'),
+      elPanel: najdi('.lista-filtry'), tlacitko: najdi('.lista-tlacitko'), vRadku: null, vPanelu: null, dotyk: 0 };
+  });
   // Filtry se do lišty přesouvají celé, takže si drží výběr. Na původním místě drží výšku prázdný prvek.
-  const vezmiFiltry = (l) => {
-    if (l.mista) return;
-    const cil = l.el.querySelector('.lista-filtry');
-    l.mista = l.filtry.map((id) => {
-      const f = document.getElementById(id), misto = document.createElement('div'), st = getComputedStyle(f);
-      misto.style.cssText = `width:${f.offsetWidth}px;height:${f.getBoundingClientRect().height}px;margin:${st.margin}`;
-      f.replaceWith(misto); cil.append(f);
-      return [f, misto];
-    });
+  const presun = (udelej) => {
+    const mel = document.activeElement;
+    udelej();
+    if (mel !== document.activeElement && mel?.isConnected) mel.focus({ preventScroll: true });
   };
-  const vratFiltry = (l) => {
-    l.el.classList.remove('otevrena', 'v-radku');
-    l.el.querySelector('.lista-tlacitko').setAttribute('aria-expanded', 'false');
-    if (!l.mista) return;
-    l.mista.forEach(([f, misto]) => misto.replaceWith(f));
-    l.mista = null;
+  const vezmi = (idcka, cil) => idcka.map((id) => {
+    const f = document.getElementById(id), misto = document.createElement('div'), st = getComputedStyle(f);
+    misto.style.cssText = `width:${f.offsetWidth}px;height:${f.getBoundingClientRect().height}px;margin:${st.margin}`;
+    f.replaceWith(misto); cil.append(f);
+    return [f, misto];
+  });
+  const vrat = (dvojice) => dvojice?.forEach(([f, misto]) => misto.replaceWith(f));
+  const zavriPanel = (l) => {
+    if (!l.vPanelu) return;
+    l.el.classList.remove('otevrena'); l.tlacitko.setAttribute('aria-expanded', 'false');
+    presun(() => vrat(l.vPanelu)); l.vPanelu = null;
   };
+  const otevriPanel = (l) => {
+    presun(() => { l.vPanelu = vezmi(l.dalsi, l.elPanel); });
+    l.el.classList.add('otevrena'); l.tlacitko.setAttribute('aria-expanded', 'true');
+  };
+  // Kolik filtrů schovaných pod tlačítkem Další je právě zapnutých.
+  const pocetDalsich = () => (document.querySelector('#eshop-zeme [aria-pressed=true]')?.dataset.zeme ? 1 : 0)
+    + document.querySelectorAll('#eznacka-seznam :checked, #epomucka-seznam :checked').length + (document.getElementById('eshop-hledat').value.trim() ? 1 : 0);
+  const napis = (el, text) => { if (el.textContent !== text) el.textContent = text; };
   const obnovListy = () => {
     const okraj = elHlavicka.getBoundingClientRect().bottom;
     LISTY.forEach((l) => {
       const r = l.elSeznam.getBoundingClientRect();
-      const je = r.top < okraj + VYSKA_LISTY + (l.mista ? 30 : 8) && r.bottom > okraj + VYSKA_LISTY + 40;
+      const je = r.top < okraj + vyskaListy() + (l.vRadku ? 30 : 8) && r.bottom > okraj + vyskaListy() + 40;
       l.el.classList.toggle('je', je);
-      if (!je) { vratFiltry(l); return; }
-      const vRadku = !!l.vRadku?.matches;
-      if (vRadku !== l.el.classList.contains('v-radku')) {
-        vratFiltry(l);
-        if (vRadku) { vezmiFiltry(l); l.el.classList.add('v-radku'); }
-      }
+      if (!je) { zavriPanel(l); if (l.vRadku) { presun(() => vrat(l.vRadku)); l.vRadku = null; l.elSeznam.style.minHeight = ''; } return; }
       let kde = '';
-      for (const el of l.elSeznam.querySelectorAll(l.znacky)) { if (el.getBoundingClientRect().top > okraj + 60) break; kde = el.textContent; }
-      const [elKde, elVyber] = [l.el.querySelector('.lista-kde'), l.el.querySelector('.lista-vyber')];
-      const vyber = l.vyber(vRadku);
-      if (elKde.textContent !== kde) elKde.textContent = kde;
-      if (elVyber.textContent !== vyber) elVyber.textContent = vyber;
+      for (const el of l.elSeznam.querySelectorAll(l.znacky)) { if (el.getBoundingClientRect().top > okraj + vyskaListy() + 18) break; kde = el.textContent; }
+      napis(l.elKde, kde); napis(l.elVyber, l.vyber());
+      if (l.tlacitko) {
+        const n = pocetDalsich();
+        napis(l.tlacitko.querySelector('.lista-pocet'), n ? ` (${n})` : '');
+        l.tlacitko.setAttribute('aria-label', n ? `Další filtry, zapnuté: ${n}` : 'Další filtry');
+        l.tlacitko.classList.toggle('zapnute', n > 0);
+        l.elPanel.dataset.pocet = l.vyber();
+      }
+      if (!l.vRadku) {
+        presun(() => { l.vRadku = vezmi(l.radek, l.elRadek); });
+        // Zapnutý filtr ať je v posuvném řádku hned vidět.
+        const zapnuty = l.elRadek.querySelector('[aria-pressed=true]');
+        l.elRadek.scrollLeft = zapnuty ? zapnuty.getBoundingClientRect().left - l.elRadek.getBoundingClientRect().left - 60 : 0;
+      }
     });
   };
   if (elHlavicka && !vlozeni) LISTY.forEach((l) => {
-    const tlacitko = l.el.querySelector('.lista-tlacitko');
-    tlacitko.addEventListener('click', () => {
-      if (l.el.classList.contains('otevrena')) { vratFiltry(l); return; }
-      vezmiFiltry(l); l.el.classList.add('otevrena'); tlacitko.setAttribute('aria-expanded', 'true');
-    });
-    ['click', 'input', 'change'].forEach((u) => l.el.querySelector('.lista-filtry').addEventListener(u, () => { l.dotyk = Date.now(); }, true));
-    document.addEventListener('click', (e) => { if (l.el.classList.contains('otevrena') && !e.composedPath().includes(l.el)) vratFiltry(l); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && l.el.classList.contains('otevrena')) { vratFiltry(l); tlacitko.focus(); } });
+    if (l.tlacitko) {
+      l.tlacitko.addEventListener('click', () => { if (l.vPanelu) zavriPanel(l); else otevriPanel(l); });
+      document.addEventListener('click', (e) => { if (l.vPanelu && !e.composedPath().includes(l.el)) zavriPanel(l); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && l.vPanelu) { zavriPanel(l); l.tlacitko.focus(); } });
+    }
+    // Když se filtry do řádku nevejdou, posune je i kolečko myši.
+    l.elRadek.addEventListener('wheel', (e) => {
+      const pred = l.elRadek.scrollLeft;
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) l.elRadek.scrollLeft += e.deltaY;
+      if (l.elRadek.scrollLeft !== pred) e.preventDefault();
+    }, { passive: false });
+    ['click', 'input', 'change'].forEach((u) => l.el.addEventListener(u, () => { l.dotyk = Date.now(); }, true));
     // Po změně filtru v liště začne nový výsledek hned pod ní.
     new MutationObserver(() => {
-      if (l.mista && Date.now() - l.dotyk < 800) scrollBy({ top: l.elSeznam.getBoundingClientRect().top - elHlavicka.getBoundingClientRect().bottom - VYSKA_LISTY, behavior: 'instant' });
-      if (l.id === 'akce' && l.el.classList.contains('otevrena')) vratFiltry(l); // vybírá se jediný druh, panel už by jen zakrýval výsledek
+      // Krátký nebo prázdný výsledek dostane výšku okna, aby lišta s filtry neodjela.
+      l.elSeznam.style.minHeight = l.vRadku ? '100vh' : '';
+      if (l.vRadku && Date.now() - l.dotyk < 800) scrollBy({ top: l.elSeznam.getBoundingClientRect().top - elHlavicka.getBoundingClientRect().bottom - vyskaListy() + 1, behavior: 'instant' });
       obnovListy();
     }).observe(l.elSeznam, { childList: true });
   });
