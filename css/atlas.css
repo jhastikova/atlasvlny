@@ -714,3 +714,16 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
 .tipy{max-width:760px;margin:0 0 32px}
 .tipy h3{font-size:20px;margin:0 0 4px}
 .tipy p{margin:0 0 14px}
+
+/* roční období v hlavičce: atribut data-obdobi na <html> nastavuje js/atlas.js podle měsíce */
+.kopecek :is(.obdobi,.strih){display:none}
+[data-obdobi=zima] .kopecek .zima,[data-obdobi=jaro] .kopecek .jaro,[data-obdobi=leto] .kopecek .leto,[data-obdobi=podzim] .kopecek .podzim,[data-obdobi=leto] .kopecek .strih{display:inline}
+[data-obdobi=leto] .kopecek .srst{display:none}
+.kopecek .strih path:not(.cupr):not(:first-child){fill:none}
+.kopecek .obdobi :is(path,circle){fill:none;stroke:var(--inkoust);stroke-width:1.2px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.kopecek .zima circle{fill:var(--akcent)}
+.kopecek .zima .mrkev{fill:#e8a066;stroke:none}
+.kopecek .jaro .kvet{fill:#e3a79c}
+.kopecek .leto circle{fill:#e0cc7c}
+.kopecek .podzim .list{fill:#d99560}
+@media (max-width:768px){.kopecek .obdobi>*{transform-box:fill-box;transform-origin:50% 100%;scale:1.8}.kopecek .obdobi :is(path,circle){stroke-width:1px}.kopecek .obdobi.leto>circle{scale:1.3}}
