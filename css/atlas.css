@@ -470,3 +470,8 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
   .akce-obsah>*{grid-column:1}
   .akce-obsah .popis{grid-column:2;grid-row:1/span 4;margin:0}
 }
+
+/* ---------- linka pod hlavičkou a kopeček jsou jedna souvislá čára ---------- */
+.hlavicka{border-bottom-color:var(--inkoust)}
+.kopecek{background:linear-gradient(#fff,#fff) 0 100%/100% 2px no-repeat;box-shadow:0 1px 0 #fff}
+.kopecek>path{stroke-width:1px!important;vector-effect:non-scaling-stroke}

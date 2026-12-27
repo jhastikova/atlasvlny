@@ -68,4 +68,4 @@
   .v-mood{gap:8px}
 }
 @media (max-width:600px){.hlavicka .kopecek{display:none}}
-.vzhled .m-kopce .kopecek{display:block;position:static;width:88%;margin:0;align-self:center}
+.vzhled .m-kopce .kopecek{background:none;box-shadow:none;display:block;position:static;width:88%;margin:0;align-self:center}
