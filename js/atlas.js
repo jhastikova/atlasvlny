@@ -753,10 +753,10 @@
       const probiha = a.od <= dnes && a.do >= dnes;
       html += `<article class="akce" id="karta-${esc(a.id)}">
         <div class="datum"><b>${den}</b><span>${dny}</span></div>
-        <div>
+        <div class="akce-obsah">
           ${stitekDruhu(a)}<h3>${esc(a.nazev)}${probiha ? '<span class="probiha">Probíhá</span>' : ''}${stitekNove(a)}</h3>
           <p class="kde">${esc(fRozsah(a))}${a.cas ? ', ' + esc(a.cas) : ''} · ${esc([a.misto, a.obec].filter(Boolean).join(', '))}</p>
-          ${a.popis ? `<p>${esc(a.popis)}</p>` : ''}
+          ${a.popis ? `<p class="popis">${esc(a.popis)}</p>` : ''}
           <div class="odkazy">
             ${bezpecnyOdkaz(a.odkaz) ? `<a href="${esc(bezpecnyOdkaz(a.odkaz))}" target="_blank" rel="noopener">Pozvánka u pořadatele</a>` : ''}
             ${bezpecnyOdkaz(a.dalsi) ? `<a href="${esc(bezpecnyOdkaz(a.dalsi))}" target="_blank" rel="noopener">Další zdroj</a>` : ''}
