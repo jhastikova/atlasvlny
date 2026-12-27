@@ -59,6 +59,7 @@ ve tvaru `49.21122;16.58471` a tlačítkem Zkopírovat. Vlož je do řádku na m
 - `odkaz`, `zdroj` – adresa zdroje (povinná) a jeho název; u cizího článku i jazyk, např. `Garland, anglicky`
 - `odkaz2`, `zdroj2` – původní zdroj (muzeum, instituce, pořadatel), pokud `odkaz` vede na článek o něm
 - `plati_do` – nepovinné; po tomto dni zpráva sama zmizí (třeba pozvánka na festival)
+- `v_atlasu` – nepovinné; když je místo nebo akce v Atlasu, zpráva na ni povede. Místo: `m-` a id z `mista.csv`, akce: `a-` a id z `akce.csv`, např. `m-textile-mountain`
 
 Středník uvnitř textu dát jen tehdy, když je celý text v uvozovkách. Na počítači je vidět šest nejnovějších zpráv, na telefonu tři, starší se ukážou tlačítkem „Další zprávy“.
 
