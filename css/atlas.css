@@ -653,45 +653,36 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
 .datum.trva b{font-size:20px;letter-spacing:-.02em;padding-top:3px}
 @media (max-width:900px){.datum.trva b{font-size:16px;letter-spacing:-.03em}}
 
-/* Aktuality: dvě řady po třech titulcích jako v novinách, na mobilu tři pod sebou. Text se rozbalí pod celou řadou. */
+/* Aktuality: dvě řady po třech zprávách jako v novinách, na mobilu tři pod sebou. Nadpis vede na článek. */
 #aktuality{border-top:1px solid var(--linka);padding-block:26px 22px}
 #aktuality.prazdna{display:none}
 #aktuality h2{font-size:26px;letter-spacing:-.03em;margin:0;padding-bottom:10px;border-bottom:1px solid var(--inkoust)}
 .aktuality{display:grid;grid-template-columns:repeat(3,1fr)}
-.aktualita{order:var(--i);margin:0;border-left:1px solid var(--linka)}
-.aktualita.sloupec-0{border-left:0}
-.aktualita.po-treti{border-top:1px solid var(--linka)}
-.aktualita button{display:grid;grid-template-columns:1fr auto;align-content:start;gap:2px 14px;width:100%;height:100%;min-height:44px;padding:12px 24px 14px;border:0;background:none;color:var(--inkoust);font:inherit;letter-spacing:-.01em;text-align:left;cursor:pointer}
-.aktualita.sloupec-0 button{padding-left:0}
-.aktualita.sloupec-2 button{padding-right:0}
-.aktualita button::after{content:"▾";font-size:14px;font-weight:400}
-.aktualita button[aria-expanded=true]::after{content:"▴"}
-.aktualita button[aria-expanded=true]{box-shadow:inset 0 -2px var(--inkoust)}
-.aktualita .rubrika{grid-column:1/-1;font-size:15px;font-weight:400;letter-spacing:0;line-height:1.5;color:var(--sedy)}
-.aktualita .titulek{font-size:18px;line-height:1.3;text-wrap:balance}
-.aktualita button:hover .titulek{text-decoration:underline;text-underline-offset:3px}
-.aktualita-text{order:var(--rada);grid-column:1/-1;display:grid;grid-template-columns:minmax(0,88ch) auto;justify-content:space-between;align-items:start;gap:0 48px;padding:14px 0 16px}
-.aktualita-text[hidden]{display:none}
-.aktualita-text p{margin:0;font-size:16px}
-.aktualita-text .zdroj{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;font-size:15px;color:var(--sedy)}
-.aktualita-text .zdroj a{padding:10px 0;margin:-10px 0;color:var(--inkoust);text-underline-offset:3px}
+.aktualita{padding:12px 24px 14px;border-left:1px solid var(--linka)}
+.aktualita:nth-child(3n+1){padding-left:0;border-left:0}
+.aktualita:nth-child(3n){padding-right:0}
+.aktualita:nth-child(n+4){border-top:1px solid var(--linka)}
+.aktualita p{margin:4px 0 0;font-size:16px;line-height:1.45}
+.aktualita h3{margin:2px 0 0;font-size:18px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.aktualita h3 a{text-underline-offset:3px;text-decoration-thickness:1px}
+.aktualita .zdroj{display:flex;flex-wrap:wrap;gap:0 12px;margin:0;font-size:15px;color:var(--sedy)}
+.aktualita .zdroj b{font-weight:400;color:var(--inkoust)}
+.aktualita .zdroj a{color:var(--sedy);text-underline-offset:3px}
+.aktualita .zdroj a:hover{color:var(--cihla)}
 .dalsi-aktuality{display:block;min-height:44px;margin-top:12px;padding:0 20px;border:1px solid #848d90;border-radius:2px;background:var(--papir);color:var(--inkoust);font:inherit;font-size:15px;cursor:pointer}
 .dalsi-aktuality:hover{border-color:var(--inkoust)}
 .dalsi-aktuality[hidden]{display:none}
-#aktuality:not(.vse) .po-seste{display:none}
+#aktuality:not(.vse) .aktualita:nth-child(n+7){display:none}
 @media (min-width:901px){.dalsi-aktuality.jen-mobil{display:none}}
-@media (min-width:901px) and (max-width:1200px){.aktualita-text{grid-template-columns:1fr;gap:10px}}
 @media (max-width:900px){
   #aktuality{padding-block:20px 16px}
   .aktuality{grid-template-columns:1fr}
-  .aktualita{border-left:0}
-  .aktualita:not(.prvni){border-top:1px solid var(--linka)}
-  .aktualita button,.aktualita.sloupec-0 button,.aktualita.sloupec-2 button{padding:10px 0}
-  .aktualita button[aria-expanded=true]{box-shadow:none;padding-bottom:4px}
-  .aktualita .titulek{font-size:17px}
-  .aktualita-text{order:calc(var(--i) + 1);grid-template-columns:1fr;gap:2px;padding:0 0 6px}
-  .aktualita-text .zdroj a{margin:0}
-  #aktuality:not(.vse) .po-treti{display:none}
+  .aktualita:nth-child(n){padding:10px 0 12px;border-left:0}
+  .aktualita:nth-child(n+2){border-top:1px solid var(--linka)}
+  #aktuality:not(.vse) .aktualita:nth-child(n+4){display:none}
+  .aktualita h3{font-size:17px}
+  .aktualita h3 a{display:block;padding:4px 0}
+  .aktualita .zdroj a{padding:6px 0;margin:-6px 0}
   .dalsi-aktuality{width:100%;margin-top:6px}
 }
 
