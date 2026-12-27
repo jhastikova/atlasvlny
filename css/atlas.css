@@ -16,8 +16,7 @@
   color-scheme:light;
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:66px;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{scroll-padding-top:66px}
 body{margin:0;background:var(--krem);color:var(--inkoust);font:16px/1.5 'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 h1,h2,h3,.znacka strong{font-family:inherit;font-weight:600;letter-spacing:-.005em;line-height:1.1;text-wrap:balance}
 h2{font-family:var(--nadpis);font-weight:400;letter-spacing:-.02em;font-size:clamp(32px,3.6vw,46px);margin:0 0 .4em;color:var(--zelena)}
@@ -38,6 +37,7 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .menu{display:flex;gap:4px;flex-wrap:wrap}
 .menu a{color:var(--inkoust);text-decoration:none;padding:10px 12px;border-radius:2px;font-size:15px}
 .menu a:hover{background:var(--krem2);color:var(--inkoust)}
+.menu a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
 
 /* ovládání mapy */
 .mapa-sekce{max-width:calc(1320px + 2*max(3vw,14px));margin:0 auto;padding:16px max(3vw,14px) 24px}

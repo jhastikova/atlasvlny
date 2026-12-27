@@ -195,6 +195,22 @@
     new ResizeObserver(obnovListy).observe(document.querySelector('main'));
   }
 
+  /* ---------- menu podtrhává sekci, kterou právě procházíte ---------- */
+  if (elHlavicka && !vlozeni) {
+    const odkazy = [...elHlavicka.querySelectorAll('.menu a[href^="#"]')].map((a) => [a, document.querySelector(a.hash)]);
+    const oznacSekci = () => {
+      const okraj = elHlavicka.getBoundingClientRect().bottom, hranice = okraj + (innerHeight - okraj) * 0.3;
+      const dole = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+      let ted = 0;
+      odkazy.forEach(([, sekce], i) => { if (dole || sekce.getBoundingClientRect().top <= hranice) ted = i; });
+      odkazy.forEach(([a], i) => { if (i !== ted) a.removeAttribute('aria-current'); else if (!a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'location'); });
+    };
+    let ceka = false;
+    const naplanuj = () => { if (!ceka) { ceka = true; requestAnimationFrame(() => { ceka = false; oznacSekci(); }); } };
+    addEventListener('scroll', naplanuj, { passive: true });
+    new ResizeObserver(naplanuj).observe(document.querySelector('main'));
+  }
+
   /* ---------- mapa ---------- */
   const CESKO = L.latLngBounds([48.55, 12.09], [51.06, 18.86]);
   const CESKO_SLOVENSKO = L.latLngBounds([47.73, 12.09], [51.06, 22.57]);
