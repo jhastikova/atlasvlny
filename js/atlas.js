@@ -718,7 +718,7 @@
     }
     if (z.typ === 'akce') {
       const probiha = z.od <= dnes && z.do >= dnes;
-      return `${zpet}<div class="kat">${kat}${stitekDruhu(z)}${probiha ? '<span class="probiha">Probíhá</span>' : ''}${stitekNove(z)}</div>
+      return `${zpet}<div class="kat">${kat}${stitekDruhu(z)}${probiha ? `<span class="probiha">${+z.do === +z.od ? 'Dnes' : 'Probíhá'}</span>` : ''}${stitekNove(z)}</div>
         <h3>${esc(z.nazev)}</h3>
         <dl><dt>Kdy</dt><dd>${esc(fRozsah(z))}${z.cas ? ', ' + esc(z.cas) : ''}</dd>
         <dt>Kde</dt><dd>${esc([z.misto, z.obec].filter(Boolean).join(', '))}</dd></dl>
@@ -886,27 +886,28 @@
       elAkce.innerHTML = `<p class="prazdne">${archiv ? 'Archiv je zatím prázdný. Akce se sem přesunou samy, jakmile proběhnou.' : (druhFiltr ? 'V tomto výběru teď nejsou žádné nadcházející akce.' : 'Teď tu nejsou žádné nadcházející akce.')}</p>`;
       return;
     }
-    /* Co začalo dřív a ještě trvá, má vlastní skupinu až za aktuálním měsícem, ať je nahoře nejbližší akce. */
+    /* Co začalo dřív a ještě trvá, patří vždy do aktuálního měsíce: za akce s pevným dnem, dřív končící napřed. */
     const bezi = archiv ? [] : akce.filter((a) => a.od < dnes).sort((a, b) => a.do - b.do);
     const tentoMesic = (a) => a.od.getMonth() === dnes.getMonth() && a.od.getFullYear() === dnes.getFullYear();
     const nove = akce.filter((a) => !bezi.includes(a));
     const poradi = [...nove.filter((a) => !archiv && tentoMesic(a)), ...bezi, ...nove.filter((a) => archiv || !tentoMesic(a))];
     let mesic = '', html = '';
     poradi.forEach((a) => {
-      const m = bezi.includes(a) ? 'právě probíhá' : `${MESICE[a.od.getMonth()]} ${a.od.getFullYear()}`;
+      const trva = bezi.includes(a), zacatek = trva ? dnes : a.od;
+      const m = `${MESICE[zacatek.getMonth()]} ${zacatek.getFullYear()}`;
       if (m !== mesic) { html += `<h3 class="mesic">${m.charAt(0).toUpperCase() + m.slice(1)}</h3>`; mesic = m; }
       const vice = +a.do !== +a.od;
       const jinyMesic = vice && (a.od.getMonth() !== a.do.getMonth() || a.od.getFullYear() !== a.do.getFullYear());
       const dlouha = vice && (a.do - a.od) / 864e5 > 7;
-      const den = !vice ? `${a.od.getDate()}.` : jinyMesic ? `${a.od.getDate()}. ${a.od.getMonth() + 1}.` : `${a.od.getDate()}.–${a.do.getDate()}.`;
-      const dny = !vice ? DNY[a.od.getDay()]
+      const den = trva ? `do&nbsp;${a.do.getDate()}.&nbsp;${a.do.getMonth() + 1}.` : !vice ? `${a.od.getDate()}.` : jinyMesic ? `${a.od.getDate()}. ${a.od.getMonth() + 1}.` : `${a.od.getDate()}.–${a.do.getDate()}.`;
+      const dny = trva ? 'probíhá' : !vice ? DNY[a.od.getDay()]
         : dlouha || jinyMesic ? `do&nbsp;${a.do.getDate()}.&nbsp;${a.do.getMonth() + 1}.${a.do.getFullYear() !== a.od.getFullYear() ? '<br>' + a.do.getFullYear() : ''}`
         : `${DNY[a.od.getDay()]}–${DNY[a.do.getDay()]}`;
-      const probiha = a.od <= dnes && a.do >= dnes;
+      const probiha = !trva && a.od <= dnes && a.do >= dnes;
       html += `<article class="akce" id="karta-${esc(a.id)}">
-        <div class="datum"><b>${den}</b><span>${dny}</span></div>
+        <div class="datum${trva ? ' trva' : ''}"><b>${den}</b><span>${dny}</span></div>
         <div class="akce-obsah">
-          ${stitekDruhu(a)}<h3>${bezpecnyOdkaz(a.odkaz) ? `<a href="${esc(bezpecnyOdkaz(a.odkaz))}" target="_blank" rel="noopener" title="Pozvánka u pořadatele">${esc(a.nazev)}</a>` : esc(a.nazev)}${probiha ? '<span class="probiha">Probíhá</span>' : ''}${stitekNove(a)}</h3>
+          ${stitekDruhu(a)}<h3>${bezpecnyOdkaz(a.odkaz) ? `<a href="${esc(bezpecnyOdkaz(a.odkaz))}" target="_blank" rel="noopener" title="Pozvánka u pořadatele">${esc(a.nazev)}</a>` : esc(a.nazev)}${probiha ? `<span class="probiha">${vice ? 'Probíhá' : 'Dnes'}</span>` : ''}${stitekNove(a)}</h3>
           <p class="kde">${esc(fRozsah(a))}${a.cas ? ', ' + esc(a.cas) : ''} · ${esc([a.misto, a.obec].filter(Boolean).join(', '))}</p>
           ${a.popis ? `<p class="popis">${esc(a.popis)}</p>` : ''}
           <div class="odkazy">
