@@ -886,11 +886,9 @@
       elAkce.innerHTML = `<p class="prazdne">${archiv ? 'Archiv je zatím prázdný. Akce se sem přesunou samy, jakmile proběhnou.' : (druhFiltr ? 'V tomto výběru teď nejsou žádné nadcházející akce.' : 'Teď tu nejsou žádné nadcházející akce.')}</p>`;
       return;
     }
-    /* Co začalo dřív a ještě trvá, patří vždy do aktuálního měsíce: za akce s pevným dnem, dřív končící napřed. */
+    /* Co začalo dřív a ještě trvá, patří vždy na začátek aktuálního měsíce, dřív končící napřed. */
     const bezi = archiv ? [] : akce.filter((a) => a.od < dnes).sort((a, b) => a.do - b.do);
-    const tentoMesic = (a) => a.od.getMonth() === dnes.getMonth() && a.od.getFullYear() === dnes.getFullYear();
-    const nove = akce.filter((a) => !bezi.includes(a));
-    const poradi = [...nove.filter((a) => !archiv && tentoMesic(a)), ...bezi, ...nove.filter((a) => archiv || !tentoMesic(a))];
+    const poradi = [...bezi, ...akce.filter((a) => !bezi.includes(a))];
     let mesic = '', html = '';
     poradi.forEach((a) => {
       const trva = bezi.includes(a), zacatek = trva ? dnes : a.od;
