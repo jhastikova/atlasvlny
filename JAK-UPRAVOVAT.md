@@ -57,7 +57,7 @@ ve tvaru `49.21122;16.58471` a tlačítkem Zkopírovat. Vlož je do řádku na m
 - `text` – dvě až tři věty. Tvrzení výrobce uvést jako „podle výrobce“.
 - Zdroj je český, výjimečně anglický, a článek není starší než asi dva měsíce.
 - `odkaz`, `zdroj` – adresa zdroje (povinná) a jeho název; u cizího článku i jazyk, např. `Garland, anglicky`
-- `odkaz2`, `zdroj2` – nepovinný druhý zdroj
+- `odkaz2`, `zdroj2` – původní zdroj (muzeum, instituce, pořadatel), pokud `odkaz` vede na článek o něm
 - `plati_do` – nepovinné; po tomto dni zpráva sama zmizí (třeba pozvánka na festival)
 
 Středník uvnitř textu dát jen tehdy, když je celý text v uvozovkách. Na počítači je vidět šest nejnovějších zpráv, na telefonu tři, starší se ukážou tlačítkem „Další zprávy“.
