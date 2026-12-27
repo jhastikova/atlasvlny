@@ -440,3 +440,13 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
   body:not(.vlozeni) #filtry .chip-vse[aria-pressed=true]::before{filter:invert(1)}
 }
 @media (max-width:600px){.prepinac{margin-bottom:14px}}
+
+/* ---------- ladění: menší značky při oddálení, jemnější rám, doplňkové vrstvy na šedém podkladu ---------- */
+.mapa-zdalky .spendlik:not(.spendlik-maly) .ikona{width:22px;height:22px;margin:5px}
+.mapa-zdalky .spendlik .ikona svg{width:84%;height:84%}
+.chip[data-k=berani]:not([aria-pressed=true]),.chip[data-k=ravelry]:not([aria-pressed=true]){background:#f3f5f5}
+@media (min-width:901px){
+  body:not(.vlozeni) #filtry,body:not(.vlozeni) .hledani{border-color:#b4babc}
+  body:not(.vlozeni) #filtry .chip[data-k=berani]{border-left-color:#b4babc}
+}
+@media (max-width:600px){.mapa-zdalky .spendlik:not(.spendlik-maly) .ikona{width:20px;height:20px;margin:6px}}

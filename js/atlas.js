@@ -525,6 +525,10 @@
   const elPanel = document.getElementById('panel');
   const LIMIT_SEZNAMU = 15;
   let rozbalenySeznam = false, posledniVyber = '';
+  // Z dálky jsou značky menší, aby se v hustých místech méně překrývaly.
+  const velikostZnacek = () => mapa.getContainer().classList.toggle('mapa-zdalky', mapa.getZoom() < 9);
+  mapa.on('zoomend', velikostZnacek);
+  velikostZnacek();
   mapa.on('moveend', () => { if (!vybrany && !vlozeni) vykresliPanel(); });
   function vykresliPanel(vid) {
     vid = vid || viditelne();
