@@ -1,6 +1,9 @@
 /* Atlas vlny – aplikace mapy a kalendáře.
    Data jsou v souborech data/*.csv (oddělovač středník). Kód není potřeba měnit při přidávání záznamů. */
 {
+  /* obrázek v hlavičce se mění podle ročního období (prosinec až únor je zima) */
+  document.documentElement.dataset.obdobi = ['zima', 'jaro', 'leto', 'podzim'][Math.floor((new Date().getMonth() + 1) % 12 / 3)];
+
   const KATEGORIE = {
     chov:    { nazev: 'Farmy s vlnou', jeden: 'Farma s vlnou' },
     predeni: { nazev: 'Předení', jeden: 'Předení' },
