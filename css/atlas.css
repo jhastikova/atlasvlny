@@ -628,3 +628,12 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
 /* ---------- nadpisy sekcí jsou stejně velké jako název webu ---------- */
 .sekce h2{font-size:32px;line-height:1.15}
 @media (max-width:900px){.sekce h2{font-size:29px}}
+
+/* ---------- závěr stránky: ovečka ze záhlaví je dole ostříhaná a vlna je v klubíčku ---------- */
+.konec{display:block;width:360px;max-width:100%;overflow:visible;fill:none;stroke:var(--inkoust);stroke-width:1.3px;stroke-linecap:round;stroke-linejoin:round}
+.konec *{vector-effect:non-scaling-stroke}
+.konec circle{fill:var(--akcent);stroke:none}
+.konec ellipse,.konec .cupr,.konec g path:first-child{fill:#fff}
+#o-atlasu .sekce-in{position:relative}
+@media (min-width:1101px){.konec{position:absolute;right:0;bottom:0}}
+@media (max-width:1100px){.konec{margin:36px 0 0 auto}}
