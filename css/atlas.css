@@ -624,3 +624,7 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
 @media (max-width:900px){.eshop .srdce{grid-area:1/3/3/4}}
 @media (max-width:400px){.sekce-in>#eshop-radek-2 summary{font-size:15px;padding:11px 24px 10px 10px}.sekce-in>#eshop-radek-2 summary::after{right:9px}}
 @media (max-width:339px){.sekce-in>#eshop-radek-2{grid-template-columns:1fr}}
+
+/* ---------- nadpisy sekcí jsou stejně velké jako název webu ---------- */
+.sekce h2{font-size:32px;line-height:1.15}
+@media (max-width:900px){.sekce h2{font-size:29px}}
