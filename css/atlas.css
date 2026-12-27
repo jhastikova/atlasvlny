@@ -490,3 +490,12 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
   body:not(.vlozeni) #filtry .chip-vse[aria-pressed=true],body:not(.vlozeni) #filtry .chip-vse[aria-pressed=true]:hover{box-shadow:0 0 0 1px var(--inkoust)}
 }
 @media (max-width:600px){.kopecek{bottom:24px}}
+
+/* ---------- telefon: kategorie ve dvou řádcích, ať je jich vidět víc najednou ---------- */
+@media (max-width:600px){
+  body:not(.vlozeni) #filtry{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:max-content;gap:8px}
+  body:not(.vlozeni) #filtry .chip{width:100%;justify-content:flex-start;min-height:44px;padding-right:10px}
+  body:not(.vlozeni) #filtry .chip-vse{padding:0 14px}
+  body:not(.vlozeni) #filtry .pocet{display:none}
+}
+@media (max-width:900px){body:not(.vlozeni) .seznam:not(.rozbaleny){max-height:none;overflow:visible}}
