@@ -46,7 +46,7 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .ovladani{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
 .filtry{display:flex;flex-wrap:wrap;gap:8px}
 .filtry-zlom{flex-basis:100%;height:0}
-.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 0;border-radius:2px;border:1px solid #aeb6b8;overflow:hidden;background:var(--papir);color:var(--inkoust);font:inherit;font-size:15px;cursor:pointer}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 0;border-radius:2px;border:1px solid #848d90;overflow:hidden;background:var(--papir);color:var(--inkoust);font:inherit;font-size:15px;cursor:pointer}
 .chip:hover{border-color:var(--inkoust)}
 .chip .ikona{width:44px;height:44px;border-radius:0}
 .chip .ikona svg{width:28px;height:28px}
@@ -58,7 +58,7 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .chip[aria-pressed=true] .pocet{color:rgba(255,255,255,.7)}
 .chip[aria-pressed=true]{border-color:var(--inkoust)}
 .hledani{display:flex;gap:8px;flex-wrap:wrap}
-.pole input,.pole select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:2px;border:1px solid #aeb6b8;background:var(--papir);color:var(--inkoust);width:240px;max-width:100%}
+.pole input,.pole select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:2px;border:1px solid #848d90;background:var(--papir);color:var(--inkoust);width:240px;max-width:100%}
 
 /* ikony */
 .ikona{display:inline-grid;place-items:center;border-radius:2px;color:var(--inkoust);flex:none}
@@ -88,7 +88,7 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .stitek{background:var(--krem2);border-radius:2px;padding:3px 10px;font-size:13px}
 .vyber-znacek{position:relative;width:320px;max-width:100%}
 .vyber-znacek[hidden]{display:none}
-.vyber-znacek summary{list-style:none;cursor:pointer;font-size:16px;min-height:44px;padding:10px 34px 10px 12px;border-radius:2px;border:1px solid #aeb6b8;background:var(--papir);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
+.vyber-znacek summary{list-style:none;cursor:pointer;font-size:16px;min-height:44px;padding:10px 34px 10px 12px;border-radius:2px;border:1px solid #848d90;background:var(--papir);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
 .vyber-znacek summary::-webkit-details-marker{display:none}
 .vyber-znacek summary::after{content:"▾";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--sedy)}
 .vyber-znacek summary.aktivni{border-color:var(--inkoust);font-weight:600}
@@ -100,7 +100,7 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .vyber-polozka:hover{background:var(--krem2)}
 .vyber-polozka input{width:18px;height:18px;accent-color:var(--inkoust);flex:none;margin:0}
 .vyber-polozka span:first-of-type{flex:1}
-.vyber-polozka small{color:var(--sedy);font-size:12px}
+.vyber-polozka small{color:var(--sedy);font-size:13px}
 .vyber-polozka .pocet{color:var(--sedy);font-size:13px}
 .vyber-zrusit{justify-self:start;font:inherit;font-size:14px;background:none;border:0;text-decoration:underline;cursor:pointer;color:var(--inkoust);padding:4px 6px}
 .stitek-vybrany{background:var(--inkoust);color:#fff}
@@ -153,8 +153,8 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .akce p{margin:0 0 8px;max-width:70ch}
 .odkazy{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:15px}
 .odkazy button{background:none;border:0;padding:0;font:inherit;color:var(--zelena);text-decoration:underline;cursor:pointer}
-.nove{display:inline-block;background:#55702f;color:#fff;font-weight:600;font-size:12px;border-radius:2px;padding:2px 8px;margin-left:6px;vertical-align:middle}
-.probiha{display:inline-block;background:var(--k-akce);color:var(--inkoust);font-size:12px;border-radius:2px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.nove{display:inline-block;background:#55702f;color:#fff;font-weight:600;font-size:13px;border-radius:2px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.probiha{display:inline-block;background:var(--k-akce);color:var(--inkoust);font-size:13px;border-radius:2px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 
 /* vložení */
 .kod{background:var(--krem2);color:var(--inkoust);padding:14px 16px;border-radius:2px;overflow-x:auto;white-space:pre-wrap}
@@ -183,7 +183,7 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
   .chip-vse{padding:0 14px}
   .filtry-prepinac{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 14px;border-radius:2px;border:1px solid var(--linka);background:var(--papir);color:var(--inkoust);font:inherit;font-size:15px;cursor:pointer}
   .filtry-prepinac::before{content:"";width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E") center/contain no-repeat}
-  .filtry-prepinac::after{content:"▾";margin-left:auto;font-size:12px;color:var(--sedy)}
+  .filtry-prepinac::after{content:"▾";margin-left:auto;font-size:13px;color:var(--sedy)}
   .filtry-prepinac[aria-expanded=true]::after{content:"▴"}
   .ovladani:not(.filtry-otevrene) .hledani{display:none}
   body.vlozeni .filtry-prepinac{display:none}
@@ -217,7 +217,7 @@ body.vlozeni .panel:empty{display:none}
 #akce .mesic{color:var(--inkoust);font-family:var(--nadpis);font-weight:400;font-size:26px;margin:2em 0 0;padding-bottom:8px;border-bottom:1px solid var(--inkoust)}
 #akce .mesic:first-child{margin-top:28px}
 
-.datum span{display:inline-block;margin-top:6px;background:var(--k-akce);border-radius:2px;padding:1px 9px;font-size:12px;color:var(--inkoust)}
+.datum span{display:inline-block;margin-top:6px;background:var(--k-akce);border-radius:2px;padding:1px 9px;font-size:13px;color:var(--inkoust)}
 .datum span:has(br){border-radius:2px;line-height:1.35;padding:3px 9px}
 .panel .odkazy button{background:none;border:0;padding:0;font:inherit;color:var(--inkoust);text-decoration:underline;cursor:pointer}
 .dokal{position:relative;display:inline-block}
@@ -234,7 +234,7 @@ body.vlozeni .panel:empty{display:none}
 .oteviraci-stav.je-otevreno{color:#4c6a26}
 .oteviraci-stav.je-otevreno::before{background:#6f8a4a}
 .panel h3+.oteviraci-stav{margin:-.2em 0 .6em;font-size:14px}
-.seznam .oteviraci-stav{display:flex;font-size:12px;margin-top:2px}
+.seznam .oteviraci-stav{display:flex;font-size:13px;margin-top:2px}
 table.doba{border-collapse:collapse;font-size:14px;width:100%}
 table.doba th{text-align:left;font-weight:400;color:var(--sedy);padding:3px 12px 3px 0;white-space:nowrap;width:1%}
 table.doba td{padding:3px 0}
@@ -247,7 +247,7 @@ table.doba tr.dnes th,table.doba tr.dnes td{font-weight:600;color:var(--inkoust)
 .plemeno img{width:84px;height:84px;border-radius:2px;object-fit:cover;background:var(--krem2)}
 .plemeno strong{display:block;font-size:15px}
 .plemeno p{margin:4px 0 6px;font-size:14px;line-height:1.4}
-.plemeno small{font-size:12px;color:var(--sedy)}
+.plemeno small{font-size:13px;color:var(--sedy)}
 .plemeno small a{color:var(--sedy)}
 .plemeno-vybrane{border-color:var(--inkoust)}
 .cela-mapa a,.kde-jsem a{display:flex;align-items:center;justify-content:center;color:var(--inkoust)}
@@ -268,7 +268,7 @@ table.doba tr.dnes th,table.doba tr.dnes td{font-weight:600;color:var(--inkoust)
 .znacky-eshopu{font-size:13px;color:var(--sedy);margin:6px 0 0}
 .znacky-eshopu strong{color:var(--inkoust);font-weight:600}
 
-.druh{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.02em;border-radius:2px;padding:2px 8px;margin:0 0 4px;background:var(--krem2);color:var(--inkoust)}
+.druh{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.02em;border-radius:2px;padding:2px 8px;margin:0 0 4px;background:var(--krem2);color:var(--inkoust)}
 .akce .druh{display:table}
 .kat .druh{margin:0 0 0 6px}
 .druh-kurz{background:#f0d5d0}
@@ -276,7 +276,7 @@ table.doba tr.dnes th,table.doba tr.dnes td{font-weight:600;color:var(--inkoust)
 .druh-trh{background:#f3e5b4}
 .druh-setkani{background:#d3e4ec}
 .filtr-druhu{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.filtr-druhu button{font:inherit;font-size:14px;border:1px solid #aeb6b8;background:var(--papir);border-radius:2px;padding:6px 12px;min-height:36px;cursor:pointer;color:var(--inkoust)}
+.filtr-druhu button{font:inherit;font-size:14px;border:1px solid #848d90;background:var(--papir);border-radius:2px;padding:6px 12px;min-height:36px;cursor:pointer;color:var(--inkoust)}
 .filtr-druhu button[aria-pressed=true]{background:var(--inkoust);color:#fff;border-color:var(--inkoust)}
 .sdilet .dokal-menu{min-width:220px}
 
@@ -307,12 +307,6 @@ table.doba tr.dnes th,table.doba tr.dnes td{font-weight:600;color:var(--inkoust)
   body:not(.vlozeni) .panel{border:0;padding:0 8px 0 0}
   body:not(.vlozeni) .mapa-mrizka{gap:32px}
 }
-/* z dálky jen malé barevné vzorky, ikony se ukážou po přiblížení */
-.mapa-oddalena .spendlik:not(:has(.k-ravelry)):not(.vybrany){width:28px!important;height:28px!important;margin:-14px 0 0 -14px!important;display:grid!important;place-items:center}
-.mapa-oddalena .spendlik:not(:has(.k-ravelry)):not(.vybrany) .ikona{width:15px;height:15px;margin:0;border:1px solid #fff;border-radius:1px;box-shadow:0 0 0 .5px rgba(27,29,30,.55)}
-.mapa-oddalena .spendlik:not(:has(.k-ravelry)):not(.vybrany) .ikona svg{display:none}
-.mapa-oddalena .spendlik.spendlik-maly:not(.vybrany) .ikona{width:8px;height:8px}
-.mapa-oddalena .spendlik:not(:has(.k-ravelry)):not(.vybrany):hover .ikona{width:20px;height:20px}
 
 /* ---------- barva jen jako akcent: malý vzorek vedle linkové ikony ---------- */
 .chip .ikona,.seznam .ikona,.panel .kat .ikona{background-color:transparent;background-image:linear-gradient(var(--barva),var(--barva));background-size:14px 14px;background-position:0 50%;background-repeat:no-repeat;border-radius:0;justify-items:end;color:inherit}
@@ -348,3 +342,43 @@ h2{font-size:clamp(30px,3vw,40px)}
   body:not(.vlozeni) .hledani .vyber-znacek{border-left:1px solid var(--linka)}
 }
 @media (max-width:900px){.znacka{align-items:flex-start}.znacka svg{width:36px;height:36px}.znacka strong{font-size:34px}}
+
+/* ---------- krajina: jedna nit z loga vede v kopcích pod hlavičkou ---------- */
+.hlavicka{background:#fff;backdrop-filter:none;border-bottom:0}
+.krajina{position:absolute;top:100%;right:0;left:calc(max(3vw,14px,(100vw - 1320px)/2) + 22px);height:34px;pointer-events:none}
+.nit{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.nit-zem{fill:#fff}
+.nit-cara{fill:none;stroke:var(--inkoust);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.ovce{position:absolute;width:26px;height:26px;fill:#fff;stroke:var(--inkoust);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;transform:translate(-50%,-77%)}
+.ovce-1{left:62%;top:7.5px}
+.ovce-2{left:65.4%;top:6px;width:21px;height:21px}
+.ovce-3{left:21.5%;top:10px;width:23px;height:23px}
+.mapa-sekce{padding-top:44px}
+html{scroll-padding-top:90px}
+.filtr-druhu button{min-height:40px}
+.odkazy a,.odkazy button,.odkazy summary{display:inline-block;padding-block:6px}
+@media (max-width:900px){.krajina{left:calc(max(3vw,14px) + 18px)}}
+@media (max-width:600px){.ovce-3{display:none}}
+/* bílá plocha vlevo od klubíčka, aby pod hlavičkou neprosvítal posouvaný obsah */
+.krajina::before{content:"";position:absolute;top:0;right:100%;width:100vw;height:26px;background:#fff}
+@media (min-width:601px){html{scroll-padding-top:78px}}
+@media (min-width:901px){
+  body:not(.vlozeni) #filtry .chip-vse::before{content:"";grid-area:1/1;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%231b1d1e' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='16' cy='16' r='13.5'/%3E%3Cpath d='M6 14c6-5 14-5 20 2M5 19c7-4 15-3 21 3M9 8c5 1 11 6 13 18'/%3E%3C/svg%3E") center/contain no-repeat}
+}
+/* telefon: menu je pod názvem, nit proto začíná až u levého okraje obrazovky */
+@media (max-width:600px){
+  .hlavicka{position:relative}
+  .krajina{left:-7vw;height:30px}
+  .krajina::before{display:none}
+  .mapa-sekce{padding-top:42px}
+  html{scroll-padding-top:12px}
+}
+
+/* značky na mapě: ikona je vždy vidět, barva pod ní je zesvětlená, aby byla kresba čitelná */
+.spendlik .ikona{width:27px;height:27px;margin:2.5px;background:color-mix(in srgb,var(--barva) 62%,#fff);border:1px solid #fff;box-shadow:0 0 0 1px rgba(27,29,30,.55)}
+.spendlik .ikona svg{width:82%;height:82%;stroke-width:1.6}
+.spendlik.spendlik-maly .ikona{margin:0}
+.spendlik.vybrany .ikona{background:var(--barva);box-shadow:0 0 0 2px var(--inkoust)}
+@media (max-width:600px){.spendlik .ikona{width:23px;height:23px;margin:4.5px}}
+@media (min-width:601px){.sekce{border-top-color:transparent!important}}
+@media (max-width:600px){.ovce-1{left:61%;top:7px}.ovce-2{left:68.5%;top:6.5px}}
