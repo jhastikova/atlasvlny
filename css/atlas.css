@@ -721,8 +721,6 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
 [data-obdobi=leto] .kopecek .srst{display:none}
 .kopecek .strih path:not(.cupr):not(:first-child){fill:none}
 .kopecek .obdobi :is(path,circle){fill:none;stroke:var(--inkoust);stroke-width:1.2px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.kopecek .zima circle{fill:var(--akcent)}
-.kopecek .zima .mrkev{fill:#e8a066;stroke:none}
 .kopecek .jaro .kvet{fill:#e3a79c}
 .kopecek .leto circle{fill:#e0cc7c}
 .kopecek .podzim .list{fill:#d99560}
