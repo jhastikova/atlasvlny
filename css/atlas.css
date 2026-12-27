@@ -699,3 +699,4 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
 @media (min-width:769px) and (max-width:1170px){.kopecek{display:none}}
 /* Pojistka: od 851 px se hlavička nikdy nezalomí, v úzkém místě ustoupí kopeček */
 @media (min-width:851px){.hlavicka-in{flex-wrap:nowrap}.znacka,.menu{flex:none}.kopecek{flex:0 1 auto;min-width:0}}
+@media (min-width:901px){.dalsi-aktuality{width:auto;padding:0 20px;margin-top:12px}}
