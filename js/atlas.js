@@ -175,6 +175,19 @@
   const pocetDalsich = () => (document.querySelector('#eshop-zeme [aria-pressed=true]')?.dataset.zeme ? 1 : 0)
     + (uzkyDispley.matches ? document.querySelectorAll('#eznacka-seznam :checked, #epomucka-seznam :checked').length : 0) + (document.getElementById('eshop-hledat').value.trim() ? 1 : 0);
   const napis = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+  // Řádek tlačítek, který se nevejde na šířku: na kraji ukáže šipku, dokud je kam posouvat.
+  const POSUVNE = [...document.querySelectorAll('.posun-dal')].map((sipka) => [sipka.previousElementSibling, sipka]);
+  const obnovSipky = () => POSUVNE.forEach(([radek, sipka]) => {
+    const zbyva = radek.scrollWidth - radek.clientWidth - radek.scrollLeft > 6 && getComputedStyle(radek).overflowX === 'auto';
+    sipka.hidden = !zbyva;
+    radek.classList.toggle('ma-dalsi', zbyva);
+    radek.classList.toggle('ma-predchozi', radek.scrollLeft > 6);
+  });
+  POSUVNE.forEach(([radek, sipka]) => {
+    radek.addEventListener('scroll', obnovSipky, { passive: true });
+    new ResizeObserver(obnovSipky).observe(radek);
+    sipka.addEventListener('click', () => radek.scrollBy({ left: radek.clientWidth * 0.7, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  });
   const obnovListy = () => {
     const okraj = elHlavicka.getBoundingClientRect().bottom;
     LISTY.forEach((l) => {
@@ -199,6 +212,7 @@
         l.elRadek.scrollLeft = zapnuty ? zapnuty.getBoundingClientRect().left - l.elRadek.getBoundingClientRect().left - 60 : 0;
       }
     });
+    obnovSipky();
   };
   uzkyDispley.addEventListener('change', () => { LISTY.forEach(zRadku); obnovListy(); });
   if (elHlavicka && !vlozeni) LISTY.forEach((l) => {
