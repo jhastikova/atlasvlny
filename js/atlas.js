@@ -247,7 +247,7 @@
   if (elHlavicka && !vlozeni) {
     const odkazy = [...elHlavicka.querySelectorAll('.menu a[href^="#"]')].map((a) => [a, document.querySelector(a.hash)]);
     const oznacSekci = () => {
-      const okraj = elHlavicka.getBoundingClientRect().bottom, hranice = okraj + (innerHeight - okraj) * 0.3;
+      const okraj = elHlavicka.getBoundingClientRect().bottom, hranice = okraj + Math.min((innerHeight - okraj) * 0.3, 200);
       const dole = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
       let ted = 0;
       odkazy.forEach(([, sekce], i) => { if (dole || sekce.getBoundingClientRect().top <= hranice) ted = i; });
@@ -478,7 +478,8 @@
   /* ---------- načtení dat ---------- */
   const nacti = (soubor) => fetch(soubor, { cache: 'no-cache' }).then((r) => r.ok ? r.text() : '').then(nactiCSV).catch(() => []);
 
-  Promise.all([nacti('data/mista.csv'), nacti('data/akce.csv'), nacti('data/ravelry.csv'), nacti('data/plemena.csv'), nacti('data/eshopy.csv'), nacti('data/berani.csv')]).then(([mista, akce, ravelry, plemena, eshopy, berani]) => {
+  Promise.all([nacti('data/mista.csv'), nacti('data/akce.csv'), nacti('data/ravelry.csv'), nacti('data/plemena.csv'), nacti('data/eshopy.csv'), nacti('data/berani.csv'), nacti('data/aktuality.csv')]).then(([mista, akce, ravelry, plemena, eshopy, berani, aktuality]) => {
+    vykresliAktuality(aktuality);
     ESHOPY = eshopy.filter((e) => e.nazev && bezpecnyOdkaz(e.web));
     plemena.forEach((p) => { if (p.plemeno) PLEMENA[p.plemeno.trim()] = p; });
     mista.forEach((m) => {
@@ -764,8 +765,12 @@
     }
   }
 
+  /* Odkaz na sekci: až se seznamy nad ní načtou, vrátí se na její začátek, pokud mezitím člověk sám neposunul stránku. */
+  let posunuto = false;
+  ['wheel', 'touchmove', 'keydown'].forEach((t) => addEventListener(t, () => { posunuto = true; }, { once: true, passive: true }));
   function otevriZHashe() {
     const h = decodeURIComponent(location.hash.slice(1));
+    if (/^(aktuality|akce|eshopy|o-atlasu)$/.test(h)) { if (!posunuto) document.getElementById(h).scrollIntoView({ behavior: 'instant' }); return; }
     if (!/^[marb]-/.test(h)) return;
     const z = zaznamy.find((x) => x.id === h);
     if (!z) return;
@@ -924,6 +929,29 @@
       document.getElementById('mapa').scrollIntoView();
       vyber(zaznamy.find((z) => z.id === b.dataset.mapa), true);
     }));
+  }
+
+  /* ---------- aktuality (data/aktuality.csv): nejnovějších šest, na mobilu tři, zbytek po klepnutí ---------- */
+  const nezlom = (s) => esc(s).replace(/(^|\s)([ksvzouai])\s/gi, '$1$2&nbsp;');
+  function vykresliAktuality(radky) {
+    const sekce = document.getElementById('aktuality'), dalsi = document.getElementById('dalsi-aktuality');
+    if (!sekce) return;
+    const zpravy = radky.filter((z) => z.nadpis && bezpecnyOdkaz(z.odkaz) && !(datum(z.plati_do) < dnes && z.plati_do))
+      .map((z, i) => ({ ...z, i, kdy: datum(z.datum) })).sort((a, b) => b.kdy - a.kdy || a.i - b.i);
+    const zdroj = (odkaz, nazev) => bezpecnyOdkaz(odkaz) ? `<a href="${esc(bezpecnyOdkaz(odkaz))}" target="_blank" rel="noopener">${esc(nazev)}</a>` : '';
+    document.getElementById('seznam-aktualit').innerHTML = zpravy.map((z) => `<details class="aktualita" id="z-${esc(z.id)}">
+        <summary><span class="rubrika">${esc(z.rubrika)}</span><h3>${nezlom(z.nadpis)}</h3></summary>
+        <p>${nezlom(z.text)}</p>
+        <p class="zdroj">${[zdroj(z.odkaz, z.zdroj), zdroj(z.odkaz2, z.zdroj2)].filter(Boolean).join('')}<span>${fDatum(z.kdy)}</span></p>
+      </details>`).join('');
+    dalsi.hidden = zpravy.length <= 3;
+    dalsi.classList.toggle('jen-mobil', zpravy.length <= 6);
+    dalsi.addEventListener('click', () => {
+      const prvni = [...sekce.querySelectorAll('.aktualita')].find((x) => !x.offsetParent);
+      sekce.classList.add('vse'); dalsi.hidden = true;
+      if (prvni) prvni.querySelector('summary').focus({ preventScroll: true });
+    });
+    sekce.classList.toggle('prazdna', !zpravy.length);
   }
 
   /* ---------- e-shopy (data/eshopy.csv), samostatný seznam mimo mapu ---------- */
