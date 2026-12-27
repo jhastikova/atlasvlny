@@ -130,12 +130,12 @@
   const LISTY = [
     { id: 'akce', seznam: 'seznam-akci', znacky: '.mesic', radek: ['filtr-druhu'], dalsi: [],
       vyber: () => document.querySelector('#tab-archiv[aria-selected=true]') ? 'Archiv' : '' },
-    { id: 'eshopy', seznam: 'seznam-eshopu', znacky: '.eshop-pismeno:not(:empty)', radek: ['eshop-radek-1'], dalsi: ['eshop-zeme', 'eshop-radek-2'],
+    { id: 'eshopy', seznam: 'seznam-eshopu', znacky: '.eshop-pismeno:not(:empty)', radek: ['eshop-radek-1'], vyberyZnacek: ['eznacka-obal', 'epomucka-obal'], dalsi: ['eshop-zeme', 'eshop-radek-2'],
       vyber: () => document.getElementById('eshop-pocet').textContent },
   ].map((l) => {
     const el = document.getElementById(`lista-${l.id}`), najdi = (t) => el.querySelector(t);
     return { ...l, el, elSeznam: document.getElementById(l.seznam), elKde: najdi('.lista-kde'), elVyber: najdi('.lista-vyber'), elRadek: najdi('.lista-radek'),
-      elPanel: najdi('.lista-filtry'), tlacitko: najdi('.lista-tlacitko'), vRadku: null, vPanelu: null, dotyk: 0 };
+      elZnacky: najdi('.lista-znacky'), elPanel: najdi('.lista-filtry'), tlacitko: najdi('.lista-tlacitko'), vRadku: null, vPanelu: null, dotyk: 0 };
   });
   // Filtry se do lišty přesouvají celé, takže si drží výběr. Na původním místě drží výšku prázdný prvek.
   const presun = (udelej) => {
@@ -146,6 +146,7 @@
   const vezmi = (idcka, cil) => idcka.map((id) => {
     const f = document.getElementById(id), misto = document.createElement('div'), st = getComputedStyle(f);
     misto.style.cssText = `width:${f.offsetWidth}px;height:${f.getBoundingClientRect().height}px;margin:${st.margin}`;
+    misto.className = 'lista-misto';
     f.replaceWith(misto); cil.append(f);
     return [f, misto];
   });
@@ -159,9 +160,20 @@
     presun(() => { l.vPanelu = vezmi(l.dalsi, l.elPanel); });
     l.el.classList.add('otevrena'); l.tlacitko.setAttribute('aria-expanded', 'true');
   };
-  // Kolik filtrů schovaných pod tlačítkem Další je právě zapnutých.
+  // Značky jsou na počítači přímo v liště, na mobilu v panelu pod tlačítkem Značky.
+  const doRadku = (l) => presun(() => {
+    l.vRadku = vezmi(l.radek, l.elRadek);
+    if (l.vyberyZnacek && !uzkyDispley.matches) l.vRadku.push(...vezmi(l.vyberyZnacek, l.elZnacky));
+  });
+  const zRadku = (l) => {
+    zavriPanel(l);
+    if (!l.vRadku) return;
+    l.el.querySelectorAll('details[open]').forEach((d) => { d.open = false; });
+    presun(() => vrat(l.vRadku)); l.vRadku = null;
+  };
+  // Kolik filtrů schovaných pod tlačítkem je právě zapnutých.
   const pocetDalsich = () => (document.querySelector('#eshop-zeme [aria-pressed=true]')?.dataset.zeme ? 1 : 0)
-    + document.querySelectorAll('#eznacka-seznam :checked, #epomucka-seznam :checked').length + (document.getElementById('eshop-hledat').value.trim() ? 1 : 0);
+    + (uzkyDispley.matches ? document.querySelectorAll('#eznacka-seznam :checked, #epomucka-seznam :checked').length : 0) + (document.getElementById('eshop-hledat').value.trim() ? 1 : 0);
   const napis = (el, text) => { if (el.textContent !== text) el.textContent = text; };
   const obnovListy = () => {
     const okraj = elHlavicka.getBoundingClientRect().bottom;
@@ -169,25 +181,26 @@
       const r = l.elSeznam.getBoundingClientRect();
       const je = r.top < okraj + vyskaListy() + (l.vRadku ? 30 : 8) && r.bottom > okraj + vyskaListy() + 40;
       l.el.classList.toggle('je', je);
-      if (!je) { zavriPanel(l); if (l.vRadku) { presun(() => vrat(l.vRadku)); l.vRadku = null; l.elSeznam.style.minHeight = ''; } return; }
+      if (!je) { if (l.vRadku) l.elSeznam.style.minHeight = ''; zRadku(l); return; }
       let kde = '';
       for (const el of l.elSeznam.querySelectorAll(l.znacky)) { if (el.getBoundingClientRect().top > okraj + vyskaListy() + 18) break; kde = el.textContent; }
       napis(l.elKde, kde); napis(l.elVyber, l.vyber());
       if (l.tlacitko) {
         const n = pocetDalsich();
         napis(l.tlacitko.querySelector('.lista-pocet'), n ? ` (${n})` : '');
-        l.tlacitko.setAttribute('aria-label', n ? `Další filtry, zapnuté: ${n}` : 'Další filtry');
+        l.tlacitko.setAttribute('aria-label', (uzkyDispley.matches ? 'Značky a další filtry' : 'Další filtry') + (n ? `, zapnuté: ${n}` : ''));
         l.tlacitko.classList.toggle('zapnute', n > 0);
         l.elPanel.dataset.pocet = l.vyber();
       }
       if (!l.vRadku) {
-        presun(() => { l.vRadku = vezmi(l.radek, l.elRadek); });
+        doRadku(l);
         // Zapnutý filtr ať je v posuvném řádku hned vidět.
         const zapnuty = l.elRadek.querySelector('[aria-pressed=true]');
         l.elRadek.scrollLeft = zapnuty ? zapnuty.getBoundingClientRect().left - l.elRadek.getBoundingClientRect().left - 60 : 0;
       }
     });
   };
+  uzkyDispley.addEventListener('change', () => { LISTY.forEach(zRadku); obnovListy(); });
   if (elHlavicka && !vlozeni) LISTY.forEach((l) => {
     if (l.tlacitko) {
       l.tlacitko.addEventListener('click', () => { if (l.vPanelu) zavriPanel(l); else otevriPanel(l); });
@@ -915,9 +928,10 @@
   const seznamZ = (s) => String(s || '').split(',').map((x) => x.trim()).filter(Boolean);
   /* Jedna řada filtrů: Vše, materiál a pomůcky. Vše zruší výběr v obou skupinách. */
   const tlOblibene = document.getElementById('eshop-oblibene');
+  const KRATCE = { cesani: 'Česání', plsteni: 'Plstění', stavy: 'Stavy' }; // v liště sekce je málo místa
   function eshopChipy() {
     const el = document.getElementById('eshop-sortiment'); if (!el) return;
-    const chip = (sk, k, n, on) => `<button type="button" class="chip chip-vse" data-sk="${sk}" data-k="${k}" aria-pressed="${on}"><span>${n}</span></button>`;
+    const chip = (sk, k, n, on) => `<button type="button" class="chip chip-vse" data-sk="${sk}" data-k="${k}" aria-pressed="${on}"${KRATCE[k] ? ` aria-label="${n}" title="${n}"` : ''}><span${KRATCE[k] ? ` data-kratce="${KRATCE[k]}"` : ''}>${n}</span></button>`;
     el.innerHTML = chip('', 'vse', 'Vše', !eFiltr.sortiment.size && !eFiltr.pomucky.size)
       + Object.entries(SORTIMENT).map(([k, n]) => chip('sortiment', k, n, eFiltr.sortiment.has(k))).join('')
       + Object.entries(POMUCKY).map(([k, n]) => chip('pomucky', k, n, eFiltr.pomucky.has(k))).join('');
@@ -961,8 +975,8 @@
     });
     return v;
   }
-  const E_VYBERY = [eshopVyber('eznacka', 'znacky', 'Všechny značky příze', (x) => RADY[x]),
-    eshopVyber('epomucka', 'znacky_pomucek', 'Všechny značky pomůcek', (x) => KOLOVRATKY.has(x) ? 'kolovrátky' : 'jehlice a pomůcky')].filter(Boolean);
+  const E_VYBERY = [eshopVyber('eznacka', 'znacky', 'Značky příze', (x) => RADY[x]),
+    eshopVyber('epomucka', 'znacky_pomucek', 'Značky pomůcek', (x) => KOLOVRATKY.has(x) ? 'kolovrátky' : 'jehlice a pomůcky')].filter(Boolean);
   const kratkySeznam = (x, n) => x.length <= n ? x.join(', ') : `${x.slice(0, n).join(', ')} a ${x.length - n} dalších`;
   /* Písmeno pro abecední seznam: háčkovaná písmena a Ch jsou v české abecedě samostatná. */
   function pismenoAbecedy(nazev) {
