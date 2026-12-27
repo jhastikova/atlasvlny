@@ -512,10 +512,26 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
 .lista-in{position:absolute;inset:0 calc(-1*max(3vw,14px)) auto;height:42px;padding:0 max(3vw,14px);display:flex;align-items:center;gap:8px 14px;background:#fff;font-size:15px;white-space:nowrap;visibility:hidden}
 .lista-in::after{content:"";position:absolute;inset:auto max(3vw,14px) 0;height:1px;background:var(--inkoust)}
 .lista.je .lista-in{visibility:visible}
-.lista strong{font-weight:600}
+.lista a.lista-nazev{font-weight:600;color:var(--inkoust);text-decoration:none;padding:10px 0}
+.lista a.lista-nazev:hover{text-decoration:underline}
 .lista-kde{font-weight:600}
 .lista-kde:not(:empty)::before{content:"";display:inline-block;width:1px;height:16px;background:#b4babc;margin-right:14px;vertical-align:-2px}
 .lista-vyber{color:var(--sedy);overflow:hidden;text-overflow:ellipsis}
-.lista a{margin-left:auto;color:var(--inkoust);padding:10px 0}
 #seznam-akci>*,#seznam-eshopu>*{scroll-margin-top:42px}
+#seznam-akci,#seznam-eshopu{min-height:140px}
 @media (max-width:600px){.lista-in{font-size:14px;gap:10px}.lista-kde:not(:empty)::before{margin-right:10px}}
+/* filtry se do lišty stěhují: v kalendáři na počítači rovnou do řádku, jinde do rozbaleného panelu */
+.lista-tlacitko{margin-left:auto;flex:none;font:inherit;color:var(--inkoust);background:#fff;border:1px solid #848d90;border-radius:2px;min-height:32px;padding:0 12px;cursor:pointer}
+.lista-tlacitko::after{content:"▾";margin-left:8px;font-size:12px;color:var(--sedy)}
+.lista-tlacitko[aria-expanded=true]{background:var(--vyber);border-color:var(--inkoust)}
+.lista-tlacitko[aria-expanded=true]::after{content:"▴"}
+.lista-filtry{display:none;position:absolute;inset:100% 0 auto;padding:14px max(3vw,14px) 10px;background:#fff;border-bottom:1px solid var(--inkoust);box-shadow:0 10px 18px -12px rgba(27,29,30,.35);white-space:normal;visibility:inherit}
+.lista.otevrena .lista-filtry{display:block}
+.lista-filtry .prepinac{margin:0 0 10px}
+.lista-filtry .filtr-druhu{margin:0 0 4px}
+.lista.v-radku .lista-tlacitko{display:none}
+.lista.v-radku .lista-filtry{display:block;position:static;margin-left:auto;padding:0;border:0;box-shadow:none}
+.lista.v-radku .filtr-druhu{margin:0;flex-wrap:nowrap}
+.lista.v-radku .filtr-druhu button{min-height:30px;padding:0 10px}
+@media (max-width:900px){.lista-filtry{max-height:calc(100dvh - var(--lista-top,78px) - 60px);overflow-y:auto}}
+@media (max-width:900px){.lista-filtry .vyber-menu{position:static;width:100%;max-width:none;margin-top:6px;box-shadow:none}}
