@@ -382,3 +382,36 @@ html{scroll-padding-top:90px}
 @media (max-width:600px){.spendlik .ikona{width:23px;height:23px;margin:4.5px}}
 @media (min-width:601px){.sekce{border-top-color:transparent!important}}
 @media (max-width:600px){.ovce-1{left:61%;top:7px}.ovce-2{left:68.5%;top:6.5px}}
+
+/* ---------- e-shopy jako abecední adresář: řádky a sloupce místo boxů ---------- */
+.seznam-eshopu{display:block;margin-top:16px;border-bottom:1px solid var(--linka)}
+.eshop{display:grid;grid-template-columns:52px minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1.3fr) 44px;gap:0 28px;align-items:start;border:0;border-radius:0;padding:0}
+.eshop>*{padding:14px 0 16px}
+.eshop>:not(.eshop-pismeno){border-top:1px solid var(--linka);align-self:stretch}
+.eshop>:not(.eshop-pismeno):not(:last-child){margin-right:-28px;padding-right:28px}
+.eshop-prvni>*,.eshop-prvni>:not(.eshop-pismeno){border-top:1px solid var(--inkoust)}
+.eshop-prvni>.eshop-pismeno{margin-right:-28px}
+.eshop-pismeno{font-family:var(--nadpis);font-size:30px;line-height:1;letter-spacing:-.02em}
+.eshop h3{font-size:19px;padding:0}
+.eshop h3 a{text-decoration-thickness:1px;text-underline-offset:3px}
+.eshop .kde{margin:3px 0 0}
+.eshop p{margin:0}
+.eshop .prodava{font-weight:600}
+.eshop .prodava+p{margin-top:3px}
+.eshop .znacky-eshopu{font-size:14px}
+.eshop .znacky-eshopu+.znacky-eshopu{margin-top:4px}
+.eshop .srdce{position:static;width:44px;height:auto;border-radius:0;padding-top:10px;place-items:start center}
+.eshop .srdce:hover{background:none;color:var(--cihla)}
+@media (max-width:900px){
+  .eshop{grid-template-columns:34px minmax(0,1fr) 44px;gap:0 10px}
+  .eshop>*,.eshop>:not(.eshop-pismeno):not(:last-child){margin-right:0;padding:0}
+  .eshop>:not(.eshop-pismeno){border-top:0}
+  .eshop{border-top:1px solid var(--linka);padding:12px 0 14px}
+  .eshop.eshop-prvni{border-top-color:var(--inkoust)}
+  .eshop-prvni>*,.eshop-prvni>:not(.eshop-pismeno){border-top:0}
+  .eshop-pismeno{grid-area:1/1;font-size:26px}
+  .eshop-kdo{grid-area:1/2}
+  .eshop .srdce{grid-area:1/3;height:44px;padding:0;margin-top:-8px;place-items:center}
+  .eshop-co,.eshop-znacky{grid-column:2/4}
+  .eshop-co:has(p),.eshop-znacky:has(p){margin-top:6px!important}
+}
