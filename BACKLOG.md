@@ -3,6 +3,7 @@
 Nápady a úkoly, které ještě čekají na data nebo na rozhodnutí.
 
 - **Tkaní** – kategorie na mapě je hotová (žlutá `#d6b84c`), zatím jen Šumavská dílna. Další tkadleny a dílny dodá Jana.
+- **Plstění** (návrh 29. 12. 2026) – na mapě pro něj není kategorie. Na webu Krásná práce jsou dvě plstířky, které zpracovávají vlnu od ovce: Ivana Langrová (Malá Bystřice) a Ira Smolková (Hradec Králové, aktuálnost neověřená). Rozhodne Jana.
 - **Plemena ovcí u e-shopů** – u přízí, česanců a rouna uvádět plemeno (např. valaška, shetlandská ovce) a filtrovat podle něj, stejně jako u chovatelů na mapě.
 - **Další chovatelé shetlandů** (seznam na shetlandskaovce.cz/chovatele-so/), bez webu nebo bez nabídky vlny: Farma Mrákotice (Sedlec-Prčice), Spolek Krásná Světlá (Lhota pod Hořičkami, svetlaovecka.org nejde), Farma Lysá nad Labem, Toušeňská zahrada (Lázně Toušeň, jen med). Ověřit, jestli prodávají rouno.
   - **Přehled plemenných beranů SCHOK k 31. 12. 2025** (zdroj: https://schok.cz/ovce/registr-plemeniku/ ; stažený soubor uložený mimo repozitář v projektových souborech, protože obsahuje jména, adresy a telefony soukromých chovatelů – do Atlasu z něj nic osobního bez souhlasu nedávat). 6 130 beranů, 2 141 hospodářství. Počet chovů u vlnařsky zajímavých plemen: shetlandská 16, valašská 77, šedá vřesová 82, šumavská 45, romney 96, zwartbles 160, jacob 8, ouessantská 85, romanovská 86, kerry hill 34, merinolandschaf 33. Využití: oslovit chovatele vlnařských plemen, jestli prodávají rouno, a se souhlasem je dát na mapu (jen obec).
