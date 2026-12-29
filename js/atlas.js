@@ -33,6 +33,11 @@
   const vseZakladni = () => ZAKLADNI.every((k) => zapnute.has(k));
 
   const parametry = new URLSearchParams(location.search);
+  /* Odkazy z newsletteru: ?akce=<id> otevře akci v kalendáři, ?akce=vse celý kalendář. Outlook část adresy za # zahazuje, proto parametr. */
+  if (parametry.has('akce')) {
+    const id = parametry.get('akce');
+    history.replaceState(null, '', location.pathname + '#' + (!id || id === 'vse' ? 'akce' : 'karta-a-' + encodeURIComponent(id)));
+  }
   const vlozeni = parametry.has('vlozeni');
   if (vlozeni) document.body.classList.add('vlozeni');
 
