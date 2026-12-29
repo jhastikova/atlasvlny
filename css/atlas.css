@@ -737,3 +737,4 @@ h2{font-weight:600;letter-spacing:-.04em;font-size:clamp(32px,3.4vw,46px)}
 .odber-odkaz{margin:24px 0 0}
 .odber.sekce{padding-block:clamp(24px,2.4vw,34px);background:#eef5f7}
 @media (max-width:850px){.odber .sekce-in{grid-template-columns:minmax(0,1fr)}}
+.akce.zvolena{background:#eef5f7;box-shadow:0 0 0 12px #eef5f7}
