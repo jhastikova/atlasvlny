@@ -7,7 +7,7 @@
 <meta name="description" content="Mapa lidí, míst a akcí kolem vlny v Česku a na Slovensku: farmy s vlnou, předení, barvení, tkaní, přádelny, obchody s vlnou a kalendář vlněných akcí.">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="preload" href="vendor/pisma/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/atlas.css?v=95">
+<link rel="stylesheet" href="css/atlas.css?v=96">
 <link rel="icon" href="ikony/favicon-96.png?v=3" sizes="96x96" type="image/png">
 <link rel="icon" href="ikony/favicon.svg?v=3" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="ikony/apple-touch-icon.png">
@@ -97,6 +97,27 @@
     </div>
   </section>
 
+  <section id="odber" class="sekce odber" aria-labelledby="odber-nadpis">
+    <div class="sekce-in">
+      <div>
+        <h2 id="odber-nadpis">Vlněné novinky do mailu</h2>
+        <p>Občas vám napíšu, co je ve vlněném světě nového.</p>
+      </div>
+      <form class="odber-form" id="odber-form" method="post" action="https://app.email.eu/newsletter/subscribe">
+        <input type="hidden" name="list" value="aea00a37-0a1b-4c09-a466-69859d833994">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <label for="odber-mail">Váš e-mail</label>
+        <div class="odber-radek">
+          <input id="odber-mail" name="email" type="email" autocomplete="email" required>
+          <button type="submit">Odebírat</button>
+        </div>
+          <p class="pozn">E-mail použiju jen na tyto novinky. Odhlásíte se jedním kliknutím v každé zprávě. <a href="soukromi/">Jak s ním zacházím</a></p>
+      </form>
+      <!-- Ochrana formuláře před roboty od Email.eu, načte se až po kliknutí do pole -->
+      <script>document.getElementById('odber-form').addEventListener('focusin',function(){var s=document.createElement('script');s.src='https://app.email.eu/newsletter/form.js';document.head.append(s)},{once:true})</script>
+    </div>
+  </section>
+
   <section id="akce" class="sekce">
     <div class="sekce-in">
       <div class="lista" id="lista-akce"><div class="lista-in">
@@ -113,6 +134,7 @@
       <p class="uvod">Setkání, kurzy, výstavy a festivaly, kde jde o vlnu.</p>
       <div id="filtr-druhu" class="filtr-druhu" role="group" aria-label="Typ akce"></div>
       <div id="seznam-akci" class="seznam-akci"></div>
+      <p class="odber-odkaz"><a href="#odber">Posílat novinky do mailu</a></p>
     </div>
   </section>
 
