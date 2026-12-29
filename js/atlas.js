@@ -774,6 +774,16 @@
   function otevriZHashe() {
     const h = decodeURIComponent(location.hash.slice(1));
     if (/^(aktuality|akce|eshopy|o-atlasu)$/.test(h)) { if (!posunuto) document.getElementById(h).scrollIntoView({ behavior: 'instant' }); return; }
+    /* Odkaz na akci v kalendáři (#karta-a-<id>), hlavně z newsletteru. Proběhlá akce se otevře v archivu, neznámá aspoň na začátku kalendáře. */
+    if (h.startsWith('karta-a-')) {
+      if (posunuto) return;
+      const a = zaznamy.find((x) => 'karta-' + x.id === h);
+      druhFiltr = ''; archiv = !!a && a.do < dnes; vykresliAkce();
+      const karta = document.getElementById(a ? h : 'akce');
+      if (a) karta.classList.add('zvolena');
+      karta.scrollIntoView({ behavior: 'instant' });
+      return;
+    }
     if (!/^[marb]-/.test(h)) return;
     const z = zaznamy.find((x) => x.id === h);
     if (!z) return;
@@ -1161,7 +1171,7 @@
     const text = a.textContent.trim().toLowerCase().slice(0, 40);
     zmer(z ? `${text}: ${jmenoUdalosti(z)}` : `odkaz: ${a.hostname.replace(/^www\./, '')}`);
   });
-  window.addEventListener('hashchange', otevriZHashe);
+  window.addEventListener('hashchange', () => { posunuto = false; otevriZHashe(); });
   document.addEventListener('click', (e) => {
     document.querySelectorAll('details.dokal[open], details.vyber-znacek[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; });
   });
